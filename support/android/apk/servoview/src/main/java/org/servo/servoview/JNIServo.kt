@@ -21,6 +21,7 @@ internal class JNIServo {
         url: String?,
         logStr: String?,
         experimentalMode: Boolean,
+        userAgent: String,
         callbacks: Callbacks,
     )
 
@@ -31,6 +32,8 @@ internal class JNIServo {
     )
 
     external fun performUpdates()
+
+    external fun needsVsync(): Boolean
 
     external fun resize(size: Size)
 
@@ -62,7 +65,7 @@ internal class JNIServo {
 
     external fun setExperimentalMode(enable: Boolean)
 
-    external fun doFrame()
+    external fun doFrame(frameTimeNanos: Long)
 
     interface Callbacks {
         fun wakeup()

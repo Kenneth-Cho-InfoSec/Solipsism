@@ -295,6 +295,7 @@ internal class Servo(
                 url,
                 logStr,
                 experimentalMode,
+                userAgent,
                 servoCallbacks,
             )
         }

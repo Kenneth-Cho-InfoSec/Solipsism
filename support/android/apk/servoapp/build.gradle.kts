@@ -7,10 +7,10 @@ plugins {
 android {
     compileSdk { version = release(37) { minorApiLevel = 2 } }
 
-    namespace = "org.servo.servoshell"
+    namespace = "com.krystelligence.antares"
 
     defaultConfig {
-        applicationId = "org.servo.servoshell"
+        applicationId = "com.krystelligence.antares"
         minSdk = libs.versions.android.sdk.min.get().toInt()
         targetSdk = 34
         versionCode = generatedVersionCode
