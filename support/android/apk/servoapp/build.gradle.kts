@@ -11,7 +11,9 @@ android {
 
     defaultConfig {
         applicationId = "com.krystelligence.antares"
-        minSdk = libs.versions.android.sdk.min.get().toInt()
+        // Antares embeds its renderer through SurfaceControlViewHost and is intentionally offered
+        // by Solipsism only on Android 13 and newer.
+        minSdk = 33
         targetSdk = 34
         versionCode = generatedVersionCode
         versionName = "0.9.0"

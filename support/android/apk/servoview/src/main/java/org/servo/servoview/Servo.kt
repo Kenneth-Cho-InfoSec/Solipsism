@@ -347,6 +347,14 @@ internal class Servo(
         scope.launch(glDispatcher) { jni.keyup(keyCode, event.unicodeChar) }
     }
 
+    fun imeInsertText(text: String) {
+        runOnEngine { jni.imeInsertText(text) }
+    }
+
+    fun imeDismissed() {
+        runOnEngine { jni.imeDismissed() }
+    }
+
     fun touchDown(x: Float, y: Float, pointerId: Int) {
         scope.launch(glDispatcher) { jni.touchDown(x, y, pointerId) }
     }

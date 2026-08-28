@@ -30,6 +30,7 @@ use crate::fragment_tree::{
 use crate::geom::{LogicalRect, LogicalSides1D};
 use crate::positioned::{PositioningContext, relative_adjustement};
 use crate::sizing::{ComputeInlineContentSizes, InlineContentSizesResult, SizeConstraint};
+use crate::style_ext::ComputedValuesExt;
 use crate::traversal::ElementDamageSet;
 
 /// A box tree node that handles containing information about style and the original DOM
@@ -113,7 +114,7 @@ impl LayoutBoxBase {
             // TODO: Should we keep multiple caches for various block sizes?
         }
 
-        let result =
+        let mut result =
             layout_box.compute_inline_content_sizes_with_fixup(layout_context, constraint_space);
         *cache = Some(Box::new((
             constraint_space.maybe_quirky_block_size,
