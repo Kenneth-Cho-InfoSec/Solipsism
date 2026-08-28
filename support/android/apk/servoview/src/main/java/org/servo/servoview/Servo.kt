@@ -355,6 +355,14 @@ internal class Servo(
         runOnEngine { jni.imeDismissed() }
     }
 
+    fun imeInsertText(text: String) {
+        runOnEngine { jni.imeInsertText(text) }
+    }
+
+    fun imeDismissed() {
+        runOnEngine { jni.imeDismissed() }
+    }
+
     fun touchDown(x: Float, y: Float, pointerId: Int) {
         scope.launch(glDispatcher) { jni.touchDown(x, y, pointerId) }
     }
