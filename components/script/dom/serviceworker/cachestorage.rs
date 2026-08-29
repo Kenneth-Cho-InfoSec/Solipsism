@@ -23,7 +23,7 @@ use crate::dom::globalscope::GlobalScope;
 use crate::dom::serviceworker::cache::Cache;
 use crate::dom::{Promise, RootedPromise, TracedPromise};
 
-/// <https://w3c.github.io/ServiceWorker/#cachestorage>
+/// <https://w3c.github.io/ServiceWorker/#cachestorage-interface>
 #[dom_struct]
 pub(crate) struct CacheStorage {
     reflector_: Reflector,
@@ -59,7 +59,7 @@ impl CacheStorage {
 
         let task_source = global
             .task_manager()
-            .dom_manipulation_task_source()
+            .database_access_task_source()
             .to_sendable();
         let callback = GenericCallback::new(move |message| {
             let response_listener = response_listener.clone();
@@ -93,19 +93,14 @@ impl CacheStorage {
                     .map(|promise| promise.root(cx))
                 else {
                     error!("No pending promise for CacheStorage response.");
-                    return;
-                };
-                promise.reject_error(
-                    cx,
-                    Error::Operation(Some("No response from CacheStorage backend.".to_string())),
-                );
+                }
                 return;
             },
         };
         match response {
-            // <https://w3c.github.io/ServiceWorker/#cache-storage-has>
+            // https://w3c.github.io/ServiceWorker/#cache-storage-has
             // the steps resolving the promise with the result.
-            // Note: spec forgets to queue a task see <https://github.com/w3c/ServiceWorker/issues/1831>
+            // Note: spec forgets to queue a task see https://github.com/w3c/ServiceWorker/issues/1831
             CacheStorageThreadResponse::HasCacheResult(result) => {
                 let Some(promise) = self
                     .pending_promises
@@ -225,14 +220,10 @@ fn relevant_name_to_cache_map(
         )
         .recv();
     let Ok(response) = message else {
-        return Err(Error::Operation(Some(
-            "Could not obtain a local storage bottle map.".to_string(),
-        )));
+        return Err(Error::Operation(None));
     };
     let Ok(proxy_map) = response else {
-        return Err(Error::Operation(Some(
-            "Could not obtain a local storage bottle map.".to_string(),
-        )));
+        return Err(Error::Operation(None));
     };
     Ok(proxy_map)
 }
@@ -265,10 +256,7 @@ impl CacheStorageMethods<crate::DomTypeHolder> for CacheStorage {
             })
             .is_err()
         {
-            promise.reject_error(
-                cx,
-                Error::Operation(Some("Could not run the parallel steps.".to_string())),
-            );
+            promise.reject_error(cx, Error::Operation(None));
             return promise;
         }
 

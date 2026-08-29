@@ -22,6 +22,7 @@ internal class JNIServo {
         logStr: String?,
         experimentalMode: Boolean,
         userAgent: String,
+        darkTheme: Boolean,
         callbacks: Callbacks,
     )
 

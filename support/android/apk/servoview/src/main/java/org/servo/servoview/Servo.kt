@@ -296,6 +296,7 @@ internal class Servo(
                 logStr,
                 experimentalMode,
                 userAgent,
+                darkTheme,
                 servoCallbacks,
             )
         }

@@ -313,12 +313,12 @@ impl NavigatorMethods<crate::DomTypeHolder> for Navigator {
 
     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-productsub>
     fn ProductSub(&self) -> DOMString {
-        navigatorinfo::ProductSub(&pref!(user_agent))
+        navigatorinfo::ProductSub()
     }
 
     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-vendor>
     fn Vendor(&self) -> DOMString {
-        navigatorinfo::Vendor(&pref!(user_agent))
+        navigatorinfo::Vendor()
     }
 
     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-vendorsub>
@@ -343,7 +343,7 @@ impl NavigatorMethods<crate::DomTypeHolder> for Navigator {
 
     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-platform>
     fn Platform(&self) -> DOMString {
-        navigatorinfo::Platform(&pref!(user_agent))
+        navigatorinfo::Platform()
     }
 
     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-useragent>
@@ -353,7 +353,7 @@ impl NavigatorMethods<crate::DomTypeHolder> for Navigator {
 
     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-appversion>
     fn AppVersion(&self) -> DOMString {
-        navigatorinfo::AppVersion(&pref!(user_agent))
+        navigatorinfo::AppVersion()
     }
 
     // https://webbluetoothcg.github.io/web-bluetooth/#dom-navigator-bluetooth
