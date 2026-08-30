@@ -42,7 +42,7 @@ default_tooling = ["devtools"]
 aws-lc-rs = ["net/aws-lc-rs"]
 
 # Bundle required resources in the binary.
-bundled = ["baked-in-resources", "bundled_freetype"]
+bundled = ["baked-in-resources"]
 
 # Individual features below this line.
 background_hang_monitor = ["servo-background-hang-monitor/sampler"]

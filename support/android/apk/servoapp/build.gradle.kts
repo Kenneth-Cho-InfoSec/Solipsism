@@ -90,6 +90,9 @@ androidComponents {
         if (it.buildType == "release" || it.buildType == "debug") {
             it.enable = false
         }
+        if (it.buildType?.endsWith("Release") == true && it.name != "arm64Release") {
+            it.enable = false
+        }
     }
 }
 
