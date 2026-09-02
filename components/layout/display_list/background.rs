@@ -41,6 +41,18 @@ pub(crate) fn get_cyclic<T>(values: &[T], layer_index: usize) -> &T {
     &values[layer_index % values.len()]
 }
 
+/// Returns whether a background layer is clipped to the foreground text.
+///
+/// Text clipping cannot be represented by a rectangular WebRender clip. The
+/// text display-list builder therefore paints supported background images into
+/// the glyphs instead of allowing this module to paint the image as a box.
+pub(super) fn layer_clips_to_text(style: &ComputedValues, layer_index: usize) -> bool {
+    matches!(
+        get_cyclic(&style.get_background().background_clip.0, layer_index),
+        Clip::Text
+    )
+}
+
 pub(super) struct BackgroundPainter<'a> {
     pub style: &'a ComputedValues,
     pub positioning_area_override: Option<units::LayoutRect>,
