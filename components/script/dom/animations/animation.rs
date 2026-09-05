@@ -5,16 +5,21 @@
 use dom_struct::dom_struct;
 use js::context::JSContext;
 use js::rust::HandleObject;
+use script_bindings::codegen::GenericBindings::AnimationBinding::AnimationPlayState;
 use script_bindings::codegen::GenericBindings::DocumentBinding::DocumentMethods;
 use script_bindings::inheritance::Castable;
 use script_bindings::reflector::reflect_dom_object_with_proto;
 use script_bindings::root::DomRoot;
+use std::rc::Rc;
 
 use crate::dom::animationeffect::AnimationEffect;
 use crate::dom::bindings::codegen::Bindings::AnimationBinding::AnimationMethods;
+use script_bindings::cell::DomRefCell;
+
 use crate::dom::bindings::root::MutNullableDom;
 use crate::dom::eventtarget::EventTarget;
 use crate::dom::globalscope::GlobalScope;
+use crate::dom::promise::{Promise, RootedPromise, TracedPromise};
 use crate::dom::types::AnimationTimeline;
 use crate::dom::window::Window;
 
@@ -28,6 +33,11 @@ pub(crate) struct Animation {
 
     /// <https://drafts.csswg.org/web-animations-1/#animation-associated-effect>
     associated_effect: MutNullableDom<AnimationEffect>,
+
+    /// Pre-resolved `ready` promise. Stub animations are immediately ready.
+    ready_promise: DomRefCell<Option<TracedPromise>>,
+    /// Pre-resolved `finished` promise. Stub animations are immediately finished.
+    finished_promise: DomRefCell<Option<TracedPromise>>,
 }
 
 impl Animation {
@@ -36,6 +46,8 @@ impl Animation {
             event_target: EventTarget::new_inherited(),
             timeline: Default::default(),
             associated_effect: Default::default(),
+            ready_promise: Default::default(),
+            finished_promise: Default::default(),
         }
     }
 
@@ -48,7 +60,15 @@ impl Animation {
     }
 
     pub(crate) fn new(cx: &mut JSContext, global: &GlobalScope) -> DomRoot<Self> {
-        Self::new_with_proto(cx, global, None)
+        let animation = Self::new_with_proto(cx, global, None);
+        // Stub animations never tick, so resolve both promises immediately.
+        *animation.ready_promise.borrow_mut() = Some(
+            Promise::new_resolved_rooted(cx, global, animation.clone()).to_traced(),
+        );
+        *animation.finished_promise.borrow_mut() = Some(
+            Promise::new_resolved_rooted(cx, global, animation.clone()).to_traced(),
+        );
+        animation
     }
 
     /// <https://drafts.csswg.org/web-animations-1/#animation-set-the-timeline-of-an-animation>
