@@ -747,9 +747,12 @@ impl App {
     /// WebView's demand-driven BeginFrame source and provides back-pressure to the embedder.
     pub fn needs_vsync(&self) -> bool {
         let platform_window = self.window().platform_window();
-        let embedded_platform_window = platform_window
-            .as_headed_window()
-            .expect("No headed window");
+        let Some(embedded_platform_window) = platform_window.as_headed_window() else {
+            // Surface teardown can interleave with frame callbacks. Missing the
+            // window here must not panic: unwinding across JNI wedges the
+            // embedder blank with painting half-torn-down.
+            return false;
+        };
         embedded_platform_window.pending_repaint.get() ||
             embedded_platform_window.refresh_driver.has_pending_frame()
     }
