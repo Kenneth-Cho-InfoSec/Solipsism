@@ -70,6 +70,16 @@ where
     });
 }
 
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_org_servo_servoview_JNIServo_version<'local>(
+    mut env: EnvUnowned<'local>,
+    _class: JClass<'local>,
+) -> JString<'local> {
+    let version = crate::VERSION;
+    env.with_env(|env| -> jni::errors::Result<_> { env.new_string(version) })
+        .resolve::<ThrowRuntimeExAndDefault>()
+}
+
 /// Initialize Servo. At that point, we need a valid GL context. In the future, this will
 /// be done in multiple steps.
 #[unsafe(no_mangle)]

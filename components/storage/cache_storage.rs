@@ -2,16 +2,21 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+use std::collections::HashMap;
 use std::fmt::Debug;
 use std::thread;
 
 use indexmap::IndexMap;
 use log::error;
+use net_traits::request::Request;
+use net_traits::response::Response;
 use servo_base::generic_channel::{self, GenericReceiver, GenericSender};
+use servo_url::ImmutableOrigin;
 use storage_traits::cache_storage::{
     CacheStorageError, CacheStorageThreadHandle, CacheStorageThreadMessage,
     CacheStorageThreadResponse,
 };
+use storage_traits::client_storage::StorageProxyMap;
 
 trait CacheStorageEngine {
     type Error: Debug;
@@ -50,7 +55,11 @@ trait CacheStorageEngine {
     ) -> Result<bool, CacheStorageError<Self::Error>>;
 }
 
-pub struct DummyCacheStorageEngine;
+/// <https://w3c.github.io/ServiceWorker/#dfn-request-response-list>
+pub struct RequestResponseList {
+    /// A list of tuples consisting of a request (a request) and a response (a response)
+    pub list: Vec<(Request, Response)>,
+}
 
 pub struct MemCacheStorageEngine {
     /// “A name to cache map is an ordered map”
@@ -263,12 +272,12 @@ where
                     cache_name,
                     callback,
                     proxy: _,
-                    origin: _,
+                    origin,
                 } => {
                     let result = self.engine.has_cache(&origin, &cache_name);
                     if callback
                         .send(CacheStorageThreadResponse::HasCacheResult(
-                            result.map(|_| false).map_err(|e| format!("{:?}", e)),
+                            result.map_err(|e| format!("{:?}", e)),
                         ))
                         .is_err()
                     {

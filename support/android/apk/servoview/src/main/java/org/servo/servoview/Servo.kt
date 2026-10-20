@@ -313,6 +313,7 @@ internal class Servo(
                 density,
                 surface,
             )
+            jni.addPlatformWindow(size, density, surface)
         }
     }
 

@@ -32,6 +32,8 @@ internal class JNIServo {
         surface: Surface,
     )
 
+    external fun addPlatformWindow(size: Size, density: Float, surface: Surface)
+
     external fun performUpdates()
 
     external fun needsVsync(): Boolean

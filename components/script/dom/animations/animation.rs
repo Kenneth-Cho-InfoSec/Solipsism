@@ -63,10 +63,10 @@ impl Animation {
         let animation = Self::new_with_proto(cx, global, None);
         // Stub animations never tick, so resolve both promises immediately.
         *animation.ready_promise.borrow_mut() = Some(
-            Promise::new_resolved_rooted(cx, global, animation.clone()).to_traced(),
+            Promise::new_resolved(cx, global, animation.clone()).to_traced(),
         );
         *animation.finished_promise.borrow_mut() = Some(
-            Promise::new_resolved_rooted(cx, global, animation.clone()).to_traced(),
+            Promise::new_resolved(cx, global, animation.clone()).to_traced(),
         );
         animation
     }
