@@ -1,11 +1,11 @@
-# iOS KMP CI Spike (Isolated Experiment) — Design
+# iOS KMP CI Spike (Isolated Experiment): Design
 
 **Date:** 2026-11-14  
 **Status:** Proposed (awaiting approval)  
-**Scope:** Small, self-contained experiment. No changes to Solipsism’s production `:app` build.
+**Scope:** Small, self-contained experiment. No changes to Arcturus’s production `:app` build.
 
 ## Intent & why
-Validate, with minimal effort, that **Kotlin Multiplatform (KMP)** code can be built for iOS and exercised in CI without an iPhone. The experiment proves a **small shared-Kotlin slice runs on iOS** via automated **build + launch in iOS Simulator + screenshot/test** on **GitLab CI**. Solipsism itself is an Android WebView/browser app (XML/View UI, WebView/Antares engine, Android-specific APIs), so a full iOS port is out of scope for this spike.
+Validate, with minimal effort, that **Kotlin Multiplatform (KMP)** code can be built for iOS and exercised in CI without an iPhone. The experiment proves a **small shared-Kotlin slice runs on iOS** via automated **build + launch in iOS Simulator + screenshot/test** on **GitLab CI**. Arcturus itself is an Android WebView/browser app (XML/View UI, WebView/Antares engine, Android-specific APIs), so a full iOS port is out of scope for this spike.
 
 ## Goals
 - Add an isolated KMP spike under `experiments/ios-kmp-ci-spike/` (own Gradle build, independent of `:app`).
@@ -18,13 +18,13 @@ Validate, with minimal effort, that **Kotlin Multiplatform (KMP)** code can be b
 - Keep the spike reproducible from CI with pinned/documented tool versions where practical.
 
 ## Non-goals
-- Porting Solipsism’s browser UI, navigation, WebView/WKWebView parity, Antares/Servo engine, downloads, permissions, or any Android-specific feature to iOS.
-- Modifying or depending on Solipsism’s production `:app` module.
+- Porting Arcturus’s browser UI, navigation, WebView/WKWebView parity, Antares/Servo engine, downloads, permissions, or any Android-specific feature to iOS.
+- Modifying or depending on Arcturus’s production `:app` module.
 - Interactive/manual iOS testing flows, device-farm/browser streaming services (Appetize/BrowserStack), or requiring a physical iPhone.
 - App Store signing/distribution.
 
 ## Anti-goals
-- “Making Solipsism run on iOS” in any user-facing sense.
+- “Making Arcturus run on iOS” in any user-facing sense.
 - Coupling the experiment to production release/versioning or risking the main app build.
 
 ## Constraints
@@ -34,9 +34,9 @@ Validate, with minimal effort, that **Kotlin Multiplatform (KMP)** code can be b
 - This repo currently has an Android-only Gradle setup; the spike lives in its own directory/build to avoid impacting it.
 
 ## Approaches considered
-1. **Integrated `:shared` KMP module in this repo (not chosen):** add shared module + `iosApp` wired into the main build and `:app`. *Trade-off:* proves sharing in the real codebase but adds integration risk/config churn to Solipsism’s build.
-2. **Isolated spike subproject in repo (chosen):** `experiments/ios-kmp-ci-spike/` with its own Gradle + KMP + minimal iOS app; CI runs only this spike. *Trade-off:* safest/fastest proof of KMP+CI with no production impact, but integration into Solipsism’s main build is deferred.
-3. **Compose Multiplatform shared UI spike (rejected):** overkill for a minimal proof and mismatched with Solipsism’s XML/View stack.
+1. **Integrated `:shared` KMP module in this repo (not chosen):** add shared module + `iosApp` wired into the main build and `:app`. *Trade-off:* proves sharing in the real codebase but adds integration risk/config churn to Arcturus’s build.
+2. **Isolated spike subproject in repo (chosen):** `experiments/ios-kmp-ci-spike/` with its own Gradle + KMP + minimal iOS app; CI runs only this spike. *Trade-off:* safest/fastest proof of KMP+CI with no production impact, but integration into Arcturus’s main build is deferred.
+3. **Compose Multiplatform shared UI spike (rejected):** overkill for a minimal proof and mismatched with Arcturus’s XML/View stack.
 
 **Decision:** Approach (2), per request.
 

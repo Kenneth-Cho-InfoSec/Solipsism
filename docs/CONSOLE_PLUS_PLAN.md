@@ -1,6 +1,6 @@
-# Console+ Plan: On-device developer tools for Solipsism
+# Console+ Plan: On-device developer tools for Arcturus
 
-**Goal:** Replace the in-app "Console" sheet with **Console+** — a tabbed bottom sheet combining the existing JavaScript console with an on-device element inspector, network panel, and storage inspector. Inspired by Eruda but native, Material 3, and engine-aware.
+**Goal:** Replace the in-app "Console" sheet with **Console+**, a tabbed bottom sheet combining the existing JavaScript console with an on-device element inspector, network panel, and storage inspector. Inspired by Eruda but native, Material 3, and engine-aware.
 
 **Name:** Console+ (not "DevTools").
 
@@ -10,7 +10,7 @@
 - Add a new `ConsolePlusBottomSheet` (or extend `ConsoleBottomSheet`) with a tab bar: **Console | Elements | Network | Storage**.
 - A resizable bottom sheet with snap points (peek / half / full) so the page stays visible while debugging.
 - An overlay highlight layer on the WebView for the inspected element.
-- A JS bridge (`window.solipsismDevtools`) injected into pages to support element inspection, network interception, and storage reads.
+- A JS bridge (`window.arcturusDevtools`) injected into pages to support element inspection, network interception, and storage reads.
 
 ## Modules
 
@@ -47,31 +47,31 @@
 
 ## Implementation phases
 
-**Phase A — Shell (Console+ bottom sheet with tabs)**
+**Phase A: Shell (Console+ bottom sheet with tabs)**
 - Create `ConsolePlusBottomSheet` extending the existing console sheet.
 - Tab bar, snap controls, panel switching.
 - Wire into `BrowserActivity` replacing `ConsoleBottomSheet` usage (or add as new entry point).
 - Effort: 2–3 days.
 
-**Phase B — Elements (tap-to-inspect)**
-- Inject JS bridge: `window.__solipsismInspect = { inspect(x,y), getStyles(selector) }`.
+**Phase B: Elements (tap-to-inspect)**
+- Inject JS bridge: `window.__arcturusInspect = { inspect(x,y), getStyles(selector) }`.
 - Use `document.elementFromPoint` + `getComputedStyle`.
 - Overlay highlight via `evaluateJavascript` returning bounding rect.
 - DOM tree: serialize a simplified tree via JS, render in Kotlin RecyclerView.
 - Effort: 3–4 days.
 
-**Phase C — Network**
+**Phase C: Network**
 - Hook `shouldInterceptRequest` in `TabWebViewClient` to record request metadata + timing.
 - Feed a `NetworkLog` (in-memory, per-tab) → NetworkPanel.
 - Throttling: delay response in interceptor based on preset.
 - Effort: 2–3 days.
 
-**Phase D — Storage**
+**Phase D: Storage**
 - Read cookies via `CookieManager`; localStorage/sessionStorage via JS eval.
 - CRUD: delete via `CookieManager.removeSessionCookie` / JS `removeItem`.
 - Effort: 1–2 days.
 
-**Phase E — Polish**
+**Phase E: Polish**
 - Object expansion in console, snippet library, performance panel (deferred).
 - MD3 theming, accessibility, tablet layout.
 

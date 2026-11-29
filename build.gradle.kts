@@ -4,11 +4,8 @@ buildscript {
         google()
         mavenCentral()
     }
-
-    extra.apply {
-        set("minSdkVersion", 21)
-        set("targetSdkVersion", 30)
-        set("buildToolsVersion", 30)
+    dependencies {
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
     }
 }
 
@@ -20,6 +17,6 @@ allprojects {
 }
 
 plugins {
-    id("com.android.application") version "9.1.0" apply false
+    id("com.android.application") version "9.5.3" apply false
     id("com.github.ben-manes.versions") version "0.54.0" apply false
 }

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add an isolated `experiments/ios-kmp-ci-spike/` KMP experiment (pure-Kotlin shared slice + minimal SwiftUI iOS app shell) and a GitLab CI job that builds/runs it on an iOS Simulator and publishes screenshot/test artifacts, without touching Solipsism’s production `:app`.
+**Goal:** Add an isolated `experiments/ios-kmp-ci-spike/` KMP experiment (pure-Kotlin shared slice + minimal SwiftUI iOS app shell) and a GitLab CI job that builds/runs it on an iOS Simulator and publishes screenshot/test artifacts, without touching Arcturus’s production `:app`.
 
 **Architecture:** A standalone Gradle project under `experiments/ios-kmp-ci-spike/` defines a Kotlin Multiplatform `:shared` module with a deterministic pure function in `commonMain` (consumed by Android/iOS targets and covered by `commonTest`). A minimal Xcode `iosApp` displays that shared output so CI can prove execution in Simulator. GitLab CI (`.gitlab-ci.yml`) runs on a tagged macOS/Xcode runner to build the framework/app, execute in simulator, and upload artifacts.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Keep the spike **isolated** in `experiments/ios-kmp-ci-spike/`; do **not** modify Solipsism’s production `:app`, root Android build logic, or app behavior.
+- Keep the spike **isolated** in `experiments/ios-kmp-ci-spike/`; do **not** modify Arcturus’s production `:app`, root Android build logic, or app behavior.
 - Shared slice must be **pure common Kotlin** (stdlib/common APIs only, no Android/iOS framework types).
 - CI must target **GitLab CI** on a **macOS runner with Xcode** (iOS Simulator); runner tag/image is environment-dependent and must be configurable/documented (SaaS macOS or self-managed).
 - Automated verification only: build + simulator launch/test + screenshot or test result artifacts (no physical device, no interactive/manual flow).
@@ -60,19 +60,19 @@ Expected: commit created containing only the two doc files (plus any intentional
 - Create: `experiments/ios-kmp-ci-spike/build.gradle.kts`
 - Create: `experiments/ios-kmp-ci-spike/gradle.properties`
 - Create: `experiments/ios-kmp-ci-spike/shared/build.gradle.kts`
-- Create: `experiments/ios-kmp-ci-spike/shared/src/commonMain/kotlin/com/solipsism/spike/Spike.kt`
-- Create: `experiments/ios-kmp-ci-spike/shared/src/commonTest/kotlin/com/solipsism/spike/SpikeTest.kt`
+- Create: `experiments/ios-kmp-ci-spike/shared/src/commonMain/kotlin/com/arcturus/spike/Spike.kt`
+- Create: `experiments/ios-kmp-ci-spike/shared/src/commonTest/kotlin/com/arcturus/spike/SpikeTest.kt`
 - Create: `experiments/ios-kmp-ci-spike/gradlew`, `experiments/ios-kmp-ci-spike/gradle/wrapper/*` (or document/use a pinned wrapper setup)
 
 **Interfaces:**
 - Consumes: none (new isolated project).
-- Produces: `com.solipsism.spike.spikeMessage(): String` in commonMain returning deterministic `"KMP on iOS: OK"`; iOS framework baseName `Shared` for simulator targets (e.g. `iosSimulatorArm64`, `iosX64`, and/or `iosArm64` as needed) so the iOS app/CI can consume it.
+- Produces: `com.arcturus.spike.spikeMessage(): String` in commonMain returning deterministic `"KMP on iOS: OK"`; iOS framework baseName `Shared` for simulator targets (e.g. `iosSimulatorArm64`, `iosX64`, and/or `iosArm64` as needed) so the iOS app/CI can consume it.
 
 - [ ] **Step 1: Write the failing shared test**
 
-Create `experiments/ios-kmp-ci-spike/shared/src/commonTest/kotlin/com/solipsism/spike/SpikeTest.kt`:
+Create `experiments/ios-kmp-ci-spike/shared/src/commonTest/kotlin/com/arcturus/spike/SpikeTest.kt`:
 ```kotlin
-package com.solipsism.spike
+package com.arcturus.spike
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -88,7 +88,7 @@ class SpikeTest {
 - [ ] **Step 2: Run test to verify it fails (or project not yet buildable)**
 
 Run: `cd experiments/ios-kmp-ci-spike && ./gradlew :shared:allTests --console=plain 2>&1 | tail -40` (or `:shared:jvmTest` / appropriate task once scaffolded; if wrapper/DSL absent expect failure indicating missing build/function)
-Expected: FAIL (missing `spikeMessage`, missing Gradle config, or test failure) — not a passing green build.
+Expected: FAIL (missing `spikeMessage`, missing Gradle config, or test failure), not a passing green build.
 
 - [ ] **Step 3: Implement minimal isolated KMP scaffold and `spikeMessage(): String`**
 
@@ -96,9 +96,9 @@ Expected: FAIL (missing `spikeMessage`, missing Gradle config, or test failure) 
 - Root `build.gradle.kts`: apply Kotlin Multiplatform plugin version (pin a stable version compatible with runner JDK/Xcode; document in README/gradle.properties) as needed for subproject.
 - `gradle.properties`: enable defaults suitable for KMP (e.g. `kotlin.code.style=official`) and any required flags.
 - `shared/build.gradle.kts`: `kotlin {` targets including JVM/Android not required but at least iOS simulator targets for framework and a host-testable target if convenient; define `iosSimulatorArm64()` and `iosX64()` (and `iosArm64()` if desired) with `binaries.framework { baseName = "Shared"; isStatic = true }`; `sourceSets { val commonMain/commonTest ... }` with `kotlin("test")` for commonTest.
-- `shared/src/commonMain/kotlin/com/solipsism/spike/Spike.kt`:
+- `shared/src/commonMain/kotlin/com/arcturus/spike/Spike.kt`:
 ```kotlin
-package com.solipsism.spike
+package com.arcturus.spike
 
 fun spikeMessage(): String = "KMP on iOS: OK"
 ```
@@ -181,8 +181,8 @@ git commit -m "feat: add minimal SwiftUI iosApp shell for KMP spike"
 ### Task 4: GitLab CI pipeline and runner/artifact documentation
 
 **Files:**
-- Create: `.gitlab-ci.yml` (root) — new file; define `ios-kmp-spike` job scoped to experiment (and manual/path rules as appropriate)
-- Create/Modify: `experiments/ios-kmp-ci-spike/README.md` — complete usage, runner requirements, and artifact description
+- Create: `.gitlab-ci.yml` (root): new file; define `ios-kmp-spike` job scoped to experiment (and manual/path rules as appropriate)
+- Create/Modify: `experiments/ios-kmp-ci-spike/README.md`: complete usage, runner requirements, and artifact description
 
 **Interfaces:**
 - Consumes: experiment build commands from Tasks 2–3 (`./gradlew ...`, `xcodebuild ...`, `xcrun simctl ...`).

@@ -11,8 +11,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:gravity="center_vertical">
 
         <TextView
             android:id="@+id/cookie_name"
@@ -43,7 +42,6 @@
         android:id="@+id/cookie_value"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="0dp"
         android:fontFamily="monospace"
         android:textSize="11sp" />
 
@@ -61,11 +59,8 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/cookie_field_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text"
-                android:singleLine="true"
-                android:textSize="13sp" />
+                style="@style/Widget.Arcturus.CookieFieldInput"
+                android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -75,11 +70,8 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/cookie_field_value"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textVisiblePassword"
-                android:singleLine="true"
-                android:textSize="13sp" />
+                style="@style/Widget.Arcturus.CookieFieldInput"
+                android:inputType="textVisiblePassword" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -89,11 +81,8 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/cookie_field_domain"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textUri"
-                android:singleLine="true"
-                android:textSize="13sp" />
+                style="@style/Widget.Arcturus.CookieFieldInput"
+                android:inputType="textUri" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -103,18 +92,14 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/cookie_field_path"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textUri"
-                android:singleLine="true"
-                android:textSize="13sp" />
+                style="@style/Widget.Arcturus.CookieFieldInput"
+                android:inputType="textUri" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:gravity="center_vertical">
 
             <com.google.android.material.checkbox.MaterialCheckBox
                 android:id="@+id/cookie_field_secure"
@@ -139,11 +124,8 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/cookie_field_same_site"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text"
-                android:singleLine="true"
-                android:textSize="13sp" />
+                style="@style/Widget.Arcturus.CookieFieldInput"
+                android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <Button

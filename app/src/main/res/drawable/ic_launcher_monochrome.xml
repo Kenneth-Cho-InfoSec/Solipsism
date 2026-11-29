@@ -1,31 +1,34 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Monochrome Solipsism cube for Android 13+ themed icons, traced from
-         Isometric_Blue_Purple_Cube_60_120_Clean.svg (outer hexagon, central
-         hexagon, facet spokes, vertical face divisions). Single opaque
-         silhouette; the launcher applies the dynamic tint. -->
-    <path
-        android:fillColor="@android:color/transparent"
-        android:strokeColor="#000000"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M53.9,21 L81.6,37.6 L81.6,71 L53.9,87 L26.5,71 L26.5,37.6 Z" />
-    <path
-        android:fillColor="@android:color/transparent"
-        android:strokeColor="#000000"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M53.9,36.5 L68.9,45.2 L68.9,63.5 L53.9,72.2 L38.9,63.5 L38.9,45.2 Z" />
-    <path
-        android:fillColor="@android:color/transparent"
-        android:strokeColor="#000000"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M53.9,54.3 L53.9,36.5 M53.9,54.3 L68.9,45.2 M53.9,54.3 L68.9,63.5 M53.9,54.3 L53.9,72.2 M53.9,54.3 L38.9,63.5 M53.9,54.3 L38.9,45.2 M53.9,21 L53.9,36.5 M53.9,72.2 L53.9,87" />
+    android:viewportWidth="1500"
+    android:viewportHeight="1500">
+    <!-- Monochrome Arcturus hexagon for Android 13+ themed icons, matching
+         hexagon-icon2.svg geometry (outer hexagon, inner hexagon, outer
+         spokes, and inner facet divisions). -->
+    <group
+        android:translateX="250"
+        android:translateY="250">
+        <path
+            android:fillColor="@android:color/transparent"
+            android:strokeColor="#000000"
+            android:strokeWidth="44"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M500,156 L798,328 L798,672 L500,844 L202,672 L202,328 Z" />
+        <path
+            android:fillColor="@android:color/transparent"
+            android:strokeColor="#000000"
+            android:strokeWidth="44"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M500,320 L656,410 L656,590 L500,680 L344,590 L344,410 Z" />
+        <path
+            android:fillColor="@android:color/transparent"
+            android:strokeColor="#000000"
+            android:strokeWidth="44"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M500,156 L500,320 M202,328 L344,410 M798,328 L656,410 M202,672 L344,590 M798,672 L656,590 M500,680 L500,844 M500,500 L500,320 M500,500 L344,410 M500,500 L656,410 M500,500 L344,590 M500,500 L656,590" />
+    </group>
 </vector>

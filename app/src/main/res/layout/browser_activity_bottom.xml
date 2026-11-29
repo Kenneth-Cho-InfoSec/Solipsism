@@ -76,7 +76,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/desktop_tabs_list"
-                        app:popupTheme="@style/ThemeOverlay.Solipsism.Toolbar.Surface">
+                        app:popupTheme="@style/ThemeOverlay.Arcturus.Toolbar.Surface">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -113,7 +113,7 @@
                                     app:layout_constraintTop_toTopOf="parent"
                                     app:tint="?attr/iconColor" />
 
-                                <com.krystelligence.solipsism.search.SearchView
+                                <com.arcturus.browser.search.SearchView
                                     android:id="@+id/search"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
@@ -187,7 +187,7 @@
                                     android:visibility="gone"
                                     app:srcCompat="@drawable/ic_action_home" />
 
-                                <com.krystelligence.solipsism.icon.TabCountView
+                                <com.arcturus.browser.icon.TabCountView
                                     android:id="@+id/tab_count_view"
                                     android:layout_width="@dimen/material_grid_small_icon"
                                     android:layout_height="@dimen/material_grid_small_icon"
@@ -267,30 +267,21 @@
 
                     <ImageButton
                         android:id="@+id/find_previous"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/icon_button_background"
+                        style="@style/ArcturusFindBarButton.Bottom"
                         android:contentDescription="@null"
-                        app:srcCompat="@drawable/ic_action_collapse"
-                        app:tint="?attr/iconColor" />
+                        app:srcCompat="@drawable/ic_action_collapse" />
 
                     <ImageButton
                         android:id="@+id/find_next"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/icon_button_background"
+                        style="@style/ArcturusFindBarButton.Bottom"
                         android:contentDescription="@null"
-                        app:srcCompat="@drawable/ic_action_expand"
-                        app:tint="?attr/iconColor" />
+                        app:srcCompat="@drawable/ic_action_expand" />
 
                     <ImageButton
                         android:id="@+id/find_quit"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/icon_button_background"
+                        style="@style/ArcturusFindBarButton.Bottom"
                         android:contentDescription="@null"
-                        app:srcCompat="@drawable/ic_action_delete"
-                        app:tint="?attr/iconColor" />
+                        app:srcCompat="@drawable/ic_action_delete" />
                 </LinearLayout>
 
                 <View
@@ -302,17 +293,9 @@
 
         <LinearLayout
             android:id="@+id/tab_drawer"
-            android:layout_width="@dimen/navigation_drawer_max_width"
-            android:layout_height="match_parent"
-            android:layout_margin="@dimen/chrome_outer_margin"
+            style="@style/ArcturusDrawerPanel.Bottom"
             android:layout_gravity="start"
-            android:background="@drawable/browser_sheet_background"
-            android:clickable="true"
-            android:fitsSystemWindows="true"
-            android:focusable="true"
-            android:orientation="vertical"
-            android:padding="@dimen/chrome_inner_margin"
-            android:weightSum="1">
+            android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -325,26 +308,13 @@
 
                 <ImageView
                     android:id="@+id/tab_header_button"
-                    android:layout_width="@dimen/browser_icon_button_size"
-                    android:layout_height="@dimen/browser_icon_button_size"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/icon_button_background_selected"
+                    style="@style/ArcturusDrawerHeaderButton.Bottom"
                     android:contentDescription="@string/action_new_tab"
-                    android:scaleType="center"
-                    app:srcCompat="@drawable/ic_action_tabs"
-                    app:tint="?attr/iconColor" />
+                    app:srcCompat="@drawable/ic_action_tabs" />
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/material_grid_margin"
-                    android:layout_marginEnd="@dimen/material_grid_margin"
-                    android:fontFamily="sans-serif"
-                    android:gravity="center_vertical"
-                    android:maxLines="1"
-                    android:minHeight="?android:attr/listPreferredItemHeight"
-                    android:text="@string/tabs"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+                    style="@style/ArcturusDrawerHeaderTitle.Bottom"
+                    android:text="@string/tabs" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -367,63 +337,36 @@
 
                 <ImageView
                     android:id="@+id/action_back"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/icon_button_background"
+                    style="@style/BottomDrawerActionButton"
                     android:contentDescription="@string/action_back"
-                    android:scaleType="center"
-                    app:srcCompat="@drawable/ic_action_back"
-                    app:tint="?attr/iconColor" />
+                    app:srcCompat="@drawable/ic_action_back" />
 
                 <ImageView
                     android:id="@+id/action_home"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/icon_button_background"
+                    style="@style/BottomDrawerActionButton"
                     android:contentDescription="@string/action_homepage"
-                    android:scaleType="center"
-                    app:srcCompat="@drawable/ic_action_home"
-                    app:tint="?attr/iconColor" />
+                    app:srcCompat="@drawable/ic_action_home" />
 
                 <ImageView
                     android:id="@+id/action_forward"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/icon_button_background"
+                    style="@style/BottomDrawerActionButton"
                     android:contentDescription="@string/action_forward"
-                    android:scaleType="center"
-                    app:srcCompat="@drawable/ic_action_forward"
-                    app:tint="?attr/iconColor" />
+                    app:srcCompat="@drawable/ic_action_forward" />
 
                 <ImageView
                     android:id="@+id/new_tab_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
+                    style="@style/BottomDrawerActionButton"
                     android:background="@drawable/icon_button_background_selected"
                     android:contentDescription="@string/action_new_tab"
-                    android:scaleType="center"
-                    app:srcCompat="@drawable/ic_action_plus"
-                    app:tint="?attr/iconColor" />
+                    app:srcCompat="@drawable/ic_action_plus" />
             </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/bookmark_drawer"
-            android:layout_width="@dimen/navigation_drawer_max_width"
-            android:layout_height="match_parent"
-            android:layout_margin="@dimen/chrome_outer_margin"
+            style="@style/ArcturusDrawerPanel.Bottom"
             android:layout_gravity="end"
-            android:background="@drawable/browser_sheet_background"
-            android:clickable="true"
-            android:fitsSystemWindows="true"
-            android:focusable="true"
-            android:orientation="vertical"
-            android:padding="@dimen/chrome_inner_margin"
-            android:weightSum="1">
+            android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/bookmark_title_layout"
@@ -437,26 +380,13 @@
 
                 <ImageView
                     android:id="@+id/bookmark_back_button"
-                    android:layout_width="@dimen/browser_icon_button_size"
-                    android:layout_height="@dimen/browser_icon_button_size"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/icon_button_background_selected"
+                    style="@style/ArcturusDrawerHeaderButton.Bottom"
                     android:contentDescription="@string/action_back"
-                    android:scaleType="center"
-                    app:srcCompat="@drawable/ic_action_star"
-                    app:tint="?attr/iconColor" />
+                    app:srcCompat="@drawable/ic_action_star" />
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/material_grid_margin"
-                    android:layout_marginEnd="@dimen/material_grid_margin"
-                    android:fontFamily="sans-serif"
-                    android:gravity="center_vertical"
-                    android:maxLines="1"
-                    android:minHeight="?android:attr/listPreferredItemHeight"
-                    android:text="@string/action_bookmarks"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+                    style="@style/ArcturusDrawerHeaderTitle.Bottom"
+                    android:text="@string/action_bookmarks" />
             </LinearLayout>
 
             <EditText

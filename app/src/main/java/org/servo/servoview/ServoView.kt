@@ -7,7 +7,7 @@ package org.servo.servoview
 
 import android.content.Context
 import android.os.Handler
-import android.os.Looper
+import android.os.HandlerThread
 import android.util.AttributeSet
 import android.util.Log
 import android.util.Size
@@ -19,7 +19,7 @@ import android.view.SurfaceView
 import java.util.concurrent.atomic.AtomicBoolean
 
 open class ServoView : SurfaceView, Servo.RunCallback, Choreographer.FrameCallback {
-    private val glThread: GLThread
+    private val glLooperHandler: Handler
     private val surfaceHolderCallback: SurfaceHolderCallback
     private var servo: Servo? = null
     private var servoArgs: String? = null
@@ -42,10 +42,10 @@ open class ServoView : SurfaceView, Servo.RunCallback, Choreographer.FrameCallba
         isFocusableInTouchMode = true
         isClickable = true
         addTouchables(arrayListOf(this))
-        glThread = GLThread()
+        val glThread = HandlerThread("ServoGL").apply { start() }
+        glLooperHandler = Handler(glThread.looper)
         surfaceHolderCallback = SurfaceHolderCallback(this)
         holder.addCallback(surfaceHolderCallback)
-        glThread.start()
     }
 
     fun setClient(client: Servo.Client) {
@@ -97,7 +97,7 @@ open class ServoView : SurfaceView, Servo.RunCallback, Choreographer.FrameCallba
     }
 
     override fun inGLThread(f: Runnable) {
-        glThread.glLooperHandler!!.post(f)
+        glLooperHandler.post(f)
     }
 
     override fun inUIThread(f: Runnable) {
@@ -112,24 +112,17 @@ open class ServoView : SurfaceView, Servo.RunCallback, Choreographer.FrameCallba
         }
     }
 
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (event.keyCode != KeyEvent.KEYCODE_BACK) {
-            return rendererForDisplay()?.let {
-                it.onKeyDown(keyCode, event)
-                true
-            } ?: false
-        }
-        return false
-    }
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean =
+        dispatchKey(event) { onKeyDown(keyCode, event) }
 
-    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        if (event.keyCode != KeyEvent.KEYCODE_BACK) {
-            return rendererForDisplay()?.let {
-                it.onKeyUp(keyCode, event)
-                true
-            } ?: false
-        }
-        return false
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean =
+        dispatchKey(event) { onKeyUp(keyCode, event) }
+
+    private inline fun dispatchKey(event: KeyEvent, send: Servo.() -> Unit): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK) return false
+        val renderer = rendererForDisplay() ?: return false
+        renderer.send()
+        return true
     }
 
     fun commitText(text: String) {
@@ -162,12 +155,17 @@ open class ServoView : SurfaceView, Servo.RunCallback, Choreographer.FrameCallba
         when (action) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> renderer.touchDown(x, y, pointerId)
             MotionEvent.ACTION_MOVE -> renderer.touchMove(x, y, pointerId)
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> renderer.touchUp(x, y, pointerId)
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
+                renderer.touchUp(x, y, pointerId)
+                if (action == MotionEvent.ACTION_UP) performClick()
+            }
             MotionEvent.ACTION_CANCEL -> renderer.touchCancel(x, y, pointerId)
         }
 
         return true
     }
+
+    override fun performClick(): Boolean = super.performClick()
 
     override fun doFrame(frameTimeNanos: Long) {
         frameCallbackScheduled.set(false)
@@ -275,18 +273,6 @@ open class ServoView : SurfaceView, Servo.RunCallback, Choreographer.FrameCallba
         return servo
     }
 
-    private class GLThread : Thread() {
-        var glLooperHandler: Handler? = null
-
-        override fun run() {
-            Looper.prepare()
-
-            glLooperHandler = Handler(Looper.myLooper()!!)
-
-            Looper.loop()
-        }
-    }
-
     private class SurfaceHolderCallback(private val servoView: ServoView) : SurfaceHolder.Callback {
         var client: Servo.Client? = null
         var servoLog: String? = null
@@ -304,7 +290,7 @@ open class ServoView : SurfaceView, Servo.RunCallback, Choreographer.FrameCallba
                 val existing = sharedServo
                 if (existing != null) {
                     servoView.servo = existing
-                    val client = servoView.surfaceHolderCallback.client!!
+                    val client = client!!
                     existing.setClient(client)
                     sharedClient = client
                     existing.resumePainting(surface, size)
@@ -329,7 +315,7 @@ open class ServoView : SurfaceView, Servo.RunCallback, Choreographer.FrameCallba
                     surface,
                     ).also {
                         sharedServo = it
-                        sharedClient = servoView.surfaceHolderCallback.client
+                        sharedClient = client
                         servoView.paintingActive = true
                     }
                 }

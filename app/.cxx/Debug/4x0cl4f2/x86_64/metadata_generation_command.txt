@@ -1,0 +1,18 @@
+                        -H/home/kenneth/Solipsism/app/src/main/cpp
+-DCMAKE_SYSTEM_NAME=Android
+-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-DCMAKE_SYSTEM_VERSION=26
+-DANDROID_PLATFORM=android-26
+-DANDROID_ABI=x86_64
+-DCMAKE_ANDROID_ARCH_ABI=x86_64
+-DANDROID_NDK=/home/kenneth/Android/Sdk/ndk/29.0.14206865
+-DCMAKE_ANDROID_NDK=/home/kenneth/Android/Sdk/ndk/29.0.14206865
+-DCMAKE_TOOLCHAIN_FILE=/home/kenneth/Android/Sdk/ndk/29.0.14206865/build/cmake/android.toolchain.cmake
+-DCMAKE_MAKE_PROGRAM=/home/kenneth/Android/Sdk/cmake/3.31.6/bin/ninja
+-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/home/kenneth/Solipsism/app/build/intermediates/cxx/Debug/4x0cl4f2/obj/x86_64
+-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=/home/kenneth/Solipsism/app/build/intermediates/cxx/Debug/4x0cl4f2/obj/x86_64
+-DCMAKE_BUILD_TYPE=Debug
+-B/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/x86_64
+-GNinja
+                        Build command args: []
+                        Version: 2

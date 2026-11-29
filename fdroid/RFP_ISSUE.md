@@ -1,4 +1,4 @@
-# New app: Solipsism Browser
+# New app: Arcturus Browser
 
 * [x] The app complies with the inclusion criteria.
 * [x] The app is not already listed in the F-Droid repository or issue tracker.
@@ -9,7 +9,7 @@
 
 #### APPLICATION ID
 
-`com.krystelligence.solipsism`
+`com.arcturus.browser`
 
 ```yaml
 Categories:
@@ -20,7 +20,7 @@ SourceCode: https://github.com/Kenneth-Cho-InfoSec/Solipsism
 IssueTracker: https://github.com/Kenneth-Cho-InfoSec/Solipsism/issues
 Donate: https://ko-fi.com/kennethchoinfosec
 
-AutoName: Solipsism Browser
+AutoName: Arcturus Browser
 
 RepoType: git
 Repo: https://github.com/Kenneth-Cho-InfoSec/Solipsism.git
@@ -28,7 +28,7 @@ Repo: https://github.com/Kenneth-Cho-InfoSec/Solipsism.git
 
 #### Why do you want this app added to F-Droid?
 
-Solipsism Browser is a privacy-aware Android browser with a rail-first, one-handed interface, compact controls, incognito browsing, ad blocking, Decoy Mode, QR scanning, and installable website shortcuts. It provides native mobile browser features rather than wrapping a single website, and it has no advertising SDKs, analytics SDKs, Firebase, or Google Play Services dependencies.
+Arcturus Browser is a privacy-aware Android browser with a rail-first, one-handed interface, compact controls, incognito browsing, ad blocking, Decoy Mode, QR scanning, and installable website shortcuts. It provides native mobile browser features rather than wrapping a single website, and it has no advertising SDKs, analytics SDKs, Firebase, or Google Play Services dependencies.
 
 #### Summary
 
@@ -36,7 +36,7 @@ Rail-first browser with privacy tools and one-handed controls
 
 #### Description
 
-Solipsism Browser is a rail-first Android WebView browser designed around one-handed browsing. Navigation, tabs, search, QR scanning, refresh, and the overflow menu live in a compact side rail that can be placed on the left or right.
+Arcturus Browser is a rail-first Android WebView browser designed around one-handed browsing. Navigation, tabs, search, QR scanning, refresh, and the overflow menu live in a compact side rail that can be placed on the left or right.
 
 The browser focuses on mobile ergonomics, privacy-aware controls, and a tactile Material Design 3 Expressive-inspired interface.
 

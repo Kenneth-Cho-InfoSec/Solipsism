@@ -1,0 +1,55 @@
+module peek_policy;
+
+import std::str::str_contains;
+import std::str::str_ends_with;
+
+// Gesture verdicts: 0 = stay, 1 = dismiss_down, 2 = promote_up, 3 = snap_split_side
+pub fun classify_peek_gesture(dx_px: Float64, dy_px: Float64, dt_ms: Float64, sheet_h_px: Float64): Int32 {
+    val safe_dt: Float64 = if (dt_ms < 16.0) { 0.016 } else { dt_ms / 1000.0 };
+    val vx: Float64 = dx_px / safe_dt;
+    val vy: Float64 = dy_px / safe_dt;
+    val abs_dx: Float64 = if (dx_px < 0.0) { -dx_px } else { dx_px };
+    val abs_dy: Float64 = if (dy_px < 0.0) { -dy_px } else { dy_px };
+    val abs_vx: Float64 = if (vx < 0.0) { -vx } else { vx };
+
+    if (abs_dx > abs_dy * 1.35 && (abs_dx > 140.0 || abs_vx > 900.0)) {
+        return 3;
+    }
+    if (dy_px > sheet_h_px * 0.28 || vy > 1100.0) {
+        return 1;
+    }
+    if (dy_px < -120.0 || vy < -1100.0) {
+        return 2;
+    }
+    0
+}
+
+fun is_excluded_from_peek(url: String, host: String): Bool {
+    if (str_contains(url.clone(), "/oauth") ||
+        str_contains(url.clone(), "/authorize") ||
+        str_contains(url.clone(), "/login") ||
+        str_contains(url.clone(), "/signin") ||
+        str_contains(url.clone(), "/checkout") ||
+        str_contains(host.clone(), "accounts.google.") ||
+        str_contains(host.clone(), "stripe.com") ||
+        str_contains(host, "paypal.com")) {
+        return true;
+    }
+    if (str_ends_with(url.clone(), ".apk") ||
+        str_ends_with(url.clone(), ".pdf") ||
+        str_ends_with(url, ".zip")) {
+        return true;
+    }
+    false
+}
+
+// Link routing: 0 = normal_nav, 1 = open_peek, 2 = force_full_tab
+pub fun classify_link_action(source_host: String, target_host: String, target_url: String, peek_external_only: Bool): Int32 {
+    if (is_excluded_from_peek(target_url, target_host.clone())) {
+        return 2;
+    }
+    if (source_host == target_host) {
+        return if (peek_external_only) { 0 } else { 1 };
+    }
+    1
+}

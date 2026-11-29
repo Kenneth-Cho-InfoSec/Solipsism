@@ -24,6 +24,9 @@
             android:title="@string/userscripts_import_url" />
     </PreferenceCategory>
     <PreferenceCategory
+        android:key="userscripts_studio_library"
+        android:title="@string/userscript_studio_library" />
+    <PreferenceCategory
         android:key="userscripts_list"
         android:title="@string/userscripts_installed" />
 </PreferenceScreen>

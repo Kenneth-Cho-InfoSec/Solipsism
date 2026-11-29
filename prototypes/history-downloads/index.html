@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Solipsism utility surfaces</title>
+  <title>Arcturus utility surfaces</title>
   <style>
     @font-face{font-family:GoogleSans;src:url("../../app/src/main/assets/fonts/google_sans_flex_500.ttf") format("truetype");font-weight:400 800;font-display:swap}
     :root{color-scheme:dark;--page:#101a18;--surface:#202b29;--surface-2:#17221f;--rail:#050707;--rail-control:#202a29;--ink:#f4fffb;--muted:#bed7d1;--accent:#8de2d5;--accent-ink:#003833;--selected:#006f68;--line:rgba(220,245,238,.12);--ease:cubic-bezier(.2,.8,.2,1)}
@@ -20,16 +20,16 @@
   </style>
 </head>
 <body>
-<main class="browser-frame"><section class="page" aria-label="Solipsism utility page"><div class="page-content">
+<main class="browser-frame"><section class="page" aria-label="Arcturus utility page"><div class="page-content">
   <header class="surface-head"><div class="head-icon" aria-hidden="true">☷</div><h1 class="head-title" id="title">Tabs</h1><button class="head-action" id="add" type="button" aria-label="Open a new tab">+</button></header>
   <nav class="view-switch" role="tablist" aria-label="Utility surfaces"><button role="tab" id="tabs-view" aria-selected="true" type="button">Tabs</button><button role="tab" id="history-view" aria-selected="false" type="button">History</button><button role="tab" id="downloads-view" aria-selected="false" type="button">Downloads</button></nav>
   <div class="toolbar"><button class="primary" id="clear" type="button">Clear all tabs</button><input class="search" id="search" type="search" placeholder="Search tabs" aria-label="Search tabs"></div>
   <section class="rows" id="rows" aria-live="polite"></section><p class="empty" id="empty">Nothing matches this view.</p>
   <p class="settings-note"><strong>Settings surface mirrored from the app</strong><br>General, Display, Privacy, Accessibility, Audio, Haptics, Ad blocking, Malware Scanner and Userscripts are grouped as independent settings categories. Rail utility action, rail position and rail size live in Display.</p>
-</div></section><aside class="rail" aria-label="Solipsism rail"><div class="rail-top"><div class="rail-tab" aria-label="Five open tabs">5</div><button class="rail-control" type="button" aria-label="Refresh">↻</button><button class="rail-utility" type="button" aria-label="QR scanner">⌗<span>⌗</span></button></div><div class="rail-bottom"><nav class="rail-nav" aria-label="Browser navigation"><button type="button" aria-label="Back">←</button><button type="button" aria-label="Forward">→</button></nav><button class="rail-home" type="button" aria-label="Home">⌂</button><button class="rail-more" type="button" aria-label="More options">⋮</button></div></aside></main><div class="toast" id="toast" role="status"></div>
+</div></section><aside class="rail" aria-label="Arcturus rail"><div class="rail-top"><div class="rail-tab" aria-label="Five open tabs">5</div><button class="rail-control" type="button" aria-label="Refresh">↻</button><button class="rail-utility" type="button" aria-label="QR scanner">⌗<span>⌗</span></button></div><div class="rail-bottom"><nav class="rail-nav" aria-label="Browser navigation"><button type="button" aria-label="Back">←</button><button type="button" aria-label="Forward">→</button></nav><button class="rail-home" type="button" aria-label="Home">⌂</button><button class="rail-more" type="button" aria-label="More options">⋮</button></div></aside></main><div class="toast" id="toast" role="status"></div>
 <script>
-const tabs=[['Homepage','Homepage','globe'],['小薯茄方向愈行愈錯 | LIHKG','lihkg.com/thread/4142738/page/1','star'],['row and column - Google Search','google.com/search?client=solipsism','star'],['Homepage','Homepage','globe'],['row and column - Google Search','google.com/search?client=solipsism&sca_esv=bc9dbc','google']];
-const history=[['row and column - Google Search','https://www.google.com/search?client=solipsism','Today · 21:14'],['小薯茄方向愈行愈錯 | LIHKG','https://lihkg.com/thread/4142738/page/1','Yesterday · 19:42'],['LIHKG 討論區','https://lihkg.com/','Mon · 18:22']];
+const tabs=[['Homepage','Homepage','globe'],['小薯茄方向愈行愈錯 | LIHKG','lihkg.com/thread/4142738/page/1','star'],['row and column - Google Search','google.com/search?client=arcturus','star'],['Homepage','Homepage','globe'],['row and column - Google Search','google.com/search?client=arcturus&sca_esv=bc9dbc','google']];
+const history=[['row and column - Google Search','https://www.google.com/search?client=arcturus','Today · 21:14'],['小薯茄方向愈行愈錯 | LIHKG','https://lihkg.com/thread/4142738/page/1','Yesterday · 19:42'],['LIHKG 討論區','https://lihkg.com/','Mon · 18:22']];
 const downloads=[['IMG_2026-08-08.jpg','3.4 MB · JPEG image','Today · 19:31'],['travel-itinerary-2026-08-08.pdf','1.2 MB · PDF document','Today · 20:47']];
 const requestedView=new URLSearchParams(location.search).get('view');
 const state={view:['tabs','history','downloads'].includes(requestedView)?requestedView:'tabs',query:''}, rows=document.getElementById('rows'), empty=document.getElementById('empty'), title=document.getElementById('title'), clear=document.getElementById('clear'), search=document.getElementById('search'), toast=document.getElementById('toast');

@@ -12,8 +12,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:gravity="center_vertical">
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -37,7 +36,7 @@
             android:id="@+id/close_button"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="@drawable/solipsism_blend_button_background"
+            android:background="@drawable/arcturus_blend_button_background"
             android:contentDescription="@string/action_cancel"
             android:src="@drawable/ic_action_delete"
             app:tint="?attr/iconColor" />
@@ -46,13 +45,13 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginEnd="8dp"
-            android:background="@drawable/solipsism_blend_button_background"
+            android:background="@drawable/arcturus_blend_button_background"
             android:contentDescription="@string/screenshot_studio_clear_selection"
             android:src="@drawable/ic_action_refresh"
             app:tint="?attr/iconColor" />
     </LinearLayout>
 
-    <com.krystelligence.solipsism.screenshot.ScreenshotCanvasView
+    <com.arcturus.browser.screenshot.ScreenshotCanvasView
         android:id="@+id/screenshot_canvas"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -63,8 +62,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content">
         <com.google.android.material.button.MaterialButton
             android:id="@+id/save_button"
             style="@style/Widget.Material3.Button.TonalButton"
@@ -73,6 +71,18 @@
             android:layout_weight="1"
             android:minHeight="56dp"
             android:text="@string/screenshot_studio_save"
+            android:textColor="?attr/colorOnSurface"
+            app:backgroundTint="?attr/colorSecondaryContainer"
+            app:cornerRadius="20dp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/redact_button"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:minHeight="56dp"
+            android:text="@string/screenshot_studio_redact"
             android:textColor="?attr/colorOnSurface"
             app:backgroundTint="?attr/colorSecondaryContainer"
             app:cornerRadius="20dp" />

@@ -90,8 +90,8 @@ jobs:
           fi
           test -d "$APP_PATH" || { echo "ERROR: iosApp.app not found under $DERIVED"; exit 1; }
           xcrun simctl install "$SIM_UDID" "$APP_PATH"
-          if ! xcrun simctl launch "$SIM_UDID" com.solipsism.spike.iosApp; then
-            echo "ERROR: failed to launch com.solipsism.spike.iosApp on simulator $SIM_UDID"
+          if ! xcrun simctl launch "$SIM_UDID" com.arcturus.spike.iosApp; then
+            echo "ERROR: failed to launch com.arcturus.spike.iosApp on simulator $SIM_UDID"
             xcrun simctl shutdown "$SIM_UDID" || true
             exit 1
           fi

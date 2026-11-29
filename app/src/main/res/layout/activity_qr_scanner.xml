@@ -51,7 +51,7 @@
             android:id="@+id/close_button"
             android:layout_width="@dimen/browser_icon_button_size"
             android:layout_height="@dimen/browser_icon_button_size"
-            android:background="@drawable/solipsism_blend_button_background"
+            android:background="@drawable/arcturus_blend_button_background"
             android:contentDescription="@android:string/cancel"
             android:padding="8dp"
             app:srcCompat="@drawable/ic_action_back"

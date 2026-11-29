@@ -6,7 +6,7 @@
             android:icon="@drawable/ic_settings_download"
             android:key="export_bookmark"
             android:title="@string/export_bookmarks"/>
-        <com.krystelligence.solipsism.settings.preference.LongPressPreference
+        <com.arcturus.browser.settings.preference.LongPressPreference
             android:icon="@drawable/ic_action_plus"
             android:key="import_bookmark"
             android:title="@string/import_backup"

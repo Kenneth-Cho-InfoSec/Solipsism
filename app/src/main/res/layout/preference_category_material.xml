@@ -21,7 +21,7 @@
         android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="15sp"
         android:textStyle="bold"
-        android:textAppearance="@style/TextAppearance.Solipsism.PreferenceCategory" />
+        android:textAppearance="@style/TextAppearance.Arcturus.PreferenceCategory" />
 
     <TextView
         android:id="@android:id/summary"
@@ -29,7 +29,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:maxLines="4"
-        android:textAppearance="@style/TextAppearance.Solipsism.PreferenceSummary"
+        android:textAppearance="@style/TextAppearance.Arcturus.PreferenceSummary"
         android:visibility="gone" />
 
 </LinearLayout>

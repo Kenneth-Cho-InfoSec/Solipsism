@@ -71,12 +71,12 @@
 # Mezzanine uses generated reader classes and canonical interface names at runtime.
 -keep class com.anthonycr.mezzanine.** { *; }
 -keepnames class com.anthonycr.mezzanine.**
--keep class com.krystelligence.solipsism.html.bookmark.BookmarkPageReader { *; }
--keep class com.krystelligence.solipsism.html.homepage.HomePageReader { *; }
--keep class com.krystelligence.solipsism.html.ListPageReader { *; }
--keep class com.krystelligence.solipsism.js.InvertPage { *; }
--keep class com.krystelligence.solipsism.js.TextReflow { *; }
--keep class com.krystelligence.solipsism.js.ThemeColor { *; }
+-keep class com.arcturus.browser.html.bookmark.BookmarkPageReader { *; }
+-keep class com.arcturus.browser.html.homepage.HomePageReader { *; }
+-keep class com.arcturus.browser.html.ListPageReader { *; }
+-keep class com.arcturus.browser.js.InvertPage { *; }
+-keep class com.arcturus.browser.js.TextReflow { *; }
+-keep class com.arcturus.browser.js.ThemeColor { *; }
 
 # Servo invokes these callbacks by JNI method name from the embedded native renderer.
 # Keep both the wrapper and callback members stable in minified release builds.
@@ -86,7 +86,7 @@
 -keep class org.servo.servoview.Servo$* { *; }
 -keep class org.servo.servoview.ServoView { *; }
 -keep class org.servo.servoview.ServoView$* { *; }
--keep class com.krystelligence.solipsism.browser.engine.AntaresSessionView { *; }
+-keep class com.arcturus.browser.browser.engine.AntaresSessionView { *; }
 
 -keepclassmembers enum * {
     public static **[] values();

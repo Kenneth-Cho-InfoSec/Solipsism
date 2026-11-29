@@ -16,7 +16,7 @@ interface IAntaresSession {
     Bundle surface();
     oneway void resize(int width, int height);
     oneway void loadUrl(String url);
-    /** Loads generated offline HTML from a descriptor owned by Solipsism. */
+    /** Loads generated offline HTML from a descriptor owned by Arcturus. */
     oneway void loadHtml(in ParcelFileDescriptor htmlFile);
     oneway void goBack();
     oneway void goForward();
@@ -33,7 +33,7 @@ interface IAntaresSession {
      * applied the change. Browser chrome uses this acknowledgement before requesting the IME.
      */
     boolean setInputEnabled(boolean enabled);
-    /** Forwards touch input when Solipsism's browser chrome is composited above the renderer. */
+    /** Forwards touch input when Arcturus's browser chrome is composited above the renderer. */
     oneway void dispatchTouchEvent(in MotionEvent event);
     /** Performs a primary-pointer click at renderer-local coordinates. */
     oneway void click(float x, float y);

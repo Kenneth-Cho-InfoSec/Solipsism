@@ -5,12 +5,10 @@
     <!-- Settings themes -->
     <style name="Theme.SettingsTheme" parent="Theme.LightTheme">
         <item name="android:windowBackground">@null</item>
-        <item name="toolbarSettingsBackground">@drawable/toolbar_expressive</item>
     </style>
 
     <style name="Theme.SettingsTheme.Dark" parent="Theme.DarkTheme">
         <item name="android:windowBackground">@null</item>
-        <item name="toolbarSettingsBackground">@drawable/toolbar_expressive</item>
 
         <!-- Dark settings has a special primary dark -->
         <item name="colorPrimaryDark">?attr/colorSurfaceContainer</item>
@@ -18,37 +16,30 @@
 
     <style name="Theme.SettingsTheme.Black" parent="Theme.BlackTheme">
         <item name="android:windowBackground">@null</item>
-        <item name="toolbarSettingsBackground">@drawable/toolbar_expressive</item>
     </style>
 
     <!-- Regular themes -->
     <style name="Theme.LightTheme" parent="Theme.BaseLightTheme">
         <item name="searchBackground">@drawable/search_background_expressive</item>
         <item name="listBackground">@drawable/list_bg</item>
-        <item name="progressBackgroundColor">@color/md3_primary_container</item>
         <item name="sheetBackground">@color/md3_surface_container</item>
         <item name="sheetHeaderBackground">@color/md3_surface_container_high</item>
-        <item name="sheetFooterBackground">@color/md3_surface_container_high</item>
         <item name="sheetHandleColor">@color/md3_outline</item>
     </style>
 
     <style name="Theme.DarkTheme" parent="Theme.BaseDarkTheme">
         <item name="searchBackground">@drawable/search_background_expressive</item>
         <item name="listBackground">@drawable/list_bg</item>
-        <item name="progressBackgroundColor">@color/md3_dark_primary_container</item>
         <item name="sheetBackground">@color/md3_dark_surface_container</item>
         <item name="sheetHeaderBackground">@color/md3_dark_surface_container_high</item>
-        <item name="sheetFooterBackground">@color/md3_dark_surface_container_high</item>
         <item name="sheetHandleColor">@color/md3_dark_outline</item>
     </style>
 
     <style name="Theme.BlackTheme" parent="Theme.BaseBlackTheme">
         <item name="searchBackground">@drawable/search_background_expressive</item>
         <item name="listBackground">@drawable/list_bg</item>
-        <item name="progressBackgroundColor">@color/black</item>
         <item name="sheetBackground">@color/md3_black_surface_container</item>
         <item name="sheetHeaderBackground">@color/md3_black_surface_container_high</item>
-        <item name="sheetFooterBackground">@color/md3_black_surface_container_high</item>
         <item name="sheetHandleColor">@color/md3_dark_outline</item>
     </style>
 
@@ -81,11 +72,10 @@
         <item name="android:navigationBarColor">@color/md3_surface_container</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Solipsism</item>
-        <item name="popupMenuStyle">@style/Widget.Solipsism.PopupMenu</item>
-        <item name="toolbarStyle">@style/Widget.Solipsism.Toolbar</item>
-        <item name="toolbarSurfaceStyle">@style/Widget.Solipsism.Toolbar.Surface</item>
-        <item name="drawerBackground">@color/md3_surface_container</item>
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Arcturus</item>
+        <item name="popupMenuStyle">@style/Widget.Arcturus.PopupMenu</item>
+        <item name="toolbarStyle">@style/Widget.Arcturus.Toolbar</item>
+        <item name="toolbarSurfaceStyle">@style/Widget.Arcturus.Toolbar.Surface</item>
         <item name="railBackground">@color/md3_surface_container_low</item>
         <item name="dividerColor">@color/md3_outline_variant</item>
 
@@ -106,8 +96,8 @@
         <item name="actionOverflowButtonStyle">@style/overFlowButtonStyle</item>
 
         <!-- Alert dialogs -->
-        <item name="alertDialogTheme">@style/MaterialDialogStyle.Light</item>
-        <item name="materialAlertDialogTheme">@style/MaterialDialogStyle.Light</item>
+        <item name="alertDialogTheme">@style/MaterialDialogStyle</item>
+        <item name="materialAlertDialogTheme">@style/MaterialDialogStyle</item>
 
     </style>
 
@@ -139,11 +129,10 @@
         <item name="android:navigationBarColor">@color/md3_dark_surface_container</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Solipsism</item>
-        <item name="popupMenuStyle">@style/Widget.Solipsism.PopupMenu</item>
-        <item name="toolbarStyle">@style/Widget.Solipsism.Toolbar</item>
-        <item name="toolbarSurfaceStyle">@style/Widget.Solipsism.Toolbar.Surface</item>
-        <item name="drawerBackground">@color/md3_dark_surface_container</item>
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Arcturus</item>
+        <item name="popupMenuStyle">@style/Widget.Arcturus.PopupMenu</item>
+        <item name="toolbarStyle">@style/Widget.Arcturus.Toolbar</item>
+        <item name="toolbarSurfaceStyle">@style/Widget.Arcturus.Toolbar.Surface</item>
         <item name="railBackground">@color/md3_dark_surface_container_low</item>
         <item name="dividerColor">@color/md3_dark_outline_variant</item>
 
@@ -164,185 +153,135 @@
         <item name="actionOverflowButtonStyle">@style/overFlowButtonStyle</item>
 
         <!-- Alert dialogs -->
-        <item name="alertDialogTheme">@style/MaterialDialogStyle.Dark</item>
-        <item name="materialAlertDialogTheme">@style/MaterialDialogStyle.Dark</item>
+        <item name="alertDialogTheme">@style/MaterialDialogStyle</item>
+        <item name="materialAlertDialogTheme">@style/MaterialDialogStyle</item>
     </style>
 
-    <style name="Theme.BaseBlackTheme" parent="Theme.Material3Expressive.Dark.NoActionBar">
+    <style name="Theme.BaseBlackTheme" parent="Theme.BaseDarkTheme">
 
         <!-- Theme Colors -->
         <item name="colorPrimary">@color/black</item>
-        <item name="colorPrimaryContainer">@color/md3_dark_primary_container</item>
         <item name="colorPrimaryDark">@color/black</item>
-        <item name="colorAccent">@color/md3_dark_primary</item>
-        <item name="colorSecondary">@color/md3_dark_secondary</item>
-        <item name="colorSecondaryContainer">@color/md3_dark_secondary_container</item>
-        <item name="colorTertiary">@color/md3_dark_tertiary</item>
-        <item name="colorTertiaryContainer">@color/md3_dark_tertiary_container</item>
         <item name="colorSurface">@color/black</item>
         <item name="colorSurfaceContainerLow">@color/md3_black_surface_container_low</item>
         <item name="colorSurfaceContainer">@color/md3_black_surface_container</item>
         <item name="colorSurfaceContainerHigh">@color/md3_black_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/md3_black_surface_container_highest</item>
-        <item name="colorOnPrimary">@color/md3_dark_on_primary</item>
-        <item name="colorOnSecondary">@color/md3_dark_on_secondary</item>
-        <item name="colorOnTertiary">@color/md3_dark_on_tertiary</item>
-        <item name="colorOnSurface">@color/md3_dark_on_surface</item>
-        <item name="colorOnSurfaceVariant">@color/md3_dark_on_surface_variant</item>
-        <item name="colorOutline">@color/md3_dark_outline</item>
-        <item name="colorOutlineVariant">@color/md3_dark_outline_variant</item>
-        <item name="colorError">@color/md3_dark_error</item>
         <item name="android:colorBackground">@color/black</item>
         <item name="android:navigationBarColor">@color/black</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Solipsism</item>
-        <item name="popupMenuStyle">@style/Widget.Solipsism.PopupMenu</item>
-        <item name="toolbarStyle">@style/Widget.Solipsism.Toolbar</item>
-        <item name="toolbarSurfaceStyle">@style/Widget.Solipsism.Toolbar.Surface</item>
-        <item name="drawerBackground">@color/md3_black_surface_container</item>
         <item name="railBackground">@color/black</item>
         <item name="dividerColor">@color/md3_black_surface_container_highest</item>
 
-        <item name="iconColor">@color/icon_dark_theme</item>
-        <item name="iconColorState">@color/state_color_icons_dark</item>
-
         <item name="autoCompleteBackgroundColor">@color/md3_black_surface_container_high</item>
-        <item name="autoCompleteTitleColor">@color/md3_dark_on_surface</item>
-        <item name="autoCompleteUrlColor">@color/md3_dark_on_surface_variant</item>
-
-        <item name="selectedBackground">@color/md3_dark_primary_container</item>
-
-        <item name="windowNoTitle">true</item>
-        <item name="windowActionBar">false</item>
-        <item name="android:windowContentOverlay">@null</item>
-
-        <!-- Overflow menu -->
-        <item name="actionOverflowButtonStyle">@style/overFlowButtonStyle</item>
-
-        <!-- Alert dialogs -->
-        <item name="alertDialogTheme">@style/MaterialDialogStyle.Black</item>
-        <item name="materialAlertDialogTheme">@style/MaterialDialogStyle.Black</item>
     </style>
 
     <!-- User-selectable accent overlays. The surface and text roles remain theme-specific. -->
     <style name="ThemeOverlay" />
-    <style name="ThemeOverlay.Solipsism" />
-    <style name="ThemeOverlay.Solipsism.Accent" />
-    <style name="ThemeOverlay.Solipsism.Accent.Base" />
-    <style name="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus" />
+    <style name="ThemeOverlay.Arcturus.Accent" />
+    <style name="ThemeOverlay.Arcturus.Accent.Base">
+        <item name="selectedBackground">?attr/colorPrimaryContainer</item>
+        <item name="sheetBackground">?attr/colorSurfaceContainer</item>
+        <item name="sheetHeaderBackground">?attr/colorSurfaceContainerHigh</item>
+        <item name="sheetHandleColor">?attr/colorOutline</item>
+        <item name="dividerColor">?attr/colorOutlineVariant</item>
+        <item name="autoCompleteBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+    </style>
+    <style name="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorOnSecondary">#FFFFFF</item>
         <item name="colorOnTertiary">#FFFFFF</item>
-        <item name="selectedBackground">?attr/colorPrimaryContainer</item>
-        <item name="progressBackgroundColor">?attr/colorPrimaryContainer</item>
-        <item name="sheetBackground">?attr/colorSurfaceContainer</item>
-        <item name="sheetHeaderBackground">?attr/colorSurfaceContainerHigh</item>
-        <item name="sheetFooterBackground">?attr/colorSurfaceContainerHigh</item>
-        <item name="sheetHandleColor">?attr/colorOutline</item>
-        <item name="drawerBackground">?attr/colorSurfaceContainer</item>
-        <item name="dividerColor">?attr/colorOutlineVariant</item>
-        <item name="autoCompleteBackgroundColor">?attr/colorSurfaceContainerHigh</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorOnPrimary">#101010</item>
         <item name="colorOnSecondary">#101010</item>
         <item name="colorOnTertiary">#101010</item>
-        <item name="selectedBackground">?attr/colorPrimaryContainer</item>
-        <item name="progressBackgroundColor">?attr/colorPrimaryContainer</item>
-        <item name="sheetBackground">?attr/colorSurfaceContainer</item>
-        <item name="sheetHeaderBackground">?attr/colorSurfaceContainerHigh</item>
-        <item name="sheetFooterBackground">?attr/colorSurfaceContainerHigh</item>
-        <item name="sheetHandleColor">?attr/colorOutline</item>
-        <item name="drawerBackground">?attr/colorSurfaceContainer</item>
-        <item name="dividerColor">?attr/colorOutlineVariant</item>
-        <item name="autoCompleteBackgroundColor">?attr/colorSurfaceContainerHigh</item>
     </style>
 
-    <style name="ThemeOverlay.Solipsism.Accent.Teal_Light" parent="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus.Accent.Teal_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">#006A6A</item><item name="colorPrimaryContainer">#9CF1EE</item>
         <item name="colorSecondary">#4A6361</item><item name="colorSecondaryContainer">#CCE8E5</item>
         <item name="colorTertiary">#6B5D7B</item><item name="colorTertiaryContainer">#F2DAFF</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Blue_Light" parent="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus.Accent.Blue_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">#2563EB</item><item name="colorPrimaryContainer">#D8E2FF</item>
         <item name="colorSecondary">#585E71</item><item name="colorSecondaryContainer">#DCE2F9</item>
         <item name="colorTertiary">#725572</item><item name="colorTertiaryContainer">#FFD7F3</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Indigo_Light" parent="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus.Accent.Indigo_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">#4F46E5</item><item name="colorPrimaryContainer">#E0E0FF</item>
         <item name="colorSecondary">#5C5D72</item><item name="colorSecondaryContainer">#E1E0F9</item>
         <item name="colorTertiary">#76586A</item><item name="colorTertiaryContainer">#FFD9E5</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Purple_Light" parent="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus.Accent.Purple_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">#7C3AED</item><item name="colorPrimaryContainer">#EADDFF</item>
         <item name="colorSecondary">#655A6F</item><item name="colorSecondaryContainer">#ECDDF4</item>
         <item name="colorTertiary">#805248</item><item name="colorTertiaryContainer">#FFDBD1</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Pink_Light" parent="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus.Accent.Pink_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">#DB2777</item><item name="colorPrimaryContainer">#FFD9E5</item>
         <item name="colorSecondary">#745663</item><item name="colorSecondaryContainer">#FFD9E5</item>
         <item name="colorTertiary">#765C2E</item><item name="colorTertiaryContainer">#FFDEA6</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Red_Light" parent="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus.Accent.Red_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">#DC2626</item><item name="colorPrimaryContainer">#FFDAD6</item>
         <item name="colorSecondary">#765654</item><item name="colorSecondaryContainer">#FFDBD7</item>
         <item name="colorTertiary">#715B2E</item><item name="colorTertiaryContainer">#FFDEA6</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Orange_Light" parent="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus.Accent.Orange_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">#EA580C</item><item name="colorPrimaryContainer">#FFDBCA</item>
         <item name="colorSecondary">#765A4E</item><item name="colorSecondaryContainer">#FFDBC9</item>
         <item name="colorTertiary">#655F31</item><item name="colorTertiaryContainer">#E9E7AA</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Green_Light" parent="ThemeOverlay.Solipsism.Accent.Base.Light">
+    <style name="ThemeOverlay.Arcturus.Accent.Green_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">#16A34A</item><item name="colorPrimaryContainer">#A4F4AF</item>
         <item name="colorSecondary">#526553</item><item name="colorSecondaryContainer">#D4E8D3</item>
         <item name="colorTertiary">#376477</item><item name="colorTertiaryContainer">#BDEAF8</item>
     </style>
 
-    <style name="ThemeOverlay.Solipsism.Accent.Teal_Dark" parent="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Teal_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorAccent">#80D5D1</item><item name="colorPrimary">#00504F</item><item name="colorPrimaryContainer">#00504F</item>
         <item name="colorSurface">#101918</item><item name="colorSurfaceContainerLow">#141D1C</item><item name="colorSurfaceContainer">#172120</item><item name="colorSurfaceContainerHigh">#222B2A</item><item name="colorSurfaceContainerHighest">#2D3635</item>
         <item name="colorSecondary">#B0CCCA</item><item name="colorSecondaryContainer">#324B49</item>
         <item name="colorTertiary">#D6BEE6</item><item name="colorTertiaryContainer">#534160</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Blue_Dark" parent="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Blue_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorAccent">#B1C5FF</item><item name="colorPrimary">#084399</item><item name="colorPrimaryContainer">#084399</item>
         <item name="colorSurface">#10141F</item><item name="colorSurfaceContainerLow">#151A27</item><item name="colorSurfaceContainer">#1B2232</item><item name="colorSurfaceContainerHigh">#252E42</item><item name="colorSurfaceContainerHighest">#303B53</item>
         <item name="colorSecondary">#C0C6DD</item><item name="colorSecondaryContainer">#414659</item>
         <item name="colorTertiary">#E2BBDD</item><item name="colorTertiaryContainer">#5A3F58</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Indigo_Dark" parent="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Indigo_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorAccent">#BEC2FF</item><item name="colorPrimary">#37349A</item><item name="colorPrimaryContainer">#37349A</item>
         <item name="colorSurface">#11111F</item><item name="colorSurfaceContainerLow">#17172A</item><item name="colorSurfaceContainer">#1F1F38</item><item name="colorSurfaceContainerHigh">#29294A</item><item name="colorSurfaceContainerHighest">#34345C</item>
         <item name="colorSecondary">#C5C5E0</item><item name="colorSecondaryContainer">#45455B</item>
         <item name="colorTertiary">#E8B9C9</item><item name="colorTertiaryContainer">#5B414A</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Purple_Dark" parent="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Purple_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorAccent">#D0BCFF</item><item name="colorPrimary">#4F378B</item><item name="colorPrimaryContainer">#4F378B</item>
         <item name="colorSurface">#15101F</item><item name="colorSurfaceContainerLow">#1C1628</item><item name="colorSurfaceContainer">#261E36</item><item name="colorSurfaceContainerHigh">#32284A</item><item name="colorSurfaceContainerHighest">#3E325D</item>
         <item name="colorSecondary">#D0C2D8</item><item name="colorSecondaryContainer">#4A4458</item>
         <item name="colorTertiary">#F5B9A8</item><item name="colorTertiaryContainer">#603D35</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Pink_Dark" parent="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Pink_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorAccent">#FFB0CA</item><item name="colorPrimary">#8F0F4C</item><item name="colorPrimaryContainer">#8F0F4C</item>
         <item name="colorSurface">#1E1018</item><item name="colorSurfaceContainerLow">#28151F</item><item name="colorSurfaceContainer">#351C29</item><item name="colorSurfaceContainerHigh">#452436</item><item name="colorSurfaceContainerHighest">#552B42</item>
         <item name="colorSecondary">#E4BDC8</item><item name="colorSecondaryContainer">#5A3F48</item>
         <item name="colorTertiary">#E5C58D</item><item name="colorTertiaryContainer">#59441F</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Red_Dark" parent="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Red_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorAccent">#FFB4AB</item><item name="colorPrimary">#930006</item><item name="colorPrimaryContainer">#930006</item>
         <item name="colorSurface">#1D1010</item><item name="colorSurfaceContainerLow">#271515</item><item name="colorSurfaceContainer">#351C1C</item><item name="colorSurfaceContainerHigh">#452424</item><item name="colorSurfaceContainerHighest">#572C2C</item>
         <item name="colorSecondary">#E7BDB8</item><item name="colorSecondaryContainer">#5D3F3C</item>
         <item name="colorTertiary">#DFC58A</item><item name="colorTertiaryContainer">#55451B</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Orange_Dark" parent="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Orange_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorAccent">#FFB695</item><item name="colorPrimary">#8B2F00</item><item name="colorPrimaryContainer">#8B2F00</item>
         <item name="colorSurface">#1D140E</item><item name="colorSurfaceContainerLow">#281B12</item><item name="colorSurfaceContainer">#352319</item><item name="colorSurfaceContainerHigh">#452E21</item><item name="colorSurfaceContainerHighest">#573A28</item>
         <item name="colorSecondary">#E6BFAE</item><item name="colorSecondaryContainer">#5C4035</item>
         <item name="colorTertiary">#D2CC8D</item><item name="colorTertiaryContainer">#4D4D1F</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Green_Dark" parent="ThemeOverlay.Solipsism.Accent.Base.Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Green_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
         <item name="colorAccent">#88D992</item><item name="colorPrimary">#00531F</item><item name="colorPrimaryContainer">#00531F</item>
         <item name="colorSurface">#101B14</item><item name="colorSurfaceContainerLow">#14261A</item><item name="colorSurfaceContainer">#1B3221</item><item name="colorSurfaceContainerHigh">#26442D</item><item name="colorSurfaceContainerHighest">#31573A</item>
         <item name="colorSecondary">#B8CCB5</item><item name="colorSecondaryContainer">#394B39</item>
@@ -350,167 +289,289 @@
     </style>
 
     <!-- AMOLED keeps only the deepest surface pure black; elevated containers retain contrast. -->
-    <style name="ThemeOverlay.Solipsism.Accent.Teal_Black" parent="ThemeOverlay.Solipsism.Accent.Teal_Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Teal_Black" parent="ThemeOverlay.Arcturus.Accent.Teal_Dark">
         <item name="colorSurface">@color/black</item>
         <item name="android:colorBackground">@color/black</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Blue_Black" parent="ThemeOverlay.Solipsism.Accent.Blue_Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Blue_Black" parent="ThemeOverlay.Arcturus.Accent.Blue_Dark">
         <item name="colorSurface">@color/black</item>
         <item name="android:colorBackground">@color/black</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Indigo_Black" parent="ThemeOverlay.Solipsism.Accent.Indigo_Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Indigo_Black" parent="ThemeOverlay.Arcturus.Accent.Indigo_Dark">
         <item name="colorSurface">@color/black</item>
         <item name="android:colorBackground">@color/black</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Purple_Black" parent="ThemeOverlay.Solipsism.Accent.Purple_Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Purple_Black" parent="ThemeOverlay.Arcturus.Accent.Purple_Dark">
         <item name="colorSurface">@color/black</item>
         <item name="android:colorBackground">@color/black</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Pink_Black" parent="ThemeOverlay.Solipsism.Accent.Pink_Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Pink_Black" parent="ThemeOverlay.Arcturus.Accent.Pink_Dark">
         <item name="colorSurface">@color/black</item>
         <item name="android:colorBackground">@color/black</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Red_Black" parent="ThemeOverlay.Solipsism.Accent.Red_Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Red_Black" parent="ThemeOverlay.Arcturus.Accent.Red_Dark">
         <item name="colorSurface">@color/black</item>
         <item name="android:colorBackground">@color/black</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Orange_Black" parent="ThemeOverlay.Solipsism.Accent.Orange_Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Orange_Black" parent="ThemeOverlay.Arcturus.Accent.Orange_Dark">
         <item name="colorSurface">@color/black</item>
         <item name="android:colorBackground">@color/black</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.Green_Black" parent="ThemeOverlay.Solipsism.Accent.Green_Dark">
+    <style name="ThemeOverlay.Arcturus.Accent.Green_Black" parent="ThemeOverlay.Arcturus.Accent.Green_Dark">
         <item name="colorSurface">@color/black</item>
         <item name="android:colorBackground">@color/black</item>
     </style>
-    <style name="ThemeOverlay.Solipsism.Accent.System_Light" parent="ThemeOverlay.Solipsism.Accent.Teal_Light" />
-    <style name="ThemeOverlay.Solipsism.Accent.System_Dark" parent="ThemeOverlay.Solipsism.Accent.Teal_Dark" />
-    <style name="ThemeOverlay.Solipsism.Accent.System_Black" parent="ThemeOverlay.Solipsism.Accent.Teal_Black" />
+    <style name="ThemeOverlay.Arcturus.Accent.System_Light" parent="ThemeOverlay.Arcturus.Accent.Teal_Light" />
+    <style name="ThemeOverlay.Arcturus.Accent.System_Dark" parent="ThemeOverlay.Arcturus.Accent.Teal_Dark" />
+    <style name="ThemeOverlay.Arcturus.Accent.System_Black" parent="ThemeOverlay.Arcturus.Accent.Teal_Black" />
 
     <!-- AlertDialog Theming -->
-    <style name="MaterialDialogStyle.Light" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+    <style name="MaterialDialogStyle" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <!-- Material buttons use colorPrimary for their enabled label color. Resolve it from
              the already-applied activity accent instead of the neutral light surface. -->
         <item name="colorPrimary">?attr/colorAccent</item>
     </style>
 
-    <style name="MaterialDialogStyle.Dark" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorPrimary">?attr/colorAccent</item>
-    </style>
-
-    <style name="MaterialDialogStyle.Black" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorPrimary">?attr/colorAccent</item>
-    </style>
-
-    <style name="Widget.Solipsism.Toolbar" parent="Widget.Material3Expressive.Toolbar.AppBarWithSearch">
+    <style name="Widget.Arcturus.Toolbar" parent="Widget.Material3Expressive.Toolbar.AppBarWithSearch">
         <item name="android:background">@drawable/toolbar_expressive</item>
         <item name="titleTextColor">?attr/colorOnSurface</item>
         <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
         <item name="navigationIconTint">?attr/colorOnSurface</item>
-        <item name="popupTheme">@style/ThemeOverlay.Solipsism.Toolbar.Surface</item>
+        <item name="popupTheme">@style/ThemeOverlay.Arcturus.Toolbar.Surface</item>
         <item name="android:elevation">0dp</item>
     </style>
 
-    <style name="Widget.Solipsism.Toolbar.Surface" parent="Widget.Material3Expressive.Toolbar.Surface">
+    <style name="Widget.Arcturus.SettingsHeaderToolbar" parent="Widget.Arcturus.Toolbar">
+        <item name="android:background">@drawable/settings_header_background</item>
+        <item name="android:minHeight">?attr/actionBarSize</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="contentInsetEnd">0dp</item>
+        <item name="contentInsetStart">0dp</item>
+    </style>
+
+    <style name="Widget.Arcturus.Toolbar.Surface" parent="Widget.Material3Expressive.Toolbar.Surface">
         <item name="android:background">@drawable/toolbar_expressive</item>
     </style>
 
-    <style name="ThemeOverlay.Solipsism.Toolbar.Surface" parent="ThemeOverlay.Material3Expressive.Toolbar.Surface">
-        <item name="android:popupMenuStyle">@style/Widget.Solipsism.PopupMenu</item>
-        <item name="popupMenuStyle">@style/Widget.Solipsism.PopupMenu</item>
+    <style name="ThemeOverlay.Arcturus.Toolbar.Surface" parent="ThemeOverlay.Material3Expressive.Toolbar.Surface">
+        <item name="android:popupMenuStyle">@style/Widget.Arcturus.PopupMenu</item>
+        <item name="popupMenuStyle">@style/Widget.Arcturus.PopupMenu</item>
         <item name="colorSurface">?attr/colorSurfaceContainerHighest</item>
     </style>
 
-    <style name="Widget.Solipsism.PopupMenu" parent="Widget.Material3.PopupMenu">
+    <style name="Widget.Arcturus.PopupMenu" parent="Widget.Material3.PopupMenu">
         <item name="android:popupBackground">@drawable/popup_menu_background_expressive</item>
         <item name="android:popupElevation">12dp</item>
-        <item name="android:dropDownSelector">@drawable/popup_menu_item_background_expressive</item>
+        <item name="android:dropDownSelector">@drawable/arcturus_blend_button_background</item>
         <item name="android:textColorPrimary">?attr/colorOnSurface</item>
     </style>
 
-    <style name="PreferenceThemeOverlay.Solipsism" parent="@style/PreferenceThemeOverlay">
-        <item name="preferenceCategoryStyle">@style/Preference.Category.Solipsism</item>
-        <item name="preferenceStyle">@style/Preference.Solipsism</item>
-        <item name="checkBoxPreferenceStyle">@style/Preference.CheckBoxPreference.Solipsism</item>
-        <item name="dialogPreferenceStyle">@style/Preference.DialogPreference.Solipsism</item>
-        <item name="switchPreferenceCompatStyle">@style/Preference.SwitchPreferenceCompat.Solipsism</item>
-        <item name="preferenceFragmentCompatStyle">@style/PreferenceFragment.Solipsism</item>
-        <item name="preferenceFragmentStyle">@style/PreferenceFragment.Solipsism</item>
-        <item name="preferenceFragmentListStyle">@style/PreferenceFragmentList.Solipsism</item>
-        <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.Solipsism.PreferenceCategory</item>
+    <style name="Widget.Arcturus.OnboardingRadioOption" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:background">@drawable/browser_core_choice_background</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleMedium</item>
     </style>
 
-    <style name="Preference.Solipsism" parent="@style/Preference.Material">
+    <style name="Widget.Arcturus.OnboardingIconButton" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">?attr/colorAccent</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+    </style>
+
+    <style name="PreferenceThemeOverlay.Arcturus" parent="@style/PreferenceThemeOverlay">
+        <item name="preferenceCategoryStyle">@style/Preference.Category.Arcturus</item>
+        <item name="preferenceStyle">@style/Preference.Arcturus</item>
+        <item name="checkBoxPreferenceStyle">@style/Preference.CheckBoxPreference.Arcturus</item>
+        <item name="dialogPreferenceStyle">@style/Preference.DialogPreference.Arcturus</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.SwitchPreferenceCompat.Arcturus</item>
+        <item name="preferenceFragmentCompatStyle">@style/PreferenceFragment.Arcturus</item>
+        <item name="preferenceFragmentStyle">@style/PreferenceFragment.Arcturus</item>
+        <item name="preferenceFragmentListStyle">@style/PreferenceFragmentList.Arcturus</item>
+        <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.Arcturus.PreferenceCategory</item>
+    </style>
+
+    <style name="Preference.Arcturus" parent="@style/Preference.Material">
         <item name="singleLineTitle">false</item>
         <item name="android:layout" tools:ignore="PrivateResource">@layout/preference_material</item>
     </style>
 
-    <style name="Preference.DialogPreference.Solipsism" parent="@style/Preference.DialogPreference.Material">
+    <style name="Preference.DialogPreference.Arcturus" parent="@style/Preference.DialogPreference.Material">
         <item name="android:layout" tools:ignore="PrivateResource">@layout/preference_material</item>
     </style>
 
-    <style name="Preference.CheckBoxPreference.Solipsism" parent="@style/Preference.CheckBoxPreference.Material">
+    <style name="Preference.CheckBoxPreference.Arcturus" parent="@style/Preference.CheckBoxPreference.Material">
         <item name="android:layout" tools:ignore="PrivateResource">@layout/preference_material</item>
     </style>
 
-    <style name="Preference.SwitchPreferenceCompat.Solipsism" parent="@style/Preference.SwitchPreferenceCompat.Material">
+    <style name="Preference.SwitchPreferenceCompat.Arcturus" parent="@style/Preference.SwitchPreferenceCompat.Material">
         <item name="android:layout" tools:ignore="PrivateResource">@layout/preference_material</item>
         <item name="android:widgetLayout" tools:ignore="PrivateResource">@layout/preference_widget_switch_compat</item>
     </style>
 
-    <style name="Preference.Category.Solipsism" parent="@style/Preference.Category.Material">
+    <style name="Preference.Category.Arcturus" parent="@style/Preference.Category.Material">
         <item name="android:layout" tools:ignore="PrivateResource">@layout/preference_category_material</item>
     </style>
 
-    <style name="PreferenceFragment.Solipsism" parent="@style/PreferenceFragment.Material">
+    <style name="PreferenceFragment.Arcturus" parent="@style/PreferenceFragment.Material">
         <item name="android:divider">@android:color/transparent</item>
     </style>
 
-    <style name="PreferenceFragmentList.Solipsism" parent="@style/PreferenceFragmentList.Material" />
+    <style name="PreferenceFragmentList.Arcturus" parent="@style/PreferenceFragmentList.Material" />
 
-    <style name="TextAppearance.Solipsism.PreferenceCategory" parent="TextAppearance.Material3.LabelLarge">
+    <style name="TextAppearance.Arcturus.PreferenceCategory" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.Solipsism.PreferenceTitle" parent="TextAppearance.Material3.BodyLarge">
+    <style name="TextAppearance.Arcturus.PreferenceTitle" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.Solipsism.PreferenceSummary" parent="TextAppearance.Material3.BodyMedium">
+    <style name="TextAppearance.Arcturus.PreferenceSummary" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="TextAppearance.Solipsism.DialogTitle" parent="TextAppearance.Material3.TitleLarge">
+    <style name="TextAppearance.Arcturus.DialogTitle" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="TextAppearance.Solipsism.DialogItem" parent="TextAppearance.Material3.BodyLarge">
+    <style name="TextAppearance.Arcturus.DialogItem" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="TextAppearance.Solipsism.TabTitle" parent="TextAppearance.Material3.LabelLarge">
+    <style name="TextAppearance.Arcturus.TabTitle" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="TextAppearance.Solipsism.TabTitle.Selected" parent="TextAppearance.Material3.LabelLarge">
+    <style name="TextAppearance.Arcturus.TabTitle.Selected" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.Solipsism.RowPrimary" parent="TextAppearance.Material3.BodyLarge">
+    <style name="TextAppearance.Arcturus.RowPrimary" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="TextAppearance.Solipsism.RowSecondary" parent="TextAppearance.Material3.BodyMedium">
+    <style name="TextAppearance.Arcturus.RowSecondary" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <!-- Overflow Menu Customization -->
     <style name="overFlowButtonStyle" parent="@style/Widget.AppCompat.ActionButton.Overflow">
-        <item name="android:background">@drawable/solipsism_blend_button_background</item>
+        <item name="android:background">@drawable/arcturus_blend_button_background</item>
         <item name="android:minWidth">48dp</item>
         <item name="android:padding">0dp</item>
+    </style>
+
+    <style name="ArcturusRailIconButton">
+        <item name="android:background">@drawable/arcturus_blend_button_background</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:tint">?attr/iconColor</item>
+    </style>
+
+    <style name="ArcturusRailIconButton.Nav" parent="ArcturusRailIconButton">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+    </style>
+
+    <style name="ArcturusDrawerPanel">
+        <item name="android:layout_width">@dimen/navigation_drawer_max_width</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_margin">@dimen/chrome_outer_margin</item>
+        <item name="android:background">@drawable/arcturus_panel_background</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:padding">@dimen/chrome_inner_margin</item>
+        <item name="android:weightSum">1</item>
+    </style>
+
+    <style name="ArcturusDrawerPanel.Bottom" parent="ArcturusDrawerPanel">
+        <item name="android:background">@drawable/browser_sheet_background</item>
+        <item name="android:fitsSystemWindows">true</item>
+    </style>
+
+    <style name="ArcturusDrawerHeaderButton">
+        <item name="android:layout_width">@dimen/browser_icon_button_size</item>
+        <item name="android:layout_height">@dimen/browser_icon_button_size</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:background">@drawable/arcturus_blend_button_background_selected</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">?attr/iconColor</item>
+    </style>
+
+    <style name="ArcturusDrawerHeaderButton.Bottom" parent="ArcturusDrawerHeaderButton">
+        <item name="android:background">@drawable/icon_button_background_selected</item>
+    </style>
+
+    <style name="ArcturusDrawerHeaderTitle">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/material_grid_margin</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minHeight">?android:attr/listPreferredItemHeight</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleMedium</item>
+    </style>
+
+    <style name="ArcturusDrawerHeaderTitle.Bottom" parent="ArcturusDrawerHeaderTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginEnd">@dimen/material_grid_margin</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="BottomDrawerActionButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/icon_button_background</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">?attr/iconColor</item>
+    </style>
+
+    <style name="ArcturusFindBarButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/arcturus_blend_button_background</item>
+        <item name="tint">?attr/iconColor</item>
+    </style>
+
+    <style name="ArcturusFindBarButton.Bottom" parent="ArcturusFindBarButton">
+        <item name="android:background">@drawable/icon_button_background</item>
+    </style>
+
+    <style name="SslInfoText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceListItemSmall</item>
+    </style>
+
+    <style name="SslInfoLabel" parent="SslInfoText">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SslInfoValue" parent="SslInfoText">
+        <item name="android:layout_marginTop">@dimen/material_grid_unit</item>
+        <item name="android:paddingStart">@dimen/material_grid_unit</item>
+        <item name="android:paddingEnd">@dimen/material_grid_unit</item>
+    </style>
+
+    <style name="Widget.Arcturus.CookieFieldInput" parent="Widget.Material3.TextInputEditText.FilledBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textSize">13sp</item>
     </style>
 
     <!-- Text Customization -->

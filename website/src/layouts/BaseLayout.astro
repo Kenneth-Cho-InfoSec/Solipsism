@@ -11,11 +11,11 @@ interface Props {
 const { title, description, path = '/' } = Astro.props;
 const canonical = new URL(path.replace(/^\//, ''), Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const socialImage = new URL(`${base}/assets/solipsism-logo.png`, Astro.site);
+const socialImage = new URL(`${base}/assets/arcturus-logo.png`, Astro.site);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Solipsism Browser',
+  name: 'Arcturus Browser',
   applicationCategory: 'BrowserApplication',
   operatingSystem: 'Android',
   description,
@@ -46,7 +46,7 @@ const schema = {
     <link
       rel="icon"
       type="image/png"
-      href={`${base}/assets/solipsism-logo.png`}
+      href={`${base}/assets/arcturus-logo.png`}
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -60,7 +60,7 @@ const schema = {
     <title>{title}</title>
     <script is:inline>
       (() => {
-        const saved = localStorage.getItem('solipsism-theme') || 'system';
+        const saved = localStorage.getItem('arcturus-theme') || 'system';
         const dark =
           saved === 'dark' ||
           (saved === 'system' &&
@@ -94,7 +94,7 @@ const schema = {
             matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.documentElement.dataset.themeMode = mode;
-        localStorage.setItem('solipsism-theme', mode);
+        localStorage.setItem('arcturus-theme', mode);
         if (themeButton) {
           themeButton.textContent =
             mode === 'system' ? '◐' : mode === 'dark' ? '●' : '○';
@@ -102,7 +102,7 @@ const schema = {
           themeButton.title = labels[mode];
         }
       }
-      const initial = (localStorage.getItem('solipsism-theme') ||
+      const initial = (localStorage.getItem('arcturus-theme') ||
         'system') as keyof typeof labels;
       applyTheme(initial in labels ? initial : 'system');
       themeButton?.addEventListener('click', () => {

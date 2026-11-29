@@ -8,18 +8,19 @@ import org.gradle.api.tasks.TaskAction
 plugins {
     id("com.android.application")
     id("com.github.ben-manes.versions")
-    id("com.google.devtools.ksp") version "2.3.12"
-    id("com.anthonycr.plugins.mezzanine") version "2.3.0"
-    id("com.autonomousapps.dependency-analysis") version "3.19.2"
-    id("com.squareup.sort-dependencies") version "0.20.0"
+    id("com.google.devtools.ksp") version "2.3.14"
+    id("com.anthonycr.plugins.mezzanine") version "2.5.0"
+    id("com.autonomousapps.dependency-analysis") version "3.20.4"
+    id("com.squareup.sort-dependencies") version "0.21.0"
 }
 
 android {
-    compileSdk = 36
+    compileSdk = 37
+    ndkVersion = "29.0.14206865"
 
     // Release signing is supplied by the private build environment. Keeping the
     // keystore path and credentials outside source control prevents accidental
-    // disclosure while ensuring companion Antares and Solipsism builds share an
+    // disclosure while ensuring companion Antares and Arcturus builds share an
     // identity for certificate pinning.
     val releaseKeystorePath = providers.environmentVariable("KEYSTORE").orNull
     val releaseKeystorePassword = providers.environmentVariable("STORE_PASSWORD").orNull
@@ -34,9 +35,16 @@ android {
 
     defaultConfig {
         minSdk = 26
-        targetSdk = 36
-        versionName = "9.4.3"
+        targetSdk = 37
+        versionName = "10.0.0"
         vectorDrawables.useSupportLibrary = true
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.31.6"
+        }
     }
 
     buildFeatures {
@@ -47,16 +55,22 @@ android {
 
     buildTypes {
         named("debug") {
-            multiDexEnabled = true
             isMinifyEnabled = false
-            isShrinkResources = false
             setProguardFiles(listOf("proguard-project.txt"))
             enableUnitTestCoverage = false
             enableAndroidTestCoverage = false
+            ndk {
+                val debugAbi = providers.gradleProperty("debugAbi").orNull
+                if (!debugAbi.isNullOrBlank()) {
+                    abiFilters.add(debugAbi)
+                } else {
+                    abiFilters.add("arm64-v8a")
+                    abiFilters.add("x86_64")
+                }
+            }
         }
 
         named("release") {
-            multiDexEnabled = false
             isMinifyEnabled = true
             isShrinkResources = true
             setProguardFiles(listOf("proguard-project.txt"))
@@ -82,8 +96,13 @@ android {
     flavorDimensions.add("capabilities")
 
     productFlavors {
-        create("solipsismBrowser") {
+        create("arcturusBrowser") {
             dimension = "capabilities"
+            val disableUpdateCheck = providers.gradleProperty("disableUpdateCheck")
+                .map { it.equals("true", ignoreCase = true) }
+                .orElse(false)
+                .get()
+            buildConfigField("boolean", "ENABLE_UPDATE_CHECK", (!disableUpdateCheck).toString())
             buildConfigField("boolean", "FULL_VERSION", "Boolean.parseBoolean(\"true\")")
             buildConfigField("String", "RELEASE_SITE_URL", "\"https://kenneth-cho-infosec.github.io/Solipsism/\"")
             buildConfigField(
@@ -92,7 +111,7 @@ android {
                 "\"${providers.gradleProperty("antaresCertSha256").orElse("").get()}\""
             )
             // 0.1.1 was published with the original public debug certificate. Keep this
-            // compatibility pin so existing installs can update Solipsism before updating
+            // compatibility pin so existing installs can update Arcturus before updating
             // Antares. It is intentionally limited to the known certificate, never any
             // certificate supplied by the installed package.
             buildConfigField(
@@ -100,8 +119,8 @@ android {
                 "ANTARES_LEGACY_CERT_SHA256",
                 "\"480BED986E48910C5A028C60A207E85535AE00832AECDAEFA5C1BC2D68D80EEF\""
             )
-            applicationId = "com.krystelligence.solipsism"
-            versionCode = 164
+            applicationId = "com.arcturus.browser"
+            versionCode = 165
         }
     }
     packaging {
@@ -122,21 +141,21 @@ android {
     lint {
         abortOnError = true
     }
-    namespace = "com.krystelligence.solipsism"
+    namespace = "com.arcturus.browser"
 }
 
 dependencies {
-    val robolectric = "4.17"
-    val mezzanineVersion = "2.3.0"
+    val robolectric = "4.18.1"
+    val mezzanineVersion = "2.5.0"
     val daggerVersion = "2.60.1"
-    val kotlin = "2.3.21"
-    val datastore = "1.2.1"
-    val coil = "3.4.0"
-    val cameraX = "1.6.1"
+    val kotlin = "2.4.21"
+    val datastore = "1.3.0"
+    val coil = "3.6.3"
+    val cameraX = "1.7.0"
     val media3 = "1.11.1"
 
     implementation("androidx.activity:activity:1.13.0")
-    implementation("androidx.annotation:annotation:1.10.0")
+    implementation("androidx.annotation:annotation:1.11.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.camera:camera-camera2:$cameraX")
     implementation("androidx.camera:camera-core:$cameraX")
@@ -144,29 +163,29 @@ dependencies {
     implementation("androidx.camera:camera-view:$cameraX")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
     implementation("androidx.coordinatorlayout:coordinatorlayout:1.3.0")
-    implementation("androidx.core:core:1.18.0")
-    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("androidx.core:core:1.19.1")
+    implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.datastore:datastore:$datastore")
     implementation("androidx.datastore:datastore-core:$datastore")
     implementation("androidx.datastore:datastore-preferences:$datastore")
     implementation("androidx.datastore:datastore-preferences-core:$datastore")
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
-    implementation("androidx.fragment:fragment:1.9.0")
-    implementation("androidx.lifecycle:lifecycle-common:2.11.0")
+    implementation("androidx.fragment:fragment:1.9.1")
+    implementation("androidx.lifecycle:lifecycle-common:2.11.1")
     implementation("androidx.media3:media3-exoplayer:$media3")
     implementation("androidx.media3:media3-exoplayer-hls:$media3")
     implementation("androidx.media3:media3-ui:$media3")
-    implementation("androidx.palette:palette:1.0.0")
+    implementation("androidx.palette:palette:1.1.0")
     implementation("androidx.preference:preference:1.2.1")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
-    implementation("androidx.webkit:webkit:1.16.0")
+    implementation("androidx.webkit:webkit:1.18.0")
     implementation("com.anthonycr.mezzanine:core:$mezzanineVersion")
     implementation("com.google.android.material:material:1.14.0")
     implementation("com.google.dagger:dagger:$daggerVersion")
-    implementation("com.google.guava:guava:33.6.0-android")
+    implementation("com.google.guava:guava:33.8.0-android")
     implementation("com.google.zxing:core:3.5.4")
     implementation("com.guolindev.permissionx:permissionx:1.8.1")
-    implementation("com.squareup.okhttp3:okhttp:5.4.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("com.squareup.okio:okio:3.18.2")
     implementation("io.coil-kt.coil3:coil:$coil")
     implementation("io.coil-kt.coil3:coil-core:$coil")
@@ -177,7 +196,7 @@ dependencies {
     implementation("javax.inject:javax.inject:1")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:$kotlin")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
-    implementation("org.jsoup:jsoup:1.23.2")
+    implementation("org.jsoup:jsoup:1.24.1")
     implementation("org.jspecify:jspecify:1.0.1")
     implementation("org.reactivestreams:reactive-streams:1.0.4")
 
@@ -190,7 +209,7 @@ dependencies {
     }
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.assertj:assertj-core:3.27.7")
-    testImplementation("org.mockito:mockito-core:5.23.0")
+    testImplementation("org.mockito:mockito-core:5.24.0")
     testImplementation("org.robolectric:annotations:$robolectric")
     testImplementation("org.robolectric:robolectric:$robolectric")
     testImplementation("org.robolectric:shadows-framework:$robolectric")
@@ -237,13 +256,13 @@ abstract class GenerateTranslationRegistryTask : DefaultTask() {
             .sorted()
             .toList()
         val output = outputDirectory.get().asFile.resolve(
-            "com/krystelligence/solipsism/i18n/GeneratedStringResources.kt"
+            "com/arcturus/browser/i18n/GeneratedStringResources.kt"
         )
         output.parentFile.mkdirs()
         output.writeText(buildString {
-            appendLine("package com.krystelligence.solipsism.i18n")
+            appendLine("package com.arcturus.browser.i18n")
             appendLine()
-            appendLine("import com.krystelligence.solipsism.R")
+            appendLine("import com.arcturus.browser.R")
             appendLine()
             appendLine("internal object GeneratedStringResources {")
             appendLine("    val ids: Map<String, Int> = mapOf(")
@@ -298,7 +317,40 @@ tasks.named("generateMezzanine") {
 
 kotlin {
     jvmToolchain(21)
-    compilerOptions {
-        freeCompilerArgs.add("-Xannotation-default-target=param-property")
+}
+
+val compileCremonaCore = tasks.register("compileCremonaCore") {
+    val cremonaSrcDir = file("src/main/cremona")
+    val entryFileObj = file("src/main/cremona/post_tab_core.cremona")
+    val outFileObj = file("src/main/cpp/generated/arcturus_post_tab_core.gen.c")
+    val emitScriptObj = rootProject.file("scripts/emit_cremona_c.sh")
+    val rootDirPath = rootProject.projectDir
+    val cremonaBinProvider = providers.environmentVariable("CREMONA_BIN")
+        .orElse("/home/kenneth/Cremona/target/release/cremona")
+    inputs.dir(cremonaSrcDir)
+    outputs.file(outFileObj)
+    doLast {
+        val binFile = File(cremonaBinProvider.get())
+        if (!binFile.isFile || !binFile.canExecute()) {
+            logger.lifecycle("Cremona compiler not found at ${binFile.path}; using checked-in ${outFileObj.name}")
+            return@doLast
+        }
+        val proc = ProcessBuilder(binFile.absolutePath, "build", entryFileObj.absolutePath)
+            .directory(rootDirPath)
+            .apply {
+                environment()["CREMONA_EMIT_OUT"] = outFileObj.absolutePath
+                environment()["CREMONA_CC"] = emitScriptObj.absolutePath
+            }
+            .redirectErrorStream(true)
+            .start()
+        val output = proc.inputStream.bufferedReader().readText()
+        val code = proc.waitFor()
+        if (code != 0) {
+            throw GradleException("Cremona compilation failed (exit $code):\n$output")
+        }
     }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(compileCremonaCore)
 }

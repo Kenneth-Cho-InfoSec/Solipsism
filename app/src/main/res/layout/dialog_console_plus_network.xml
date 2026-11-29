@@ -6,14 +6,72 @@
     android:padding="12dp">
 
     <LinearLayout
+        style="?android:attr/buttonBarStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="8dp">
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal">
 
-        <Button android:id="@+id/thr_none" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:text="No throttle" android:textColor="?android:attr/textColorPrimary" android:textSize="11sp" />
-        <Button android:id="@+id/thr_slow" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Slow 3G" android:textColor="?android:attr/textColorPrimary" android:textSize="11sp" />
-        <Button android:id="@+id/thr_off" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Offline" android:textColor="?android:attr/textColorPrimary" android:textSize="11sp" />
+        <Button
+            android:id="@+id/thr_none"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:text="@string/console_network_no_throttle"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/thr_slow"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="@string/console_network_slow_3g"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/thr_off"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="@string/console_network_offline"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="?android:attr/buttonBarStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/net_copy_har"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:text="@string/console_network_copy_har"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/net_clear"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="@string/console_network_clear"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView

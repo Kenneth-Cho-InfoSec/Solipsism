@@ -6,14 +6,42 @@
     android:padding="12dp">
 
     <LinearLayout
+        style="?android:attr/buttonBarStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:layout_marginBottom="8dp">
 
-        <Button android:id="@+id/store_cookies" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:text="Cookies" android:textColor="?android:attr/textColorPrimary" android:textSize="11sp" />
-        <Button android:id="@+id/store_local" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:text="localStorage" android:textColor="?android:attr/textColorPrimary" android:textSize="11sp" android:layout_marginStart="4dp" />
-        <Button android:id="@+id/store_session" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:text="sessionStorage" android:textColor="?android:attr/textColorPrimary" android:textSize="11sp" android:layout_marginStart="4dp" />
+        <Button
+            android:id="@+id/store_cookies"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:text="@string/console_storage_cookies"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/store_local"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:text="@string/console_storage_local"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp"
+            android:layout_marginStart="4dp" />
+
+        <Button
+            android:id="@+id/store_session"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:text="@string/console_storage_session"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp"
+            android:layout_marginStart="4dp" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView

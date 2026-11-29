@@ -1,4 +1,4 @@
-# Solipsism Browser bundled hosts blocklist
+# Arcturus Browser bundled hosts blocklist
 # Regenerated from StevenBlack/hosts (https://github.com/StevenBlack/hosts).
 # Upstream file date: 02 October 2026 (UTC); 72232 unique ad/tracking domains below.
 # StevenBlack/hosts is MIT licensed (https://github.com/StevenBlack/hosts/blob/master/license.txt).

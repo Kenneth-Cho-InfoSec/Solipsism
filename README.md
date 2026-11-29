@@ -1,36 +1,36 @@
-# Solipsism Browser
+# Arcturus Browser
 
 <p align="center">
-  <img src="docs/logo.png" alt="Solipsism Browser logo" width="220">
+  <img src="docs/logo.png" alt="Arcturus Browser logo" width="220">
 </p>
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/screenshots/home-rail-light.png" alt="Solipsism Browser homepage in light mode with the right-side navigation rail" width="150"></td>
-    <td align="center"><img src="docs/screenshots/official-website.png" alt="Solipsism Browser official website loaded inside Solipsism Browser" width="150"></td>
-    <td align="center"><img src="docs/screenshots/settings-light-blue.png" alt="Solipsism Browser settings menu in light mode with a blue accent" width="150"></td>
+    <td align="center"><img src="docs/screenshots/home-rail-light.png" alt="Arcturus Browser homepage in light mode with the right-side navigation rail" width="150"></td>
+    <td align="center"><img src="docs/screenshots/official-website.png" alt="Arcturus Browser official website loaded inside Arcturus Browser" width="150"></td>
+    <td align="center"><img src="docs/screenshots/settings-light-blue.png" alt="Arcturus Browser settings menu in light mode with a blue accent" width="150"></td>
   </tr>
 </table>
 
-Solipsism Browser is a privacy-focused Android WebView browser built around a rail-first, one-handed interface. Navigation, tabs, search, QR scanning, refresh, bookmarks, and browser tools live in a compact rail on the left or right, leaving the webpage as the main surface.
+Arcturus Browser is a privacy-focused Android WebView browser built around a rail-first, one-handed interface. Navigation, tabs, search, QR scanning, refresh, bookmarks, and browser tools live in a compact rail on the left or right, leaving the webpage as the main surface.
 
-Latest release: [**Solipsism Browser v9.4.0**](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/latest)<br>
-Application ID: `com.krystelligence.solipsism`<br>
+Latest release: [**Arcturus Browser v10.0.0**](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/latest)<br>
+Application ID: `com.arcturus.browser`<br>
 Developer: **Kenneth-Cho-InfoSec**
 
 ## Optional Antares browser core
 
-Solipsism 9.4.0 provides a unified browser experience with Android WebView as its stable core and
-**Antares 0.5.0** as an experimental in-house Servo-derived core. The engine ships bundled inside the
-Solipsism APK; a separately installed signed ARM64 companion package is still recognised as a fallback
+Arcturus 10.0.0 provides a unified browser experience with Android WebView as its stable core and
+**Antares 0.6.0** as an experimental in-house Servo-derived core. The engine ships bundled inside the
+Arcturus APK; a separately installed signed ARM64 companion package is still recognised as a fallback
 so the engine can be updated and tested independently. Android WebView
 remains the stable fallback.
 
 To enable Antares:
 
-1. Install the signed Solipsism APK from the [Solipsism releases](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases).
+1. Install the signed Arcturus APK from the [Arcturus releases](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases).
 2. Optional: download and install the matching ARM64 **Antares Engine** APK from the [Antares releases](https://github.com/Kenneth-Cho-InfoSec/Antares/releases) if you prefer the standalone engine.
-3. Open Solipsism and choose Antares in the browser-core chooser or Debug Settings. Solipsism verifies the bundled engine, or the companion package and its signing certificate, before binding.
+3. Open Arcturus and choose Antares in the browser-core chooser or Debug Settings. Arcturus verifies the bundled engine, or the companion package and its signing certificate, before binding.
 4. If Antares is unavailable or a site is incompatible, select Android WebView to return to the stable core.
 
 Antares is experimental. Complex sites, including YouTube and Amazon, may have incomplete
@@ -40,9 +40,9 @@ tabs. Do not install Antares APKs from unofficial sources.
 [![Latest release](https://img.shields.io/github/v/release/Kenneth-Cho-InfoSec/Solipsism?label=latest%20release)](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/latest)
 [![F-Droid submission](https://img.shields.io/badge/F--Droid-submission-blue)](https://gitlab.com/Kenneth-Cho-InfoSec/fdroiddata/-/merge_requests/5)
 
-Solipsism is loosely based on the open-source [Lightning Browser](https://github.com/anthonycr/Lightning-Browser). It is a continuation fork: the original project provided an early foundation, while Solipsism has been extensively modernised, secured, redesigned, and customised for current Android WebView, privacy, accessibility, one-handed browsing, and optional Antares rendering.
+Arcturus is loosely based on the open-source [Lightning Browser](https://github.com/anthonycr/Lightning-Browser). It is a continuation fork: the original project provided an early foundation, while Arcturus has been extensively modernised, secured, redesigned, and customised for current Android WebView, privacy, accessibility, one-handed browsing, and optional Antares rendering.
 
-## Why Solipsism?
+## Why Arcturus?
 
 - **Rail-first interaction** keeps frequent browser actions reachable with one hand.
 - **Privacy controls are visible and configurable**, instead of being hidden behind a single “private mode” switch.
@@ -54,7 +54,7 @@ Solipsism is loosely based on the open-source [Lightning Browser](https://github
 
 ### Tampermonkey-compatible userscripts
 
-Solipsism includes an experimental userscript manager for scripts using the familiar Tampermonkey/Greasemonkey metadata format:
+Arcturus includes an experimental userscript manager for scripts using the familiar Tampermonkey/Greasemonkey metadata format:
 
 - Import scripts from a local `.js` file.
 - Import scripts from an HTTPS URL.
@@ -67,9 +67,9 @@ This is a WebView-compatible userscript runtime, not the full Tampermonkey exten
 
 ### Screenshot capture
 
-The three-dot menu includes a screenshot action that captures the current webpage surface without the Solipsism rail. The capture provides visual feedback with a 70% shrink animation, rounded corners, a brief translucent white flash, and device vibration.
+The three-dot menu includes a screenshot action that captures the current webpage surface without the Arcturus rail. The capture provides visual feedback with a 70% shrink animation, rounded corners, a brief translucent white flash, and device vibration.
 
-<img src="docs/screenshots/overflow-tools.png" alt="Solipsism Browser tools menu showing screenshot, downloads, history, bookmarks and user-agent actions" width="150">
+<img src="docs/screenshots/overflow-tools.png" alt="Arcturus Browser tools menu showing screenshot, downloads, history, bookmarks and user-agent actions" width="150">
 
 ### Rail & Menu Studio
 
@@ -86,7 +86,7 @@ Rail & Menu Studio lets users customise the browser rail and overflow menu:
 
 ### Release notes and update reminders
 
-Solipsism can check the official GitHub release feed for release notes belonging to the installed version and notifications about newer stable releases. Where available, update prompts link directly to the corresponding GitHub APK asset. Both behaviours can be disabled independently in About settings.
+Arcturus can check the official GitHub release feed for release notes belonging to the installed version and notifications about newer stable releases. Where available, update prompts link directly to the corresponding GitHub APK asset. Both behaviours can be disabled independently in About settings.
 
 ### Site permissions
 
@@ -119,7 +119,7 @@ Additional controls are labelled **Experimental** because Android WebView does n
 
 Experimental controls are best-effort policy signals and should not be treated as equivalent to a desktop browser’s fully enforced permission sandbox.
 
-<img src="docs/screenshots/settings-main.png" alt="Solipsism Browser settings overview showing privacy, site permissions, bookmarks, graphics and audio sections" width="150">
+<img src="docs/screenshots/settings-main.png" alt="Arcturus Browser settings overview showing privacy, site permissions, bookmarks, graphics and audio sections" width="150">
 
 ### Adblocker
 
@@ -170,13 +170,13 @@ Malware Scanner is a defence-in-depth feature. Users should still use trusted so
 - Text-to-speech accessibility support.
 - Folding-phone user-agent option.
 
-<img src="docs/screenshots/tab-overview.png" alt="Solipsism Browser tab overview in AMOLED-black mode" width="150">
+<img src="docs/screenshots/tab-overview.png" alt="Arcturus Browser tab overview in AMOLED-black mode" width="150">
 
 ## Homepage Customization
 
 The homepage supports:
 
-- Built-in Solipsism homepage.
+- Built-in Arcturus homepage.
 - Wallpaper selection, including light, dark, non-AMOLED, and AMOLED-black presentation.
 - Custom wallpaper positioning and opacity.
 - Bookmark shortcut visibility and column count.
@@ -186,7 +186,7 @@ The homepage supports:
 - Direct HTML/CSS editing in the app.
 - An HTTPS website homepage in restricted safe mode.
 
-Custom HTML is sanitized and stored in app-private storage. JavaScript, downloads, forms, frames, remote resources, executable content, and file access are disabled for static custom homepages. Homepage file navigation is restricted to Solipsism-generated private pages; arbitrary public-storage files are not accepted as browser pages.
+Custom HTML is sanitized and stored in app-private storage. JavaScript, downloads, forms, frames, remote resources, executable content, and file access are disabled for static custom homepages. Homepage file navigation is restricted to Arcturus-generated private pages; arbitrary public-storage files are not accepted as browser pages.
 
 ## Privacy and Security Controls
 
@@ -216,15 +216,15 @@ From the history page, long-pressing Clear All History opens Decoy Mode. It can 
 - Custom local font import with size validation.
 - Text size, text reflow, wide viewport, overview mode, and rendering controls.
 - Audio settings under Graphics.
-- Global Solipsism audio-effects toggle.
+- Global Arcturus audio-effects toggle.
 - Custom equalizer controls and presets such as bass boost and vocal boost.
 - Left/right channel test playback.
 - Accent-aware rail, buttons, dialogs, and selected controls.
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/graphics-settings.png" alt="Solipsism Browser graphics settings showing fullscreen, viewport, reflow and theme controls" width="150"></td>
-    <td><img src="docs/screenshots/home-rail-amoled.png" alt="Solipsism Browser homepage with a true-black AMOLED surface and rail" width="150"></td>
+    <td><img src="docs/screenshots/graphics-settings.png" alt="Arcturus Browser graphics settings showing fullscreen, viewport, reflow and theme controls" width="150"></td>
+    <td><img src="docs/screenshots/home-rail-amoled.png" alt="Arcturus Browser homepage with a true-black AMOLED surface and rail" width="150"></td>
   </tr>
 </table>
 
@@ -259,21 +259,21 @@ Requirements:
 Linux/macOS:
 
 ```bash
-./gradlew :app:assembleSolipsismBrowserDebug
-./gradlew :app:assembleSolipsismBrowserRelease
+./gradlew :app:assembleArcturusBrowserDebug
+./gradlew :app:assembleArcturusBrowserRelease
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\gradlew.bat :app:assembleSolipsismBrowserDebug
-.\gradlew.bat :app:assembleSolipsismBrowserRelease
+.\gradlew.bat :app:assembleArcturusBrowserDebug
+.\gradlew.bat :app:assembleArcturusBrowserRelease
 ```
 
 Unit tests and resource validation:
 
 ```bash
-./gradlew :app:testSolipsismBrowserDebugUnitTest
+./gradlew :app:testArcturusBrowserDebugUnitTest
 python3 scripts/check_localized_resources.py
 ```
 
@@ -295,8 +295,8 @@ The app includes translations for Arabic, Brazilian Portuguese, Chinese Simplifi
 
 ## Support
 
-If Solipsism is useful to you, development can be supported on [Ko-fi](https://ko-fi.com/kennethchoinfosec).
+If Arcturus is useful to you, development can be supported on [Ko-fi](https://ko-fi.com/kennethchoinfosec).
 
 ## License
 
-Solipsism Browser is licensed under the Mozilla Public License 2.0. See [LICENSE](LICENSE).
+Arcturus Browser is licensed under the Mozilla Public License 2.0. See [LICENSE](LICENSE).

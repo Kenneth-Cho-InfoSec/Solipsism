@@ -34,7 +34,7 @@
         android:maxLines="1"
         android:minHeight="?android:attr/listPreferredItemHeightSmall"
         android:singleLine="true"
-        android:textAppearance="@style/TextAppearance.Solipsism.TabTitle" />
+        android:textAppearance="@style/TextAppearance.Arcturus.TabTitle" />
 
     <FrameLayout
         android:id="@+id/deleteAction"

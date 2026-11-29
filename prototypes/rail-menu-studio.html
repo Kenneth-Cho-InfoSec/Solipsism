@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Solipsism Rail &amp; Menu Studio</title>
+<title>Arcturus Rail &amp; Menu Studio</title>
 <style>
 :root{color-scheme:dark;--screen:#111918;--panel:#1b2724;--panel2:#263632;--text:#f0f8f4;--muted:#b4c7bf;--accent:#a8d8ce;--accentText:#12302b;--danger:#ffb4ab}
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div class="phone" aria-label="Solipsism rail and menu studio phone preview">
+<div class="phone" aria-label="Arcturus rail and menu studio phone preview">
 <div class="screen">
 <button class="confirm" id="confirm" type="button">Confirm</button>
 <div class="webpage"><div class="line"></div><div class="line short"></div><h2>Leave the webpage as the visual surface.</h2><div class="line"></div></div>
@@ -46,7 +46,7 @@ function start(e,id){dragId=id;e.dataTransfer.effectAllowed="copy";e.dataTransfe
 function end(e){e.currentTarget.style.opacity="";document.querySelectorAll(".target").forEach(x=>x.classList.remove("target"));dragId=null}
 function insert(id,target){if(!id||rail.includes(id))return false;if(rail.filter(x=>!actions[x][2]).length>=MAX_MOVABLE){message("The rail has eight movable actions already.");return false}const index=target?rail.indexOf(target):-1;if(index>=0)rail.splice(index,0,id);else rail.push(id);menu=menu.filter(x=>x!==id);message(actions[id][0]+" moved to the rail.");renderRail();renderMenu();return true}
 function bindDrop(el,target){el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("target")});el.addEventListener("dragleave",()=>el.classList.remove("target"));el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("target");const source=dragId||e.dataTransfer.getData("text/plain");if(!source)return;if(rail.includes(source)&&target){const from=rail.indexOf(source),to=rail.indexOf(target);rail.splice(from,1);rail.splice(to,0,source);message(actions[source][0]+" moved.");renderRail()}else insert(source,target)})}
-function renderRail(){railEl.innerHTML="";rail.forEach(id=>{const a=actions[id];if(id==="utility")return;if(id==="refresh"){const url=document.createElement("div");url.className="rail-url";url.innerHTML="<span>↻</span><span class=\"url\">solipsism.com</span>"+(rail.includes("utility")?"<span>⌁</span>":"");bindDrop(url,null);railEl.appendChild(url);return}const slot=document.createElement("div");slot.className="rail-slot"+(a[2]?" locked":"");slot.title=a[0];slot.innerHTML="<span class=\"rail-icon\">"+a[1]+"</span>";if(!a[2]){slot.draggable=true;slot.addEventListener("dragstart",e=>start(e,id))}slot.addEventListener("dragend",end);bindDrop(slot,id);railEl.appendChild(slot)})}
+function renderRail(){railEl.innerHTML="";rail.forEach(id=>{const a=actions[id];if(id==="utility")return;if(id==="refresh"){const url=document.createElement("div");url.className="rail-url";url.innerHTML="<span>↻</span><span class=\"url\">arcturus.com</span>"+(rail.includes("utility")?"<span>⌁</span>":"");bindDrop(url,null);railEl.appendChild(url);return}const slot=document.createElement("div");slot.className="rail-slot"+(a[2]?" locked":"");slot.title=a[0];slot.innerHTML="<span class=\"rail-icon\">"+a[1]+"</span>";if(!a[2]){slot.draggable=true;slot.addEventListener("dragstart",e=>start(e,id))}slot.addEventListener("dragend",end);bindDrop(slot,id);railEl.appendChild(slot)})}
 function renderMenu(){menuEl.innerHTML="";menu.forEach(id=>{const a=actions[id];const item=document.createElement("div");item.className="menu-item";item.draggable=true;item.setAttribute("aria-label",a[0]);item.innerHTML="<span class=\"menu-icon\">"+a[1]+"</span><span class=\"menu-name\">"+a[0]+"</span>";item.addEventListener("dragstart",e=>start(e,id));item.addEventListener("dragend",end);menuEl.appendChild(item)})}
 bindDrop(railEl,null);menuEl.addEventListener("dragover",e=>{if(dragId&&rail.includes(dragId)&&dragId!=="tabs"){e.preventDefault();menuEl.classList.add("target")}});menuEl.addEventListener("dragleave",()=>menuEl.classList.remove("target"));menuEl.addEventListener("drop",e=>{e.preventDefault();menuEl.classList.remove("target");const source=dragId||e.dataTransfer.getData("text/plain");if(source&&rail.includes(source)){if(source==="tabs"){message("Tabs is required and cannot be removed.");return}rail=rail.filter(x=>x!==source);if(!menu.includes(source))menu.push(source);message(actions[source][0]+" moved to the overflow menu.");renderRail();renderMenu()}});document.getElementById("confirm").addEventListener("click",()=>message("Layout confirmed in this prototype."));renderRail();renderMenu();
 </script>

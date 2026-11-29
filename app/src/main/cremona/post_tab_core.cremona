@@ -1,0 +1,54 @@
+import peek_policy::classify_peek_gesture;
+import peek_policy::classify_link_action;
+import trail_graph::layout_trail_graph;
+import trail_graph::collect_branch_ids;
+import watchpin_diff::evaluate_watchpin_diff;
+import crystallize_digest::crystallize_trail;
+
+pub fun pt_classify_gesture(dx_px: Float64, dy_px: Float64, dt_ms: Float64, sheet_h_px: Float64): Int32 {
+    classify_peek_gesture(dx_px, dy_px, dt_ms, sheet_h_px)
+}
+
+pub fun pt_classify_link(source_host: String, target_host: String, target_url: String, peek_external_only: Bool): Int32 {
+    classify_link_action(source_host, target_host, target_url, peek_external_only)
+}
+
+pub fun pt_layout_trail(serialized: String): String {
+    layout_trail_graph(serialized)
+}
+
+pub fun pt_collect_branch(serialized: String, root_tab_id: Int64): String {
+    collect_branch_ids(serialized, root_tab_id)
+}
+
+pub fun pt_watchpin_diff(prev_text: String, prev_hash: String, next_text: String): String {
+    evaluate_watchpin_diff(prev_text, prev_hash, next_text)
+}
+
+pub fun pt_crystallize(trail_title: String, serialized_entries: String): String {
+    crystallize_trail(trail_title, serialized_entries)
+}
+
+fun main(): Int32 {
+    if (pt_classify_gesture(200.0, 10.0, 150.0, 1000.0) != 3) { return 1; }
+    if (pt_classify_gesture(0.0, 350.0, 200.0, 1000.0) != 1) { return 2; }
+    if (pt_classify_gesture(0.0, -180.0, 150.0, 1000.0) != 2) { return 3; }
+
+    if (pt_classify_link("google.com", "example.com", "https://example.com/a", true) != 1) { return 4; }
+    if (pt_classify_link("google.com", "accounts.google.com", "https://accounts.google.com/signin", true) != 2) { return 5; }
+
+    val graph = "1|-1|0\n2|1|0\n3|2|0\n4|-1|0";
+    val layout = pt_layout_trail(graph.clone());
+    if (layout.len() == (0 as Int64)) { return 6; }
+    val branch = pt_collect_branch(graph, 1 as Int64);
+    if (branch != "1,2,3") { return 7; }
+
+    val d1 = pt_watchpin_diff("$199.99", "0", "$149.99");
+    if (d1.len() < (10 as Int64)) { return 8; }
+
+    val card = pt_crystallize("Research", "Page A\thttps://a.test\tNote A\nPage A\thttps://a.test\tNote A");
+    if (card.len() < (20 as Int64)) { return 9; }
+
+    println("cremona post_tab_core ok");
+    0
+}

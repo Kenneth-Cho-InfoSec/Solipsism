@@ -34,7 +34,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="?attr/autoCompleteTitleColor"
-            android:textAppearance="@style/TextAppearance.Solipsism.RowPrimary" />
+            android:textAppearance="@style/TextAppearance.Arcturus.RowPrimary" />
 
         <TextView
             android:id="@+id/url"
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textAppearance="@style/TextAppearance.Solipsism.RowSecondary"
+            android:textAppearance="@style/TextAppearance.Arcturus.RowSecondary"
             android:textColor="?attr/autoCompleteUrlColor" />
     </LinearLayout>
 

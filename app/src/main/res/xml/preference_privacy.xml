@@ -7,6 +7,34 @@
             android:key="cookie_manager"
             android:summary="@string/cookie_manager_summary"
             android:title="@string/cookie_manager"/>
+        <Preference
+            android:icon="@drawable/ic_settings_privacy"
+            android:key="profile_snapshot_export"
+            android:summary="@string/settings_profile_snapshot_export_summary"
+            android:title="@string/settings_profile_snapshot_export"/>
+        <Preference
+            android:icon="@drawable/ic_settings_download"
+            android:key="profile_snapshot_import"
+            android:summary="@string/settings_profile_snapshot_import_summary"
+            android:title="@string/settings_profile_snapshot_import"/>
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_settings_shield"
+            android:key="https_only_mode"
+            android:summary="@string/settings_https_only_mode_summary"
+            android:title="@string/settings_https_only_mode"/>
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_settings_shield"
+            android:key="strip_tracking_params"
+            android:summary="@string/settings_strip_tracking_params_summary"
+            android:title="@string/settings_strip_tracking_params"/>
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_settings_shield"
+            android:key="navigation_threat_guard"
+            android:summary="@string/settings_navigation_threat_guard_summary"
+            android:title="@string/settings_navigation_threat_guard"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
             android:icon="@drawable/ic_settings_privacy"

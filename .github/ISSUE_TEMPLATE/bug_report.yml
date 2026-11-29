@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in Solipsism Browser.
+description: Report a reproducible problem in Arcturus Browser.
 title: "[Bug]: "
 labels:
   - bug
@@ -15,7 +15,7 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: Solipsism Browser version
+      label: Arcturus Browser version
       description: Which app version is affected? Check Settings > About or the APK/F-Droid package details.
       placeholder: 5.2.3
     validations:

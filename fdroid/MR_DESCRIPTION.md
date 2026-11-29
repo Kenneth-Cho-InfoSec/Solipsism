@@ -1,6 +1,6 @@
-# New app: Solipsism Browser
+# New app: Arcturus Browser
 
-Adds metadata for `com.krystelligence.solipsism`.
+Adds metadata for `com.arcturus.browser`.
 
 Upstream repository: https://github.com/Kenneth-Cho-InfoSec/Solipsism
 
@@ -8,7 +8,7 @@ Version submitted:
 
 * `versionName`: `5.1.6`
 * `versionCode`: `113`
-* `commit`: full upstream commit hash in `metadata/com.krystelligence.solipsism.yml`
+* `commit`: full upstream commit hash in `metadata/com.arcturus.browser.yml`
 
 F-Droid readiness notes:
 

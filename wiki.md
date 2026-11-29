@@ -1,17 +1,17 @@
-# Solipsism Browser
+# Arcturus Browser
 
-Solipsism is an open-source, privacy-focused Android browser built around a rail-first interface. The rail keeps navigation, tabs and browser actions within easy reach while leaving the webpage as the main visual surface.
+Arcturus is an open-source, privacy-focused Android browser built around a rail-first interface. The rail keeps navigation, tabs and browser actions within easy reach while leaving the webpage as the main visual surface.
 
 > Screenshots in this guide should be captured from the current app build. The paths below are reserved for the real emulator screenshots.
 
 ## Quick start
 
-1. Install Solipsism from the [GitHub Releases](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases) page or from [F-Droid](https://f-droid.org/).
+1. Install Arcturus from the [GitHub Releases](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases) page or from [F-Droid](https://f-droid.org/).
 2. Open a new tab from the tab button at the top of the rail.
 3. Enter a web address or search term in the address field.
 4. Use the rail for back, forward, home, bookmarks, tabs, refresh and more actions.
 
-![Solipsism homepage and rail](docs/screenshots/home-rail-light.png)
+![Arcturus homepage and rail](docs/screenshots/home-rail-light.png)
 
 ## The rail
 
@@ -76,17 +76,17 @@ Cookie attributes such as expiry, path, secure and same-site restrictions can pr
 
 ### Safe Browsing and dangerous schemes
 
-Solipsism uses Android WebView security services where available and blocks or hardens handling of dangerous URL schemes. Protection depends on the installed WebView provider and Android version.
+Arcturus uses Android WebView security services where available and blocks or hardens handling of dangerous URL schemes. Protection depends on the installed WebView provider and Android version.
 
 ![Privacy settings](docs/screenshots/privacy-settings.png)
 
 ## Ad and tracker blocking
 
-Solipsism includes host-based advertising and tracker blocking, cosmetic filtering and support for custom filter rules. The element picker can hide unwanted page elements.
+Arcturus includes host-based advertising and tracker blocking, cosmetic filtering and support for custom filter rules. The element picker can hide unwanted page elements.
 
 Blocking lists and cosmetic rules can occasionally affect legitimate page content. If a site is broken, temporarily review the site’s blocking or permission settings before adding an exception.
 
-> Solipsism is not a complete uBlock Origin implementation. Its filters and controls are designed for the Android WebView environment.
+> Arcturus is not a complete uBlock Origin implementation. Its filters and controls are designed for the Android WebView environment.
 
 ![Ad blocking settings and element picker](docs/screenshots/ad-blocking.png)
 
@@ -106,7 +106,7 @@ Userscript support is available for Tampermonkey/Greasemonkey-style scripts. Add
 
 A script must contain a valid metadata block with a name and at least one `@match` or `@include` rule. The source is limited to 1 MiB. Scripts run only when userscripts are enabled and the current page matches their metadata rules.
 
-Solipsism executes only scripts using `@grant none`. Scripts that request privileged APIs can be saved for inspection, but `GM_*` APIs and other native Tampermonkey APIs are not available. `@require` dependencies must use HTTPS. Review every script and dependency before installing it: userscripts can read and change the pages on which they run.
+Arcturus executes only scripts using `@grant none`. Scripts that request privileged APIs can be saved for inspection, but `GM_*` APIs and other native Tampermonkey APIs are not available. `@require` dependencies must use HTTPS. Review every script and dependency before installing it: userscripts can read and change the pages on which they run.
 
 Userscripts run inside Android WebView and do not provide the complete desktop Tampermonkey API. Some APIs, pages, frames and script behaviours may be unavailable or experimental.
 
@@ -116,11 +116,11 @@ Userscripts run inside Android WebView and do not provide the complete desktop T
 
 ### Download manager
 
-Solipsism can use its built-in download handling or hand downloads to a custom download manager. Open **Settings → General → Custom download manager** to select an installed manager or add one by Android package name.
+Arcturus can use its built-in download handling or hand downloads to a custom download manager. Open **Settings → General → Custom download manager** to select an installed manager or add one by Android package name.
 
-The target application must be installed and accept download intents. If it is unavailable, Solipsism falls back to its normal download flow.
+The target application must be installed and accept download intents. If it is unavailable, Arcturus falls back to its normal download flow.
 
-When an external download manager is selected, the download is handed to that application. External handling bypasses Solipsism’s image conversion and external malware-scanning pipeline, so use the built-in flow when those protections are required.
+When an external download manager is selected, the download is handed to that application. External handling bypasses Arcturus’s image conversion and external malware-scanning pipeline, so use the built-in flow when those protections are required.
 
 ### Image downloads
 
@@ -128,13 +128,13 @@ When **Save images as JPEG** is enabled in **Settings → General**, supported r
 
 ### Malware scanning
 
-Solipsism’s Malware Scanner checks eligible downloads before they are saved. Local scanning uses a SHA-256 Bloom-filter database maintained by the Hypatia Databases project. It is enabled by default; definitions are downloaded before the first scan and can be refreshed manually.
+Arcturus’s Malware Scanner checks eligible downloads before they are saved. Local scanning uses a SHA-256 Bloom-filter database maintained by the Hypatia Databases project. It is enabled by default; definitions are downloaded before the first scan and can be refreshed manually.
 
 ### Configure local scanning
 
 Open **Settings → Malware Scanner** and leave **Scan downloads for malware** enabled. Use **Update malware definitions** to fetch the latest validated database. **Automatically update definitions** checks weekly and keeps the on-device database within its 10 MiB limit. The definitions source and attribution are available from the same screen.
 
-If a file matches the local known-malware database, Solipsism blocks it and does not save it. Bloom filters can produce rare false positives, so a block is a reason to investigate the source rather than proof of a particular malware family.
+If a file matches the local known-malware database, Arcturus blocks it and does not save it. Bloom filters can produce rare false positives, so a block is a reason to investigate the source rather than proof of a particular malware family.
 
 ### Optional VirusTotal second opinion
 
@@ -176,7 +176,7 @@ Open **Settings → Haptics** to configure tactile feedback independently from a
 
 ### Global and feature controls
 
-1. Enable **Enable haptics** to allow Solipsism to vibrate.
+1. Enable **Enable haptics** to allow Arcturus to vibrate.
 2. Use **Screenshot haptics** to control the confirmation vibration after a screenshot. Its duration and intensity can be adjusted and tested.
 3. Use **Rail swipe haptics** to control feedback while moving between rail states. Adjust its intensity and use **Test rail vibration** before settling on a level.
 4. Enable **Tab-switch completion feedback** for a completion pulse after changing tabs.
@@ -188,7 +188,7 @@ The **Test haptic** action in each interaction editor lets you check the current
 
 The rail response curve can be **Linear** or **Nonlinear ease-in/ease-out**. The nonlinear curve makes changes build and settle more gradually; Linear keeps the response proportional to the gesture.
 
-**Interaction haptic presets** include Default, Pixel, Samsung and Accessibility optimised profiles. Applying a preset replaces the current interaction values. Use **Export current preset** to save a `solipsism-haptics-preset.json` file, or **Import preset file** to restore a compatible preset. Invalid files and unsupported values are rejected rather than partially applied.
+**Interaction haptic presets** include Default, Pixel, Samsung and Accessibility optimised profiles. Applying a preset replaces the current interaction values. Use **Export current preset** to save a `arcturus-haptics-preset.json` file, or **Import preset file** to restore a compatible preset. Invalid files and unsupported values are rejected rather than partially applied.
 
 ![Haptics settings](docs/screenshots/haptics-settings.png)
 
@@ -216,7 +216,7 @@ The homepage can be customised with shortcuts, wallpapers, accent colours and la
 
 ## Productivity tools
 
-Solipsism includes several tools designed for quick, focused browsing:
+Arcturus includes several tools designed for quick, focused browsing:
 
 - QR-code scanning from the address controls
 - Screenshot capture from the browser tools
@@ -229,9 +229,9 @@ Solipsism includes several tools designed for quick, focused browsing:
 
 ## WebView limitations and experimental features
 
-Solipsism is an Android WebView browser. Website behaviour can therefore differ between Android versions and WebView providers. Examples include media playback, DRM, file uploads, fullscreen, Web APIs and content rendering.
+Arcturus is an Android WebView browser. Website behaviour can therefore differ between Android versions and WebView providers. Examples include media playback, DRM, file uploads, fullscreen, Web APIs and content rendering.
 
-Some features are experimental or limited by WebView, including advanced userscript APIs, certain filter rules, zoom overrides, top/bottom rail layouts and optional malware scanning. Please report reproducible problems with the Solipsism version, Android version, device model, WebView provider and affected URL when possible.
+Some features are experimental or limited by WebView, including advanced userscript APIs, certain filter rules, zoom overrides, top/bottom rail layouts and optional malware scanning. Please report reproducible problems with the Arcturus version, Android version, device model, WebView provider and affected URL when possible.
 
 ## Troubleshooting
 
@@ -253,7 +253,7 @@ Allow the import to finish, return to the browser and reopen the bookmarks page.
 
 ## Privacy and open source
 
-Solipsism is distributed under the [Mozilla Public License 2.0](LICENSE). Source code, issues and release APKs are available in the [GitHub repository](https://github.com/Kenneth-Cho-InfoSec/Solipsism).
+Arcturus is distributed under the [Mozilla Public License 2.0](LICENSE). Source code, issues and release APKs are available in the [GitHub repository](https://github.com/Kenneth-Cho-InfoSec/Solipsism).
 
 Third-party components and their licences are listed in **Settings → About → Open Source Licences**.
 
@@ -261,7 +261,7 @@ Third-party components and their licences are listed in **Settings → About →
 
 Before opening an issue, update to the latest release and retest with the default settings where practical. Include:
 
-- Solipsism version
+- Arcturus version
 - Android version and device model
 - WebView provider and version
 - Reproduction steps

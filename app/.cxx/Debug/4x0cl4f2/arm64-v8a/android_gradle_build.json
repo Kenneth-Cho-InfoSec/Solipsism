@@ -1,0 +1,38 @@
+{
+  "buildFiles": [
+    "/home/kenneth/Solipsism/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/kenneth/Android/Sdk/cmake/3.31.6/bin/ninja",
+      "-C",
+      "/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/kenneth/Android/Sdk/cmake/3.31.6/bin/ninja",
+    "-C",
+    "/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "arcturus_cremona::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "arm64-v8a",
+      "artifactName": "arcturus_cremona",
+      "output": "/home/kenneth/Solipsism/app/build/intermediates/cxx/Debug/4x0cl4f2/obj/arm64-v8a/libarcturus_cremona.so",
+      "runtimeFiles": []
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/home/kenneth/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/clang.lld",
+      "cppCompilerExecutable": "/home/kenneth/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [
+    "c"
+  ],
+  "cppFileExtensions": []
+}

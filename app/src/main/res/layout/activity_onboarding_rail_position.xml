@@ -56,54 +56,34 @@
 
             <com.google.android.material.radiobutton.MaterialRadioButton
                 android:id="@+id/onboarding_rail_left"
+                style="@style/Widget.Arcturus.OnboardingRadioOption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/browser_core_choice_background"
-                android:button="@null"
-                android:gravity="center_vertical"
-                android:minHeight="72dp"
-                android:padding="16dp"
-                android:text="@string/onboarding_rail_left"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+                android:text="@string/onboarding_rail_left" />
 
             <com.google.android.material.radiobutton.MaterialRadioButton
                 android:id="@+id/onboarding_rail_right"
+                style="@style/Widget.Arcturus.OnboardingRadioOption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/browser_core_choice_background"
-                android:button="@null"
-                android:gravity="center_vertical"
-                android:minHeight="72dp"
-                android:padding="16dp"
-                android:text="@string/onboarding_rail_right"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+                android:text="@string/onboarding_rail_right" />
 
             <com.google.android.material.radiobutton.MaterialRadioButton
                 android:id="@+id/onboarding_rail_top"
+                style="@style/Widget.Arcturus.OnboardingRadioOption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/browser_core_choice_background"
-                android:button="@null"
-                android:gravity="center_vertical"
-                android:minHeight="72dp"
-                android:padding="16dp"
-                android:text="@string/settings_rail_position_top"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+                android:text="@string/settings_rail_position_top" />
 
             <com.google.android.material.radiobutton.MaterialRadioButton
                 android:id="@+id/onboarding_rail_bottom"
+                style="@style/Widget.Arcturus.OnboardingRadioOption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/browser_core_choice_background"
-                android:button="@null"
-                android:gravity="center_vertical"
-                android:minHeight="72dp"
-                android:padding="16dp"
-                android:text="@string/settings_rail_position_bottom"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+                android:text="@string/settings_rail_position_bottom" />
         </RadioGroup>
 
         <TextView

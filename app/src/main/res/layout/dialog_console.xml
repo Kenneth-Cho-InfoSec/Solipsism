@@ -16,7 +16,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
         android:paddingStart="16dp"
         android:paddingTop="4dp"
         android:paddingEnd="4dp"
@@ -102,14 +101,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
         android:padding="8dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingStart="8dp"
-            android:text="›"
+            android:paddingEnd="4dp"
+            android:text="@string/console_prompt_symbol"
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="?attr/colorAccent" />
 
@@ -121,6 +120,7 @@
             android:background="@null"
             android:hint="@string/console_hint"
             android:imeOptions="actionSend"
+            android:importantForAutofill="no"
             android:inputType="text"
             android:padding="8dp"
             android:textSize="13sp" />

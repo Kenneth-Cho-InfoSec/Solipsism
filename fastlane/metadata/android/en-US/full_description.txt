@@ -1,4 +1,4 @@
-Solipsism Browser is a rail-first Android WebView browser designed around one-handed browsing. Navigation, tabs, search, QR scanning, refresh, and the overflow menu live in a compact side rail that can be placed on the left or right.
+Arcturus Browser is a rail-first Android WebView browser designed around one-handed browsing. Navigation, tabs, search, QR scanning, refresh, and the overflow menu live in a compact side rail that can be placed on the left or right.
 
 The browser focuses on mobile ergonomics, privacy-aware controls, and a tactile Material Design 3 Expressive-inspired interface.
 
@@ -14,4 +14,4 @@ Features include:
 * Custom homepage with wallpaper and bookmark shortcuts
 * Fullscreen video handling for landscape playback
 
-Solipsism Browser does not include advertising SDKs, analytics SDKs, Firebase, or Google Play Services dependencies.
+Arcturus Browser does not include advertising SDKs, analytics SDKs, Firebase, or Google Play Services dependencies.

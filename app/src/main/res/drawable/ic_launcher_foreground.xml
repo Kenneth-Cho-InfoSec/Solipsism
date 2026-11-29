@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1500"
+    android:viewportHeight="1500">
+    <group
+        android:translateX="250"
+        android:translateY="250">
+        <clip-path
+            android:pathData="M500,156 L798,328 L798,672 L500,844 L202,672 L202,328 Z" />
+
+        <!-- Outer ring: 6 congruent isosceles trapezoids -->
+        <path
+            android:fillColor="#4492FE"
+            android:strokeColor="#4492FE"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M500,156 L202,328 L344,410 L500,320 Z" />
+        <path
+            android:fillColor="#B088F4"
+            android:strokeColor="#B088F4"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M500,156 L798,328 L656,410 L500,320 Z" />
+        <path
+            android:fillColor="#337BF4"
+            android:strokeColor="#337BF4"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M202,328 L202,672 L344,590 L344,410 Z" />
+        <path
+            android:fillColor="#8054E5"
+            android:strokeColor="#8054E5"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M798,328 L798,672 L656,590 L656,410 Z" />
+        <path
+            android:fillColor="#255EE4"
+            android:strokeColor="#255EE4"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M202,672 L500,844 L500,680 L344,590 Z" />
+        <path
+            android:fillColor="#6239D8"
+            android:strokeColor="#6239D8"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M798,672 L500,844 L500,680 L656,590 Z" />
+
+        <!-- Inner hexagon: 4 congruent equilateral triangles + 1 bottom diamond -->
+        <path
+            android:fillColor="#E2EAFD"
+            android:strokeColor="#E2EAFD"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M500,320 L344,410 L500,500 Z" />
+        <path
+            android:fillColor="#EFF1FD"
+            android:strokeColor="#EFF1FD"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M500,320 L656,410 L500,500 Z" />
+        <path
+            android:fillColor="#C5D3FD"
+            android:strokeColor="#C5D3FD"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M344,410 L344,590 L500,500 Z" />
+        <path
+            android:fillColor="#D1C7F9"
+            android:strokeColor="#D1C7F9"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M656,410 L656,590 L500,500 Z" />
+        <path
+            android:fillColor="#184FD3"
+            android:strokeColor="#184FD3"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M500,500 L344,590 L500,680 L656,590 Z" />
+    </group>
+</vector>

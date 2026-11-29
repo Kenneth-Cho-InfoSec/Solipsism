@@ -5,42 +5,42 @@
     <PreferenceCategory android:title="@string/settings_cluster_basics">
         <Preference
             app:icon="@drawable/ic_action_settings"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.BrowsingSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.BrowsingSettingsFragment"
             app:summary="@string/settings_browsing_summary"
             app:title="Browsing" />
         <Preference
             app:icon="@drawable/ic_action_home"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.HomepageSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.HomepageSettingsFragment"
             app:summary="@string/settings_homepage_summary"
             app:title="Homepage" />
         <Preference
             app:icon="@drawable/ic_settings_download"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.DownloadSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.DownloadSettingsFragment"
             app:summary="@string/settings_downloads_summary"
             app:title="Downloads" />
         <Preference
             app:icon="@drawable/ic_action_compass"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.NavigationSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.NavigationSettingsFragment"
             app:summary="@string/settings_navigation_summary"
             app:title="Navigation" />
         <Preference
             app:icon="@drawable/ic_action_rocket"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.AdvancedSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.AdvancedSettingsFragment"
             app:summary="@string/settings_advanced_explain"
             app:title="@string/settings_advanced" />
         <Preference
             app:icon="@drawable/ic_settings_privacy"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.PrivacySettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.PrivacySettingsFragment"
             app:summary="@string/settings_privacy_explain"
             app:title="@string/settings_privacy" />
         <Preference
             app:icon="@drawable/ic_settings_globe"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.SitePermissionsSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.SitePermissionsSettingsFragment"
             app:summary="@string/settings_site_permissions_summary"
             app:title="@string/settings_site_permissions" />
         <Preference
             app:icon="@drawable/ic_action_star"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.BookmarkSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.BookmarkSettingsFragment"
             app:summary="@string/bookmark_settings_summary"
             app:title="@string/bookmark_settings" />
     </PreferenceCategory>
@@ -48,27 +48,27 @@
     <PreferenceCategory android:title="@string/settings_cluster_experience">
         <Preference
             app:icon="@drawable/ic_action_palette"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.GraphicsSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.GraphicsSettingsFragment"
             app:summary="@string/settings_graphics_summary"
             app:title="Graphics" />
         <Preference
             app:icon="@drawable/ic_action_desktop"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.FullscreenSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.FullscreenSettingsFragment"
             app:summary="@string/settings_fullscreen_summary"
             app:title="Fullscreen and display" />
         <Preference
             app:icon="@drawable/ic_settings_audio"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.AudioSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.AudioSettingsFragment"
             app:summary="@string/settings_audio_summary"
             app:title="@string/settings_audio" />
         <Preference
             app:icon="@drawable/ic_action_vibration"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.HapticsSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.HapticsSettingsFragment"
             app:summary="@string/settings_haptics_summary"
             app:title="@string/settings_haptics" />
         <Preference
             app:icon="@drawable/ic_action_accessible"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.AccessibilitySettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.AccessibilitySettingsFragment"
             app:summary="@string/settings_accessibility_summary"
             app:title="@string/settings_accessibility" />
     </PreferenceCategory>
@@ -76,17 +76,17 @@
     <PreferenceCategory android:title="@string/settings_cluster_innovative_features">
         <Preference
             app:icon="@drawable/ic_settings_shield"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.AdBlockSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.AdBlockSettingsFragment"
             app:summary="@string/settings_adblock_summary"
             app:title="@string/settings_adblock" />
         <Preference
             app:icon="@drawable/ic_settings_malware_horse"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.VirusTotalSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.VirusTotalSettingsFragment"
             app:summary="@string/malware_scanner_settings_summary"
             app:title="@string/malware_scanner" />
         <Preference
             app:icon="@drawable/ic_permission_code"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.UserScriptsSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.UserScriptsSettingsFragment"
             app:summary="@string/userscripts_explain"
             app:title="@string/userscripts" />
     </PreferenceCategory>
@@ -94,17 +94,17 @@
     <PreferenceCategory android:title="@string/settings_cluster_about">
         <Preference
             app:icon="@drawable/ic_settings_info"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.AboutSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.AboutSettingsFragment"
             app:summary="@string/settings_about_explain"
             app:title="@string/settings_about" />
         <Preference
             app:icon="@drawable/ic_action_merge"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.LicensesSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.LicensesSettingsFragment"
             app:summary="@string/settings_licenses_summary"
             app:title="@string/licenses" />
         <Preference
             app:icon="@drawable/ic_settings_debug"
-            app:fragment="com.krystelligence.solipsism.settings.fragment.DebugSettingsFragment"
+            app:fragment="com.arcturus.browser.settings.fragment.DebugSettingsFragment"
             app:key="DEBUG"
             app:summary="@string/settings_debug_explain"
             app:title="@string/debug_title" />

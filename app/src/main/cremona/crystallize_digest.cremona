@@ -1,0 +1,45 @@
+module crystallize_digest;
+
+import std::provenance::provenance_of_text;
+
+pub fun crystallize_trail(trail_title: String, serialized_entries: String): String {
+    val lines = serialized_entries.split("\n");
+    val seen_urls = StringIndex::new();
+    val seen_excerpts = StringIndex::new();
+    var sections = "";
+    var count: Int64 = 0 as Int64;
+
+    for (line in lines) {
+        if (line.len() > (0 as Int64)) {
+            val cols = line.split("\t");
+            if (cols.len() >= (2 as Int64)) {
+                val title = cols[0 as Int64].clone();
+                val url = cols[1 as Int64].clone();
+                val excerpt = if (cols.len() >= (3 as Int64)) { cols[2 as Int64].clone() } else { "" };
+                val is_new_url = match (seen_urls.get(url.clone())) {
+                    Some(_) -> false,
+                    None -> true,
+                };
+                if (is_new_url && url.len() > (0 as Int64)) {
+                    val _u = seen_urls.get_or_insert(url.clone());
+                    count += 1 as Int64;
+                    val heading = if (title.len() > (0 as Int64)) { title } else { url.clone() };
+                    sections = "${sections}\n## ${heading}\nSource: ${url}\n";
+                    if (excerpt.len() > (0 as Int64)) {
+                        val is_new_ex = match (seen_excerpts.get(excerpt.clone())) {
+                            Some(_) -> false,
+                            None -> true,
+                        };
+                        if (is_new_ex) {
+                            val _e = seen_excerpts.get_or_insert(excerpt.clone());
+                            sections = "${sections}\n${excerpt}\n";
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    val prov = provenance_of_text("trail", serialized_entries);
+    "# ${trail_title}\n\n- Sources: ${count}\n- Digest: ${prov.hash}\n${sections}"
+}

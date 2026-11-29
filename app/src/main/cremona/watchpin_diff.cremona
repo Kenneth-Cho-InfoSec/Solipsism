@@ -1,0 +1,86 @@
+module watchpin_diff;
+
+import std::provenance::provenance_of_text;
+
+pub fun normalize_watchpin_text(raw: String): String {
+    val n = raw.len();
+    var out = "";
+    var in_ws = true;
+    var i: Int64 = 0 as Int64;
+    while (i < n) {
+        val b = raw.byte_at(i);
+        val is_ws = (b == 32 || b == 9 || b == 10 || b == 13);
+        if (is_ws) {
+            if (!in_ws) {
+                out = "${out} ";
+                in_ws = true;
+            }
+        } else {
+            out = "${out}${raw.slice(i, i + (1 as Int64))}";
+            in_ws = false;
+        }
+        i += 1 as Int64;
+    }
+    out.trim()
+}
+
+pub fun fnv1a_hash_str(text: String): String {
+    val p = provenance_of_text("watchpin", text);
+    "${p.hash}"
+}
+
+fun extract_first_number(text: String): Float64 {
+    val n = text.len();
+    var i: Int64 = 0 as Int64;
+    while (i < n) {
+        val b = text.byte_at(i);
+        if (b >= 48 && b <= 57) {
+            var int_part: Float64 = 0.0;
+            var frac_part: Float64 = 0.0;
+            var frac_div: Float64 = 1.0;
+            var seen_dot = false;
+            while (i < n) {
+                val c = text.byte_at(i);
+                if (c >= 48 && c <= 57) {
+                    val d = (c - 48) as Float64;
+                    if (seen_dot) {
+                        frac_div *= 10.0;
+                        frac_part += d / frac_div;
+                    } else {
+                        int_part = int_part * 10.0 + d;
+                    }
+                } else if (c == 46 && !seen_dot) {
+                    seen_dot = true;
+                } else if (c == 44) {
+                    // skip thousands separator
+                } else {
+                    break;
+                }
+                i += 1 as Int64;
+            }
+            return int_part + frac_part;
+        }
+        i += 1 as Int64;
+    }
+    -1.0
+}
+
+pub fun evaluate_watchpin_diff(prev_text: String, prev_hash: String, next_text: String): String {
+    val norm_prev = normalize_watchpin_text(prev_text);
+    val norm_next = normalize_watchpin_text(next_text);
+    val next_hash = fnv1a_hash_str(norm_next.clone());
+    if (next_hash == prev_hash && norm_prev == norm_next) {
+        return "UNCHANGED|${next_hash}|";
+    }
+    val a = extract_first_number(norm_prev);
+    val b = extract_first_number(norm_next);
+    val summary = if (a > 0.0001 && b >= 0.0) {
+        val pct = ((b - a) / a) * 100.0;
+        val rounded = ((pct * 10.0) as Int64) as Float64 / 10.0;
+        val sign = if (rounded > 0.0) { "+" } else { "" };
+        "${sign}${rounded}% (${a} -> ${b})"
+    } else {
+        "Updated"
+    };
+    "CHANGED|${next_hash}|${summary}"
+}

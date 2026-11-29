@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement for Solipsism Browser.
+description: Suggest an improvement for Arcturus Browser.
 title: "[Feature]: "
 labels:
   - enhancement
@@ -13,7 +13,7 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: Solipsism Browser version
+      label: Arcturus Browser version
       description: Which version are you currently using?
       placeholder: 5.2.3
     validations:

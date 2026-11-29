@@ -51,6 +51,13 @@ def placeholders(element):
     return re.findall(r"%\d+\$[sd]", "".join(element.itertext()))
 
 
+def plural_other_placeholders(element):
+    for child in element:
+        if child.attrib.get("quantity") == "other":
+            return re.findall(r"%\d+\$[sd]", "".join(child.itertext()))
+    return None
+
+
 default = resources(DEFAULT)
 failed = False
 for locale, paths in LOCALES.items():
@@ -64,7 +71,11 @@ for locale, paths in LOCALES.items():
     )
     placeholder_errors = sorted(
         key for key in set(default) & set(translated)
-        if placeholders(default[key]) != placeholders(translated[key])
+        if key not in set(wrong_types) and (
+            plural_other_placeholders(default[key]) != plural_other_placeholders(translated[key])
+            if default[key].tag.rsplit("}", 1)[-1] == "plurals"
+            else placeholders(default[key]) != placeholders(translated[key])
+        )
     )
     if missing or wrong_types or placeholder_errors:
         failed = True

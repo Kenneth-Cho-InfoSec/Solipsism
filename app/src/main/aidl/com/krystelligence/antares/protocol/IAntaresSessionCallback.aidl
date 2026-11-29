@@ -7,7 +7,7 @@ package com.krystelligence.antares.protocol;
 
 import android.os.Bundle;
 
-/** Asynchronous session state delivered to Solipsism. */
+/** Asynchronous session state delivered to Arcturus. */
 oneway interface IAntaresSessionCallback {
     void onReady();
     void onLoadStarted();

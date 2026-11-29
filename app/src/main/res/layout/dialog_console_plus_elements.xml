@@ -5,14 +5,65 @@
     android:orientation="vertical"
     android:paddingStart="12dp"
     android:paddingEnd="12dp"
-    android:paddingBottom="12dp"
-    android:paddingTop="0dp">
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        style="?android:attr/buttonBarStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/elements_pick"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:text="@string/console_elements_pick"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/elements_hide"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:enabled="false"
+            android:text="@string/console_elements_hide"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/elements_css"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:enabled="false"
+            android:text="@string/console_elements_css"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/elements_refresh"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="@string/action_refresh"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="11sp" />
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/dom_tree"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="0dp"
         android:nestedScrollingEnabled="false" />
 
     <ScrollView

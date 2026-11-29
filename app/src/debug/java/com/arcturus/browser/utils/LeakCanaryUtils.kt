@@ -1,0 +1,21 @@
+package com.arcturus.browser.utils
+
+import com.arcturus.browser.preference.DeveloperPreferences
+import leakcanary.LeakCanary
+import javax.inject.Inject
+
+/**
+ * Sets up LeakCanary.
+ */
+class LeakCanaryUtils @Inject constructor(private val developerPreferences: DeveloperPreferences) {
+
+    /**
+     * Setup LeakCanary
+     */
+    fun setup() {
+        LeakCanary.config = LeakCanary.config.copy(
+            dumpHeap = developerPreferences.useLeakCanary
+        )
+    }
+
+}

@@ -1,4 +1,4 @@
-# Solipsism Browser website
+# Arcturus Browser website
 
 The official product site is a static Astro application. GitHub Releases remains the sole source of truth: release names, notes, dates, assets and download URLs are fetched in the visitor's browser and validated before display.
 

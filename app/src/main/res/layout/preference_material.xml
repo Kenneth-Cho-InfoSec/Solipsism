@@ -6,7 +6,7 @@
     android:layout_marginStart="@dimen/material_grid_margin"
     android:layout_marginEnd="@dimen/material_grid_margin"
     android:layout_marginBottom="@dimen/preference_group_gap"
-    android:background="@drawable/preference_group_item_background"
+    android:background="@drawable/preference_group_item_background_single"
     android:baselineAligned="false"
     android:clipToPadding="false"
     android:gravity="center_vertical"
@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textAppearance="@style/TextAppearance.Solipsism.PreferenceTitle" />
+            android:textAppearance="@style/TextAppearance.Arcturus.PreferenceTitle" />
 
         <TextView
             android:id="@android:id/summary"
@@ -42,7 +42,7 @@
             android:layout_marginTop="4dp"
             android:maxLines="10"
             android:textAlignment="viewStart"
-            android:textAppearance="@style/TextAppearance.Solipsism.PreferenceSummary" />
+            android:textAppearance="@style/TextAppearance.Arcturus.PreferenceSummary" />
     </RelativeLayout>
 
     <LinearLayout

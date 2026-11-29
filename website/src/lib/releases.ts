@@ -237,7 +237,7 @@ export async function withLocalCache<T>(
   key: string,
   loader: () => Promise<T>,
 ): Promise<T> {
-  const storageKey = `solipsism:${key}`;
+  const storageKey = `arcturus:${key}`;
   const cached = localStorage.getItem(storageKey);
   if (cached) {
     try {

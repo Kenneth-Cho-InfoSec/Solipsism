@@ -2,6 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_test_userscript_match"
+        android:title="@string/userscript_studio_test_match"
+        app:showAsAction="ifRoom" />
+    <item
         android:id="@+id/action_save_userscript"
         android:title="@string/action_save"
         app:showAsAction="always" />

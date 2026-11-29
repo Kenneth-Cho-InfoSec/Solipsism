@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "/home/kenneth/Solipsism/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/kenneth/Android/Sdk/cmake/3.31.6/bin/ninja",
+      "-C",
+      "/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/kenneth/Android/Sdk/cmake/3.31.6/bin/ninja",
+    "-C",
+    "/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "arcturus_cremona::@6890427a1f51a3e7e1df": {
+      "artifactName": "arcturus_cremona",
+      "abi": "x86_64",
+      "output": "/home/kenneth/Solipsism/app/build/intermediates/cxx/Debug/4x0cl4f2/obj/x86_64/libarcturus_cremona.so",
+      "runtimeFiles": []
+    }
+  }
+}

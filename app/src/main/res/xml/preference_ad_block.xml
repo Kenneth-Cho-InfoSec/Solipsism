@@ -37,6 +37,11 @@
             android:summary="@string/block_gif_summary"
             android:title="@string/block_gif"/>
         <Preference
+            android:icon="@drawable/ic_settings_shield"
+            android:key="preference_adblock_allowlist"
+            android:summary="@string/adblock_allowlist_summary"
+            android:title="@string/adblock_allowlist_title"/>
+        <Preference
             android:icon="@drawable/ic_settings_text"
             android:key="custom_filters"
             android:summary="@string/custom_filters_summary"
@@ -44,7 +49,6 @@
         <Preference
             android:icon="@drawable/ic_action_plus"
             android:key="preference_filter_lists"
-            android:summary="@string/filter_lists_summary"
             android:title="@string/filter_lists"/>
         <Preference
             android:icon="@drawable/ic_settings_globe"

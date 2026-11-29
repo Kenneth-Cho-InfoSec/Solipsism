@@ -1,5 +1,5 @@
-! Solipsism built-in uBlock Origin compatible network filters
-! Refreshed 2026-10-03 from uBlock Origin uAssets (https://github.com/uBlockOrigin/uAssets/blob/master/filters/filters.txt, GPLv3) plus Solipsism-specific rules below.
+! Arcturus built-in uBlock Origin compatible network filters
+! Refreshed 2026-10-03 from uBlock Origin uAssets (https://github.com/uBlockOrigin/uAssets/blob/master/filters/filters.txt, GPLv3) plus Arcturus-specific rules below.
 !
 ! Title: uBlock filters
 ! Last modified: %timestamp%
@@ -10898,7 +10898,7 @@ techdracula.com##ins.adsbygoogle
 !#include filters-mobile.txt
 !#endif
 !
-! Solipsism-specific additions
+! Arcturus-specific additions
 ||doubleclick.net^
 ||googlesyndication.com^
 ||googleadservices.com^

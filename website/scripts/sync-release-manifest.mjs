@@ -4,7 +4,7 @@ const api = 'https://api.github.com/repos/Kenneth-Cho-InfoSec/Solipsism';
 const headers = {
   Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
-  'User-Agent': 'solipsism-website-release-sync',
+  'User-Agent': 'arcturus-website-release-sync',
 };
 
 const releases = [];

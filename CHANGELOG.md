@@ -1,6 +1,12 @@
 Change Log
 ==========
 
+Version 10.0.0 *(2026-11-25)*
+-----------------------------
+- Rebranded Solipsism Browser to **Arcturus Browser** and updated the Android package ID to `com.arcturus.browser`.
+- Bumped browser version to `10.0.0` (`versionCode = 165`).
+- Updated the companion/bundled Antares engine version to `0.6.0`.
+
 Version 9.4.3 *(2026-11-14)*
 ----------------------------
 - Added Console+ developer tools sheet with Console, Elements, Network, and Storage tabs.

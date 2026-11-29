@@ -9,16 +9,9 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/Widget.Arcturus.SettingsHeaderToolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@drawable/settings_header_background"
-        android:elevation="0dp"
-        android:minHeight="?attr/actionBarSize"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        app:contentInsetEnd="0dp"
-        app:contentInsetStart="0dp"
-        app:popupTheme="@style/ThemeOverlay.Solipsism.Toolbar.Surface" />
+        android:layout_height="?attr/actionBarSize" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/paste_button"

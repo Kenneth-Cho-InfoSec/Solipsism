@@ -1,0 +1,20 @@
+package com.arcturus.browser.utils
+
+import android.content.Context
+
+/**
+ * Utils used to access information about the device.
+ */
+object DeviceUtils {
+
+    /**
+     * Gets the width of the device's screen.
+     *
+     * @param context the context used to access the [WindowManager].
+     */
+    @JvmStatic
+    fun getScreenWidth(context: Context): Int {
+        return context.resources.displayMetrics.widthPixels
+    }
+
+}

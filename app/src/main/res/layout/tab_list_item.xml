@@ -37,7 +37,20 @@
         android:maxLines="1"
         android:minHeight="?android:attr/listPreferredItemHeightSmall"
         android:singleLine="true"
-        android:textAppearance="@style/TextAppearance.Solipsism.TabTitle" />
+        android:textAppearance="@style/TextAppearance.Arcturus.TabTitle" />
+
+    <TextView
+        android:id="@+id/tab_engine_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/icon_button_background"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="11sp"
+        android:textStyle="bold" />
 
     <FrameLayout
         android:id="@+id/deleteAction"

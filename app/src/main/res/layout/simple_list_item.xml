@@ -12,4 +12,4 @@
           android:minHeight="@dimen/material_grid_touch_large"
           android:paddingStart="20dp"
           android:paddingEnd="20dp"
-          android:textAppearance="@style/TextAppearance.Solipsism.DialogItem"/>
+          android:textAppearance="@style/TextAppearance.Arcturus.DialogItem"/>

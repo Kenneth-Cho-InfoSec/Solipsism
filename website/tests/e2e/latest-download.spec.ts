@@ -9,7 +9,7 @@ test('latest APK CTA uses the API-provided asset URL', async ({ page }) => {
       route.fulfill({
         json: {
           id: 99,
-          name: 'Solipsism 9.9.9',
+          name: 'Arcturus 9.9.9',
           tag_name: 'v9.9.9',
           body: '## Safe notes',
           html_url:

@@ -61,8 +61,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:baselineAligned="false"
-            android:gravity="top"
-            android:orientation="horizontal">
+            android:gravity="top">
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/browser_core_webview_card"

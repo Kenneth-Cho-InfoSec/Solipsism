@@ -1,9 +1,9 @@
 # iOS KMP CI Spike (isolated experiment)
 
-Minimal proof that a **pure Kotlin Multiplatform** slice runs on iOS and can be verified in CI (no iPhone required). This experiment is isolated under `experiments/ios-kmp-ci-spike/` and does **not** modify Solipsism’s production `:app`.
+Minimal proof that a **pure Kotlin Multiplatform** slice runs on iOS and can be verified in CI (no iPhone required). This experiment is isolated under `experiments/ios-kmp-ci-spike/` and does **not** modify Arcturus’s production `:app`.
 
 ## Shared contract
-- Kotlin API: `com.solipsism.spike.spikeMessage(): String`
+- Kotlin API: `com.arcturus.spike.spikeMessage(): String`
 - Deterministic expected output (must be visible in the iOS app / CI proof): **`KMP on iOS: OK`**
 
 ## Layout
@@ -37,7 +37,7 @@ To capture a screenshot in CI after install/launch (illustrative):
 xcrun simctl boot "<SIM_UDID>" || true
 xcrun simctl bootstatus "<SIM_UDID>" -b
 xcrun simctl install booted build/DerivedData/Build/Products/Debug-iphonesimulator/iosApp.app
-xcrun simctl launch booted com.solipsism.spike.iosApp
+xcrun simctl launch booted com.arcturus.spike.iosApp
 mkdir -p artifacts
 xcrun simctl io booted screenshot artifacts/ios-spike.png
 ```

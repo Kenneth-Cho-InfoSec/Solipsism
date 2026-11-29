@@ -91,6 +91,12 @@
             android:key="homepage_datetime_enabled"
             android:title="@string/settings_homepage_datetime"
             android:summary="@string/settings_homepage_datetime_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_settings_shield"
+            android:key="homepage_shield_stats_enabled"
+            android:title="@string/settings_homepage_show_shield_stats"
+            android:summary="@string/settings_homepage_show_shield_stats_summary" />
         <Preference
             android:icon="@drawable/ic_history"
             android:key="homepage_time_format"
@@ -122,5 +128,69 @@
             android:key="rail_menu_studio"
             android:title="@string/settings_rail_menu_studio"
             android:summary="@string/settings_rail_menu_studio_summary" />
+        <Preference
+            android:icon="@drawable/ic_action_invert"
+            android:key="surface_geometry_studio"
+            android:title="@string/settings_surface_geometry_studio"
+            android:summary="@string/settings_surface_geometry_studio_summary" />
+        <Preference
+            android:icon="@drawable/ic_action_invert"
+            android:key="rail_background_image"
+            android:title="@string/settings_rail_background_image" />
+        <Preference
+            android:icon="@drawable/ic_action_invert"
+            android:key="settings_background_image"
+            android:title="@string/settings_settings_background_image" />
+        <Preference
+            android:icon="@drawable/ic_action_tabs"
+            android:key="tab_drawer_layout"
+            android:title="@string/settings_tab_drawer_layout"
+            android:summary="@string/settings_tab_drawer_layout_summary" />
+        <Preference
+            android:icon="@drawable/ic_action_expand"
+            android:key="gesture_studio"
+            android:title="@string/settings_gesture_studio"
+            android:summary="@string/settings_gesture_studio_summary" />
+        <Preference
+            android:icon="@drawable/ic_settings_download"
+            android:key="ui_theme_presets"
+            android:title="@string/settings_ui_theme_presets"
+            android:summary="@string/settings_ui_theme_presets_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_action_tabs"
+            android:key="post_tab_mode_enabled"
+            android:summary="@string/settings_post_tab_mode_summary"
+            android:title="@string/settings_post_tab_mode" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_action_tabs"
+            android:key="post_tab_peek_enabled"
+            android:summary="@string/settings_post_tab_peek_summary"
+            android:title="@string/settings_post_tab_peek" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_action_tabs"
+            android:key="post_tab_peek_external_only"
+            android:summary="@string/settings_post_tab_peek_external_summary"
+            android:title="@string/settings_post_tab_peek_external" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_action_tabs"
+            android:key="post_tab_trails_enabled"
+            android:summary="@string/settings_post_tab_trails_summary"
+            android:title="@string/settings_post_tab_trails" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_settings_shield"
+            android:key="post_tab_watchpins_enabled"
+            android:summary="@string/settings_post_tab_watchpins_summary"
+            android:title="@string/settings_post_tab_watchpins" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_settings_text"
+            android:key="post_tab_crystallize_enabled"
+            android:summary="@string/settings_post_tab_crystallize_summary"
+            android:title="@string/settings_post_tab_crystallize" />
     </PreferenceCategory>
 </PreferenceScreen>
