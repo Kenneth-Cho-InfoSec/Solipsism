@@ -747,6 +747,9 @@
     <string name="permission_description_storage">Storage permission is required to download files to your device.</string>
     <string name="browser_core_title">Choose your browser core</string>
     <string name="browser_core_explanation">Arcturus can use Android WebView or the experimental Antares engine. This choice applies to every tab and can be changed later from the three-dot menu or Debug Settings.</string>
+    <string name="browser_core_explanation_per_tab">Arcturus can use Android WebView or the experimental Antares engine. Pick an engine for this tab and for new tabs; other tabs keep running on their current engine. Enable “Force same engine on all tabs” in Debug Settings to switch every tab together.</string>
+    <string name="browser_core_force_same_engine">Force same engine on all tabs</string>
+    <string name="browser_core_force_same_engine_summary">When enabled, choosing an engine switches every open tab and new tabs use that engine.</string>
     <string name="browser_core_antares">Antares</string>
     <string name="browser_core_antares_description">Experimental in-house core\nMaximum de-Googling</string>
     <string name="browser_core_webview">Android WebView</string>
@@ -778,6 +781,10 @@
     <string name="debug_browser_core">Browser core</string>
     <string name="debug_browser_core_summary_webview">Android WebView is active</string>
     <string name="debug_browser_core_summary_antares">Antares is active globally</string>
+    <string name="debug_browser_core_mode_forced">Forced on every tab.</string>
+    <string name="debug_browser_core_mode_per_tab">Default for new tabs; tabs may use different engines.</string>
+    <string name="debug_force_same_engine">Force same engine on all tabs</string>
+    <string name="debug_force_same_engine_summary">Switch every open tab to the selected engine instead of changing only the current tab.</string>
     <string name="antares_switch_failed">Could not switch browser cores. Your existing tabs were kept.</string>
     <string name="antares_crash_fallback">Antares failed to start, so Arcturus switched back to WebView.</string>
     <string name="settings_rail_position_top">Top</string>
@@ -887,6 +894,11 @@
     <string name="console_tab_scripts">Scripts</string>
     <string name="dialog_copy_clean_link">Copy clean link</string>
     <string name="homepage_privacy_stats_format">Shield - Trackers: %1$d · Params cleaned: %2$d · Threats: %3$d · Scans: %4$d</string>
+    <string name="homepage_privacy_stat_shield">Privacy shield</string>
+    <string name="homepage_privacy_stat_trackers">Trackers blocked</string>
+    <string name="homepage_privacy_stat_params">Tracking parameters cleaned</string>
+    <string name="homepage_privacy_stat_threats">Threats blocked</string>
+    <string name="homepage_privacy_stat_scans">Downloads scanned</string>
     <string name="offline_archive_delete_title">Delete archived page</string>
     <string name="offline_archives_empty">No offline articles saved yet</string>
     <string name="offline_archives_title">Offline reading list</string>
@@ -905,6 +917,7 @@
     <string name="site_shield_choose_engine">Choose browser engine for site</string>
     <string name="site_shield_engine_default">Use global default (%1$s)</string>
     <string name="site_shield_engine_summary">Engine: %1$s (%2$s)</string>
+    <string name="site_shield_engine_forced">Engine: %1$s (forced on all tabs)</string>
     <string name="site_shield_javascript">JavaScript on this site</string>
     <string name="site_shield_mode_custom">site override</string>
     <string name="site_shield_mode_default">default</string>
@@ -984,6 +997,8 @@
     <string name="tab_drawer_mode_cards">Rich cards</string>
     <string name="tab_drawer_mode_compact">Compact list</string>
     <string name="tab_drawer_mode_grid">2-column preview grid</string>
+    <string name="tab_drawer_reverse_order">Bottom-up tab order</string>
+    <string name="tab_drawer_layout_summary_reversed">%1$s · bottom-up</string>
     <string name="tab_drawer_show_engine_badges">Show browser engine badges</string>
     <string name="tab_space_accent_default">Theme default</string>
     <string name="tab_space_customize_style">Customize icon and accent</string>

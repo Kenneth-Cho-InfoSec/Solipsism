@@ -3,6 +3,7 @@ package com.arcturus.browser.browser.homepage
 import com.arcturus.browser.database.Bookmark
 import com.arcturus.browser.posttab.Watchpin
 import com.arcturus.browser.reader.OfflineArticle
+import com.arcturus.browser.security.PrivacyStats
 
 data class HomepageUiState(
     val bookmarks: List<Bookmark.Entry>,
@@ -20,7 +21,7 @@ data class HomepageUiState(
     val motto: String,
     val mottoSizeSp: Float,
     val mottoOpacity: Float,
-    val privacySummary: String = "",
+    val privacyStats: PrivacyStats? = null,
     val alignment: Int = 0,
     val shortcutStyle: Int = 0,
     val showShortcutLabels: Boolean = true,

@@ -34,17 +34,16 @@
             android:textAppearance="@style/TextAppearance.Arcturus.TabTitle"
             android:textSize="12sp" />
 
-        <TextView
+        <ImageView
             android:id="@+id/tab_engine_badge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:layout_marginStart="4dp"
             android:background="@drawable/icon_button_background"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+            android:contentDescription="@string/browser_core_webview"
+            android:padding="3dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_android_logo" />
 
         <FrameLayout
             android:id="@+id/deleteAction"

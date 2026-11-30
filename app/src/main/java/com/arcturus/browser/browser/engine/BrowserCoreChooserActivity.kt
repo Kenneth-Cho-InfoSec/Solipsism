@@ -56,6 +56,7 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
     private lateinit var userPreferences: UserPreferences
     private lateinit var enginePackage: AntaresEnginePackage
     private lateinit var statusView: TextView
+    private lateinit var explanationView: TextView
     private lateinit var continueButton: MaterialButton
     private lateinit var webViewCard: MaterialCardView
     private lateinit var antaresCard: MaterialCardView
@@ -257,6 +258,7 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
         setContentView(R.layout.activity_browser_core_chooser)
         bindBackNavigation()
         statusView = findViewById(R.id.browser_core_antares_status)
+        explanationView = findViewById(R.id.browser_core_explanation)
         continueButton = findViewById(R.id.browser_core_continue)
         webViewCard = findViewById(R.id.browser_core_webview_card)
         antaresCard = findViewById(R.id.browser_core_antares_card)
@@ -265,6 +267,7 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
         antaresCard.setOnClickListener { selectCore(BrowserCore.ANTARES) }
         selectCore(selectedCore)
         continueButton.setOnClickListener { confirmSelection() }
+        updateEngineModeExplanation()
         updateStatus()
     }
 
@@ -381,6 +384,11 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
             preferences.select(core)
             launchBrowser()
         } else {
+            if (preferences.forceSameEngine) {
+                // The broadcast switches every open tab; keep the stored default in sync so new
+                // tabs continue to use the engine the user just chose.
+                preferences.select(core)
+            }
             sendBroadcast(
                 Intent(BrowserCoreSwitchRequest.ACTION)
                     .setPackage(packageName)
@@ -388,6 +396,16 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
             )
             finish()
         }
+    }
+
+    private fun updateEngineModeExplanation() {
+        explanationView.setText(
+            if (preferences.forceSameEngine) {
+                R.string.browser_core_explanation
+            } else {
+                R.string.browser_core_explanation_per_tab
+            }
+        )
     }
 
     private fun updateStatus() {

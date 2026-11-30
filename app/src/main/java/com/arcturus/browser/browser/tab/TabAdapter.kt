@@ -834,6 +834,7 @@ class TabAdapter @AssistedInject constructor(
         ?: Bundle(ClassLoader.getSystemClassLoader()).also(webView::saveState)).apply {
         putString(TabStateKeys.ENGINE_URL, url)
         putString(TabStateKeys.ENGINE_TITLE, title)
+        putString(TabStateKeys.ENGINE_CORE, engine.name)
         favicon?.let { putParcelable(TabStateKeys.ENGINE_FAVICON, it) }
             ?: remove(TabStateKeys.ENGINE_FAVICON)
         putString(TabStateKeys.CONTENT_KIND, contentKind.name)

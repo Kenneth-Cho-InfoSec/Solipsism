@@ -580,6 +580,8 @@ class UserPreferences @Inject constructor(
 
     var tabDrawerLayoutMode by preferences.enumPreference(TAB_DRAWER_LAYOUT_MODE, TabDrawerLayoutMode.COMPACT_LIST)
 
+    var reverseTabDrawerOrder by preferences.booleanPreference(REVERSE_TAB_DRAWER_ORDER, false)
+
     var showTabEngineBadges by preferences.booleanPreference(SHOW_TAB_ENGINE_BADGES, true)
 
     var tabAutoSleepMinutes by preferences.intPreference(TAB_AUTO_SLEEP_MINUTES, 0)
@@ -819,6 +821,7 @@ private const val CHROME_SURFACE_STYLE = "chromeSurfaceStyle"
 private const val CHROME_SURFACE_OPACITY = "chromeSurfaceOpacity"
 private const val UI_DENSITY = "uiDensity"
 private const val TAB_DRAWER_LAYOUT_MODE = "tabDrawerLayoutMode"
+private const val REVERSE_TAB_DRAWER_ORDER = "reverseTabDrawerOrder"
 private const val SHOW_TAB_ENGINE_BADGES = "showTabEngineBadges"
 private const val TAB_AUTO_SLEEP_MINUTES = "tabAutoSleepMinutes"
 private const val HTTPS_ONLY_MODE = "httpsOnlyModeEnabled"

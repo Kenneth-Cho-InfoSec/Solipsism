@@ -47,17 +47,16 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
+            <ImageView
                 android:id="@+id/tab_engine_badge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:layout_marginEnd="6dp"
                 android:background="@drawable/icon_button_background"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:contentDescription="@string/browser_core_webview"
+                android:padding="3dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_android_logo" />
 
             <TextView
                 android:id="@+id/tab_subtitle"

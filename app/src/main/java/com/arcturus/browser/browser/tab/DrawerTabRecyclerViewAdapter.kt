@@ -92,11 +92,13 @@ class DrawerTabRecyclerViewAdapter(
         }
         holder.engineBadge?.apply {
             isVisible = showEngineBadges
-            text = if (tab.engine == BrowserCore.ANTARES) {
-                context.getString(R.string.tab_badge_antares)
-            } else {
-                context.getString(R.string.tab_badge_webview)
-            }
+            val isAntares = tab.engine == BrowserCore.ANTARES
+            setImageResource(
+                if (isAntares) R.drawable.ic_antares_core_badge else R.drawable.ic_android_logo
+            )
+            contentDescription = context.getString(
+                if (isAntares) R.string.browser_core_antares else R.string.browser_core_webview
+            )
         }
         holder.previewImage?.let { previewView ->
             val path = tab.preview.first

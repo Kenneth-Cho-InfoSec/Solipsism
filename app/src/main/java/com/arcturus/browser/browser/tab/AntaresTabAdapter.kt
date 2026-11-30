@@ -354,6 +354,7 @@ class AntaresTabAdapter private constructor(
     override fun freeze(): Bundle = Bundle(ClassLoader.getSystemClassLoader()).apply {
         putString(TabStateKeys.ENGINE_URL, currentUrl)
         putString(TabStateKeys.ENGINE_TITLE, currentTitle)
+        putString(TabStateKeys.ENGINE_CORE, engine.name)
         putString(TabStateKeys.CONTENT_KIND, contentKind.name)
     }
 

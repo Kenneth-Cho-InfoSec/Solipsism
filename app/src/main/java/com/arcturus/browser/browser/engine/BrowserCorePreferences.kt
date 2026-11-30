@@ -17,6 +17,14 @@ class BrowserCorePreferences @Inject constructor(context: Context) {
         get() = preferences.getBoolean(KEY_ONBOARDING_COMPLETE, false)
         set(value) = preferences.edit { putBoolean(KEY_ONBOARDING_COMPLETE, value) }
 
+    /**
+     * When false, the selected core is only the default for new tabs and the browser-core chooser
+     * changes just the current tab, leaving other tabs on their own engines.
+     */
+    var forceSameEngine: Boolean
+        get() = preferences.getBoolean(KEY_FORCE_SAME_ENGINE, false)
+        set(value) = preferences.edit { putBoolean(KEY_FORCE_SAME_ENGINE, value) }
+
     fun select(core: BrowserCore) {
         preferences.edit {
             putString(KEY_SELECTED_CORE, core.preferenceValue)
@@ -60,6 +68,7 @@ class BrowserCorePreferences @Inject constructor(context: Context) {
         const val FILE_NAME = "browser_core"
         const val KEY_SELECTED_CORE = "selected_core"
         const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
+        const val KEY_FORCE_SAME_ENGINE = "force_same_engine"
         const val KEY_ANTARES_CRASH_ARMED = "antares_crash_armed"
     }
 }

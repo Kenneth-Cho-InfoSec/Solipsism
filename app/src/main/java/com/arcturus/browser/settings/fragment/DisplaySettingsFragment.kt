@@ -1122,10 +1122,17 @@ open class DisplaySettingsFragment : AbstractSettingsFragment() {
         )
     }
 
-    private fun tabDrawerLayoutSummary(): String = when (userPreferences.tabDrawerLayoutMode) {
-        TabDrawerLayoutMode.COMPACT_LIST -> getString(R.string.tab_drawer_mode_compact)
-        TabDrawerLayoutMode.PREVIEW_GRID -> getString(R.string.tab_drawer_mode_grid)
-        TabDrawerLayoutMode.RICH_CARDS -> getString(R.string.tab_drawer_mode_cards)
+    private fun tabDrawerLayoutSummary(): String {
+        val modeLabel = when (userPreferences.tabDrawerLayoutMode) {
+            TabDrawerLayoutMode.COMPACT_LIST -> getString(R.string.tab_drawer_mode_compact)
+            TabDrawerLayoutMode.PREVIEW_GRID -> getString(R.string.tab_drawer_mode_grid)
+            TabDrawerLayoutMode.RICH_CARDS -> getString(R.string.tab_drawer_mode_cards)
+        }
+        return if (userPreferences.reverseTabDrawerOrder) {
+            getString(R.string.tab_drawer_layout_summary_reversed, modeLabel)
+        } else {
+            modeLabel
+        }
     }
 
     private var pendingRailBgUpdater: SummaryUpdater? = null
@@ -1346,11 +1353,16 @@ open class DisplaySettingsFragment : AbstractSettingsFragment() {
             adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, modeNames)
             setSelection(userPreferences.tabDrawerLayoutMode.ordinal.coerceIn(0, modeNames.lastIndex))
         }
+        val reverseOrderSwitch = SwitchMaterial(requireContext()).apply {
+            setText(R.string.tab_drawer_reverse_order)
+            isChecked = userPreferences.reverseTabDrawerOrder
+        }
         val badgesSwitch = SwitchMaterial(requireContext()).apply {
             setText(R.string.tab_drawer_show_engine_badges)
             isChecked = userPreferences.showTabEngineBadges
         }
         container.addView(modeSpinner)
+        container.addView(reverseOrderSwitch)
         container.addView(badgesSwitch)
         MaterialAlertDialogBuilder(requireActivity())
             .setTitle(R.string.settings_tab_drawer_layout)
@@ -1359,6 +1371,7 @@ open class DisplaySettingsFragment : AbstractSettingsFragment() {
             .setPositiveButton(R.string.action_ok) { _, _ ->
                 userPreferences.tabDrawerLayoutMode =
                     TabDrawerLayoutMode.fromOrdinal(modeSpinner.selectedItemPosition)
+                userPreferences.reverseTabDrawerOrder = reverseOrderSwitch.isChecked
                 userPreferences.showTabEngineBadges = badgesSwitch.isChecked
                 summaryUpdater.updateSummary(tabDrawerLayoutSummary())
             }

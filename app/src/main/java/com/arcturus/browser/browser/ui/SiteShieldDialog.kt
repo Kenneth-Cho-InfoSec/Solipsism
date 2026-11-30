@@ -28,6 +28,7 @@ object SiteShieldDialog {
         globalBlockThirdPartyCookies: Boolean,
         activeUserScriptCount: Int,
         hasSslInfo: Boolean,
+        allowEngineSelection: Boolean = true,
         onSelectEngine: (BrowserCore?) -> Unit,
         onToggleAds: () -> Unit,
         onToggleJs: (Boolean?) -> Unit,
@@ -48,14 +49,18 @@ object SiteShieldDialog {
 
         val effectiveCore = profile.engineOverride ?: defaultCore
         val engineLabel = TextView(activity).apply {
-            text = activity.getString(
-                R.string.site_shield_engine_summary,
-                engineTitle(activity, effectiveCore),
+            text = if (allowEngineSelection) {
                 activity.getString(
-                    if (profile.engineOverride == null) R.string.site_shield_mode_default
-                    else R.string.site_shield_mode_custom
-                ),
-            )
+                    R.string.site_shield_engine_summary,
+                    engineTitle(activity, effectiveCore),
+                    activity.getString(
+                        if (profile.engineOverride == null) R.string.site_shield_mode_default
+                        else R.string.site_shield_mode_custom
+                    ),
+                )
+            } else {
+                activity.getString(R.string.site_shield_engine_forced, engineTitle(activity, defaultCore))
+            }
             setPadding(0, 0, 0, gap)
         }
         root.addView(engineLabel)
@@ -98,14 +103,17 @@ object SiteShieldDialog {
             )
         }
 
-        val engineActionBtn = TextView(activity).apply {
-            text = activity.getString(R.string.site_shield_choose_engine)
-            textSize = 15f
-            setPadding(0, gap * 2, 0, gap)
-            isClickable = true
-            isFocusable = true
+        val engineActionBtn = if (allowEngineSelection) {
+            TextView(activity).apply {
+                text = activity.getString(R.string.site_shield_choose_engine)
+                textSize = 15f
+                setPadding(0, gap * 2, 0, gap)
+                isClickable = true
+                isFocusable = true
+            }.also(root::addView)
+        } else {
+            null
         }
-        root.addView(engineActionBtn)
 
         val cookiesBtn = TextView(activity).apply {
             text = activity.getString(R.string.cookie_manager)
@@ -134,7 +142,7 @@ object SiteShieldDialog {
             .setNeutralButton(R.string.site_shield_reset) { _, _ -> onResetSite() }
             .resizeAndShow()
 
-        engineActionBtn.setOnClickListener {
+        engineActionBtn?.setOnClickListener {
             dialog.dismiss()
             val options = arrayOf(
                 activity.getString(R.string.site_shield_engine_default, engineTitle(activity, defaultCore)),

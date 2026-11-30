@@ -2,7 +2,6 @@ package com.arcturus.browser.browser.homepage
 
 import android.app.Application
 import com.arcturus.browser.AppTheme
-import com.arcturus.browser.R
 import com.arcturus.browser.database.bookmark.BookmarkRepository
 import com.arcturus.browser.posttab.WatchpinStore
 import com.arcturus.browser.preference.UserPreferences
@@ -24,16 +23,10 @@ class HomepageStateFactory @Inject constructor(
 ) {
     fun create(): Single<HomepageUiState> = bookmarkRepository.getAllBookmarksSorted().map { bookmarks ->
         val stats = privacyStatsStore.snapshot()
-        val privacySummary = if (userPreferences.homepageShowShieldStats && stats.hasActivity) {
-            application.getString(
-                R.string.homepage_privacy_stats_format,
-                stats.trackersBlocked,
-                stats.paramsStripped,
-                stats.threatsBlocked,
-                stats.downloadsScanned,
-            )
+        val privacyStats = if (userPreferences.homepageShowShieldStats && stats.hasActivity) {
+            stats
         } else {
-            ""
+            null
         }
         val order = userPreferences.homepageWidgetOrder
             .split(',')
@@ -59,7 +52,7 @@ class HomepageStateFactory @Inject constructor(
             motto = userPreferences.homepageMotto,
             mottoSizeSp = userPreferences.homepageMottoSize.coerceIn(10, 32).toFloat(),
             mottoOpacity = userPreferences.homepageMottoOpacity.percent(),
-            privacySummary = privacySummary,
+            privacyStats = privacyStats,
             alignment = userPreferences.homepageAlignment.coerceIn(0, 2),
             shortcutStyle = userPreferences.homepageShortcutStyle.coerceIn(0, 3),
             showShortcutLabels = userPreferences.homepageShowShortcutLabels,

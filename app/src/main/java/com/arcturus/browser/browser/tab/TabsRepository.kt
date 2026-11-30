@@ -101,6 +101,11 @@ class TabsRepository @Inject constructor(
         val model: TabModel,
     )
 
+    private data class CoreReplacement(
+        val oldId: Int,
+        val constructed: ConstructedTab,
+    )
+
     private fun constructTabForCore(
         tabInitializer: TabInitializer,
         tabType: TabModel.Type,
@@ -130,9 +135,13 @@ class TabsRepository @Inject constructor(
         tabInitializer: TabInitializer,
         tabType: TabModel.Type
     ): Single<TabModel> {
-        val requestedCore = tabInitializer.initialUrl()
-            ?.let { siteShieldStore.engineFor(it, activeCore) }
-            ?: activeCore
+        val requestedCore = when {
+            browserCorePreferences.forceSameEngine -> activeCore
+            else -> tabInitializer.savedCore()
+                ?: tabInitializer.initialUrl()
+                    ?.let { siteShieldStore.engineFor(it, activeCore) }
+                ?: activeCore
+        }
         return constructTabForCore(
             tabInitializer,
             tabType,
@@ -167,6 +176,11 @@ class TabsRepository @Inject constructor(
         is BundleInitializer -> bundle.getString(TabStateKeys.ENGINE_URL)
         else -> null
     }
+
+    /** Engine a previously frozen tab was using, when the user allowed mixed engines. */
+    private fun TabInitializer.savedCore(): BrowserCore? = (this as? BundleInitializer)?.bundle
+        ?.getString(TabStateKeys.ENGINE_CORE)
+        ?.let { runCatching { BrowserCore.valueOf(it) }.getOrNull() }
 
     override fun reopenTab(): Maybe<TabModel> = Maybe.fromCallable(recentTabModel::lastClosed)
         .flatMapSingle { createTab(BundleInitializer(it)) }
@@ -228,42 +242,64 @@ class TabsRepository @Inject constructor(
 
     override fun switchCore(core: BrowserCore): Completable = afterInitialization()
         .flatMapCompletable {
-            if (activeCore == core) return@flatMapCompletable Completable.complete()
-
             val previousTabs = tabsList
+            val tabsToMigrate = previousTabs.filter { it.engine != core }
+            if (tabsToMigrate.isEmpty()) {
+                browserCorePreferences.selectedCore = core
+                activeCore = core
+                return@flatMapCompletable Completable.complete()
+            }
+
             val selectedIndex = selectedTab?.let(previousTabs::indexOf)?.takeIf { it >= 0 }
-            val prepared = mutableListOf<ConstructedTab>()
-            Observable.fromIterable(previousTabs)
+            val selectedOldId = selectedTab?.id
+            val prepared = mutableListOf<CoreReplacement>()
+            Observable.fromIterable(tabsToMigrate)
                 .concatMapSingle { oldTab ->
                     constructTabForCore(
                         migrationInitializer(oldTab, core),
                         oldTab.tabType,
                         core,
-                    )
+                    ).map { CoreReplacement(oldTab.id, it) }
                 }
                 .doOnNext(prepared::add)
                 .toList()
                 .flatMapCompletable { replacements ->
                     Completable.fromAction {
-                        val replacementMap = replacements.associate { it.model.id to it.view }
-                        tabPager.replaceTabs(replacementMap)
+                        val replacementByOldId = replacements.associateBy(CoreReplacement::oldId)
+                        val selectedWasMigrated = selectedOldId != null &&
+                            replacementByOldId.containsKey(selectedOldId)
+                        if (selectedWasMigrated) tabPager.clearTab()
+
+                        replacements.forEach { replacement ->
+                            val newTab = replacement.constructed
+                            tabPager.addTab(newTab.model.id, newTab.view)
+                            val spaceId = tabSpacesStore.spaceForTab(replacement.oldId)
+                            tabPager.removeTab(replacement.oldId)
+                            tabSpacesStore.assignTab(newTab.model.id, spaceId)
+                            tabSpacesStore.removeTab(replacement.oldId)
+                        }
+
                         browserCorePreferences.selectedCore = core
                         activeCore = core
-                        tabsList = replacements.map(ConstructedTab::model)
+                        val replacementModels = replacementByOldId.mapValues { it.value.constructed.model }
+                        tabsList = previousTabs.map { replacementModels[it.id] ?: it }
                         selectedTab = selectedIndex?.let(tabsList::getOrNull) ?: tabsList.firstOrNull()
                         selectedTab?.let {
                             tabPager.selectTab(it.id)
                             it.isForeground = true
                         }
-                        previousTabs.forEach(TabModel::destroy)
+                        tabsToMigrate.forEach(TabModel::destroy)
                         tabsListObservable.onNext(tabsList)
                     }
                 }
-                .doOnError {
-                    prepared.forEach { it.model.destroy() }
-                }
-            }
+                .doOnError { prepared.forEach { it.constructed.model.destroy() } }
+        }
         .subscribeOn(mainScheduler)
+
+    override fun setDefaultCore(core: BrowserCore) {
+        browserCorePreferences.selectedCore = core
+        activeCore = core
+    }
 
     override fun switchTabCore(id: Int, targetCore: BrowserCore): Completable = afterInitialization()
         .flatMapCompletable {

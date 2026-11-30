@@ -277,7 +277,13 @@ class BrowserPresenter @Inject constructor(
         viewIsResumed = true
         pendingBrowserCoreSwitch?.let { core ->
             pendingBrowserCoreSwitch = null
-            switchBrowserCore(core)
+            applyBrowserCoreSelection(core)
+        }
+        if (browserCorePreferences.forceSameEngine) {
+            val forcedCore = browserCorePreferences.selectedCore
+            if (model.tabsList.any { it.engine != forcedCore }) {
+                switchBrowserCore(forcedCore)
+            }
         }
         currentTab?.onHostResumed()
         // Restored to 6.1.7 behavior: do not reload tabs on resume. Re-applying
@@ -1191,6 +1197,8 @@ class BrowserPresenter @Inject constructor(
 
     fun defaultBrowserCore(): BrowserCore = browserCorePreferences.selectedCore
 
+    fun forceSameEngine(): Boolean = browserCorePreferences.forceSameEngine
+
     fun currentSslCertificateInfo() = currentTab?.sslCertificateInfo
 
     fun currentTabTitle(): String = currentTab?.title.orEmpty()
@@ -1734,11 +1742,48 @@ class BrowserPresenter @Inject constructor(
             pendingBrowserCoreSwitch = core
             return
         }
-        switchBrowserCore(core)
+        applyBrowserCoreSelection(core)
     }
 
     /** True when browser chrome must be presented above Antares' remote SurfaceView window. */
     fun isUsingAntaresCore(): Boolean = browserCorePreferences.selectedCore == BrowserCore.ANTARES
+
+    private fun applyBrowserCoreSelection(core: BrowserCore) {
+        if (browserCorePreferences.forceSameEngine) {
+            switchBrowserCore(core)
+        } else {
+            switchCurrentTabCore(core)
+        }
+    }
+
+    private fun switchCurrentTabCore(core: BrowserCore) {
+        val selectedIndex = currentTab?.let(model.tabsList::indexOf)?.takeIf { it >= 0 }
+        if (selectedIndex == null) {
+            model.setDefaultCore(core)
+            return
+        }
+        compositeDisposable += model.switchTabCore(model.tabsList[selectedIndex].id, core)
+            .observeOn(mainScheduler)
+            .subscribeBy(
+                onComplete = {
+                    model.setDefaultCore(core)
+                    val migrated = selectedIndex.let(model.tabsList::getOrNull)
+                        ?: model.tabsList.lastOrNull()
+                    migrated?.let {
+                        selectTab(model.selectTab(it.id))
+                        it.onHostResumed()
+                    }
+                },
+                onError = { error ->
+                    android.util.Log.e(
+                        "BrowserCoreSwitch",
+                        "Unable to switch current tab to $core",
+                        error,
+                    )
+                    view?.showBrowserCoreSwitchFailed()
+                },
+            )
+    }
 
     private fun switchBrowserCore(core: BrowserCore) {
         val selectedIndex = currentTab?.let(model.tabsList::indexOf)?.takeIf { it >= 0 }

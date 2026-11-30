@@ -25,7 +25,7 @@ class TabViewHolder(
     val exitButton: View = view.findViewById(R.id.deleteAction)
     val layout: View = view.findViewById(R.id.tab_item_background)
     val subtitle: TextView? = view.findViewById(R.id.tab_subtitle)
-    val engineBadge: TextView? = view.findViewById(R.id.tab_engine_badge)
+    val engineBadge: ImageView? = view.findViewById(R.id.tab_engine_badge)
     val previewImage: ImageView? = view.findViewById(R.id.preview_image)
 
     init {

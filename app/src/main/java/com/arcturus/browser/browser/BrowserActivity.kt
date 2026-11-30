@@ -567,6 +567,28 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
         )
     }
 
+    private fun applyTabDrawerHeaderPosition(reverseOrder: Boolean) {
+        if (binding !is ArcturusRailViewDelegate) return
+        val header = binding.tabHeaderButton.parent as? View ?: return
+        val drawer = binding.tabDrawer
+        if (header.parent !== drawer) return
+        val headerOnTop = !reverseOrder
+        val desiredIndex = if (headerOnTop) 0 else drawer.childCount - 1
+        if (drawer.indexOfChild(header) != desiredIndex) {
+            drawer.removeView(header)
+            drawer.addView(header, desiredIndex.coerceIn(0, drawer.childCount))
+        }
+        val gap = 8.dp
+        (header.layoutParams as? LinearLayout.LayoutParams)?.let { params ->
+            params.bottomMargin = if (headerOnTop) gap else 0
+            header.layoutParams = params
+        }
+        (binding.drawerTabsList.layoutParams as? LinearLayout.LayoutParams)?.let { params ->
+            params.bottomMargin = if (headerOnTop) 0 else gap
+            binding.drawerTabsList.layoutParams = params
+        }
+    }
+
     private fun applyTabDrawerLayoutMode() {
         if (!::binding.isInitialized) return
         val drawerAdapter = tabsAdapter as? DrawerTabRecyclerViewAdapter ?: return
@@ -576,21 +598,27 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
         drawerAdapter.showEngineBadges = userPreferences.showTabEngineBadges
         drawerAdapter.trailsEnabled = userPreferences.isTrailsActive
         val desiredSpan = if (mode == TabDrawerLayoutMode.PREVIEW_GRID) 2 else 1
+        val reverseOrder = userPreferences.reverseTabDrawerOrder
+        applyTabDrawerHeaderPosition(reverseOrder)
         val currentLm = binding.drawerTabsList.layoutManager
-        val needsNewLm = when {
-            desiredSpan == 2 -> currentLm !is GridLayoutManager || currentLm.spanCount != 2
-            else -> currentLm == null || currentLm is GridLayoutManager
+        val needsNewLm = when (currentLm) {
+            is GridLayoutManager ->
+                desiredSpan != 2 || currentLm.spanCount != 2 || currentLm.reverseLayout != reverseOrder
+            is LinearLayoutManager ->
+                desiredSpan == 2 || currentLm.reverseLayout != reverseOrder ||
+                    currentLm.stackFromEnd != reverseOrder
+            else -> true
         }
         if (needsNewLm) {
             binding.drawerTabsList.layoutManager = if (desiredSpan == 2) {
-                GridLayoutManager(this, 2, RecyclerView.VERTICAL, true)
+                GridLayoutManager(this, 2, RecyclerView.VERTICAL, reverseOrder)
             } else {
-                LinearLayoutManager(this).apply { stackFromEnd = true }
+                LinearLayoutManager(this, RecyclerView.VERTICAL, reverseOrder).apply {
+                    stackFromEnd = reverseOrder
+                }
             }
-            binding.drawerTabsList.adapter = drawerAdapter
-        } else {
-            binding.drawerTabsList.adapter = drawerAdapter
         }
+        binding.drawerTabsList.adapter = drawerAdapter
     }
 
     private fun isRailInteractionBlocked(): Boolean {
@@ -1573,10 +1601,12 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
         }
         presenter.onViewResumed()
         if (::systemBarsController.isInitialized) systemBarsController.apply()
-        if (::binding.isInitialized && ::uiConfiguration.isInitialized &&
-            uiConfiguration.tabConfiguration == TabConfiguration.ARCTURUS
-        ) {
-            applyArcturusRailPreferences()
+        if (::binding.isInitialized) {
+            if (::uiConfiguration.isInitialized &&
+                uiConfiguration.tabConfiguration == TabConfiguration.ARCTURUS
+            ) {
+                applyArcturusRailPreferences()
+            }
             applyTabDrawerLayoutMode()
         }
         handleUrlIntent(intent)
@@ -3233,6 +3263,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
             globalBlockThirdPartyCookies = userPreferences.blockThirdPartyCookiesEnabled,
             activeUserScriptCount = presenter.activeUserScriptCount(url),
             hasSslInfo = sslInfo != null,
+            allowEngineSelection = !presenter.forceSameEngine(),
             onSelectEngine = { core -> presenter.onSiteEngineSelected(url, core) },
             onToggleAds = presenter::onToggleAdBlocking,
             onToggleJs = { block -> presenter.onSiteJavaScriptOverride(url, block) },

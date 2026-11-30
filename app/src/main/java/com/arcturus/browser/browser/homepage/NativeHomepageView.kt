@@ -1,6 +1,7 @@
 package com.arcturus.browser.browser.homepage
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Handler
@@ -9,6 +10,9 @@ import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
@@ -23,6 +27,7 @@ import com.arcturus.browser.browser.image.ImageLoader
 import com.arcturus.browser.browser.ui.HomepageAlignment
 import com.arcturus.browser.databinding.ViewNativeHomepageBinding
 import com.arcturus.browser.preference.UserPreferences
+import com.arcturus.browser.security.PrivacyStats
 import io.reactivex.rxjava3.core.Scheduler
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.kotlin.subscribeBy
@@ -93,9 +98,9 @@ class NativeHomepageView @JvmOverloads constructor(
         binding.homepageMotto.text = state.motto
         binding.homepageMotto.alpha = state.mottoOpacity
         binding.homepageMotto.setTextSize(TypedValue.COMPLEX_UNIT_SP, state.mottoSizeSp)
-        binding.homepagePrivacyStats.setTextColor(secondaryText)
-        binding.homepagePrivacyStats.isVisible = state.privacySummary.isNotBlank()
-        binding.homepagePrivacyStats.text = state.privacySummary
+        binding.homepagePrivacyStats.isVisible = state.privacyStats != null
+        state.privacyStats?.let { renderPrivacyStats(it, secondaryText) }
+            ?: binding.homepagePrivacyStats.removeAllViews()
         renderOfflineShelf(state, secondaryText)
         renderWatchpinsShelf(state, secondaryText)
         applyWidgetOrderAndAlignment(state)
@@ -106,6 +111,51 @@ class NativeHomepageView @JvmOverloads constructor(
             binding.homepageTitle.typeface = typeface
         }
         updateDateTime()
+    }
+
+    private fun renderPrivacyStats(stats: PrivacyStats, textColor: Int) {
+        val row = binding.homepagePrivacyStats
+        row.removeAllViews()
+        val density = resources.displayMetrics.density
+        val iconSize = (14 * density).toInt()
+        val countGap = (3 * density).toInt()
+        val groupGap = (10 * density).toInt()
+
+        fun addIcon(resId: Int, labelRes: Int) {
+            row.addView(ImageView(context).apply {
+                setImageResource(resId)
+                imageTintList = ColorStateList.valueOf(textColor)
+                contentDescription = context.getString(labelRes)
+                layoutParams = LinearLayout.LayoutParams(iconSize, iconSize).apply {
+                    marginStart = if (row.childCount == 0) 0 else groupGap
+                }
+            })
+        }
+
+        fun addCount(value: Long, labelRes: Int) {
+            row.addView(TextView(context).apply {
+                text = value.toString()
+                setTextColor(textColor)
+                textSize = 12f
+                contentDescription = "${context.getString(labelRes)}: $value"
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply {
+                    marginStart = countGap
+                }
+            })
+        }
+
+        addIcon(R.drawable.ic_settings_shield, R.string.homepage_privacy_stat_shield)
+        addIcon(R.drawable.ic_block, R.string.homepage_privacy_stat_trackers)
+        addCount(stats.trackersBlocked, R.string.homepage_privacy_stat_trackers)
+        addIcon(R.drawable.ic_homepage_params, R.string.homepage_privacy_stat_params)
+        addCount(stats.paramsStripped, R.string.homepage_privacy_stat_params)
+        addIcon(R.drawable.ic_homepage_threat, R.string.homepage_privacy_stat_threats)
+        addCount(stats.threatsBlocked, R.string.homepage_privacy_stat_threats)
+        addIcon(R.drawable.ic_search, R.string.homepage_privacy_stat_scans)
+        addCount(stats.downloadsScanned, R.string.homepage_privacy_stat_scans)
     }
 
     private fun renderOfflineShelf(state: HomepageUiState, textColor: Int) {

@@ -35,6 +35,16 @@ class DebugSettingsFragment : AbstractSettingsFragment() {
         )
 
         togglePreference(
+            preference = FORCE_SAME_ENGINE,
+            isChecked = browserCorePreferences.forceSameEngine,
+            onCheckChange = { change ->
+                browserCorePreferences.forceSameEngine = change
+                if (change) {
+                    activity?.snackbar(R.string.debug_browser_core_mode_forced)
+                }
+            },
+        )
+        togglePreference(
             preference = ANTARES_COORDINATE_BRIDGE,
             isChecked = developerPreferences.antaresCoordinateBridgeEnabled,
             onCheckChange = { change ->
@@ -64,16 +74,24 @@ class DebugSettingsFragment : AbstractSettingsFragment() {
         }
     }
 
-    private fun browserCoreSummary(): String =
-        if (browserCorePreferences.selectedCore == BrowserCore.ANTARES) {
+    private fun browserCoreSummary(): String {
+        val core = if (browserCorePreferences.selectedCore == BrowserCore.ANTARES) {
             getString(R.string.debug_browser_core_summary_antares)
         } else {
             getString(R.string.debug_browser_core_summary_webview)
         }
+        val mode = if (browserCorePreferences.forceSameEngine) {
+            getString(R.string.debug_browser_core_mode_forced)
+        } else {
+            getString(R.string.debug_browser_core_mode_per_tab)
+        }
+        return "$core $mode"
+    }
 
     companion object {
         private const val ANTARES_COORDINATE_BRIDGE = "antares_coordinate_bridge"
         private const val BROWSER_CORE = "browser_core"
+        private const val FORCE_SAME_ENGINE = "force_same_engine"
         private const val ELEMENTS_HTML_BEAUTIFY = "elements_html_beautify"
         private const val LEAK_CANARY = "leak_canary_enabled"
     }

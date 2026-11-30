@@ -295,6 +295,9 @@ interface BrowserContract {
         /** Replace every open tab with an equivalent tab backed by [core]. */
         fun switchCore(core: BrowserCore): Completable
 
+        /** Change the default engine for new tabs without touching existing tabs. */
+        fun setDefaultCore(core: BrowserCore)
+
         /**
          * Migrate a single tab with [id] to [targetCore].
          */

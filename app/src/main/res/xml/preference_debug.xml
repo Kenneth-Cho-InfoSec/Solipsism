@@ -8,6 +8,12 @@
         <SwitchPreferenceCompat
             android:defaultValue="false"
             android:icon="@drawable/ic_settings_globe"
+            android:key="force_same_engine"
+            android:summary="@string/debug_force_same_engine_summary"
+            android:title="@string/debug_force_same_engine" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_settings_globe"
             android:key="antares_coordinate_bridge"
             android:summary="@string/debug_antares_coordinate_bridge_summary"
             android:title="@string/debug_antares_coordinate_bridge" />
