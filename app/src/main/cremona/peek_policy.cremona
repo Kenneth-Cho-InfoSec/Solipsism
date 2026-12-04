@@ -1,3 +1,7 @@
+// Cremona compiler repo: https://github.com/Kenneth-Cho-InfoSec/Cremona
+// Build compiler: clone that repo, then cargo build --workspace --release
+// Compiler binary: <Cremona checkout>/target/release/cremona (debug: <Cremona checkout>/target/debug/cremona)
+// Solipsism app override: CREMONA_BIN=<Cremona checkout>/target/release/cremona
 module peek_policy;
 
 import std::str::str_contains;
