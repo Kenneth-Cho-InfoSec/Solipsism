@@ -69,3 +69,5 @@ replay_pid*.log
 /artifacts/
 /website/public/release-manifest.json
 graphify-out/
+/prototypes/
+/experiments/
