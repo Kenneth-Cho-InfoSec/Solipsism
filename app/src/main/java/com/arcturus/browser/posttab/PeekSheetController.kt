@@ -8,21 +8,25 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
+import com.arcturus.browser.utils.NavigationSecurity
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.arcturus.browser.R
 import com.arcturus.browser.adblock.AdBlocker
+import com.arcturus.browser.browser.ui.SecondaryWebViewFactory
 import com.arcturus.browser.security.PrivacyUrlGuard
 import com.arcturus.browser.utils.ThemeUtils
 import java.io.ByteArrayInputStream
-import java.net.URI
 
 /**
  * 80%-height floating Peek Sheet for zero-tab detours, powered by Cremona gesture classification.
@@ -33,18 +37,23 @@ class PeekSheetController(
     private val adBlocker: AdBlocker,
     private val onPromoteToTab: (url: String) -> Unit,
     private val onOpenInSplitPane: (url: String) -> Unit,
+    private val buttonOrder: () -> List<PeekAction> = { PeekButtonOrder.default },
 ) {
     private var scrimView: View? = null
     private var sheetContainer: LinearLayout? = null
     private var peekWebView: WebView? = null
     private var titleView: TextView? = null
     @Volatile private var currentPeekUrl: String = ""
+    private var pendingInitialUrl: String = ""
+    private var promoting: Boolean = false
 
     val isOpen: Boolean
         get() = sheetContainer != null
 
     fun open(url: String) {
         val cleaned = PrivacyUrlGuard.stripTrackingParams(url).url.takeIf { it.isNotBlank() } ?: url
+        if (!NavigationSecurity.isAllowedTopLevelNavigation(cleaned)) return
+        pendingInitialUrl = cleaned
         if (isOpen) {
             currentPeekUrl = cleaned
             peekWebView?.loadUrl(cleaned)
@@ -57,7 +66,7 @@ class PeekSheetController(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT,
             )
-            setOnClickListener { close() }
+            setOnClickListener { if (!promoting) close() }
         }
 
         val sheetHeight = (uiLayout.height.takeIf { it > 0 } ?: (720 * density).toInt()) * 4 / 5
@@ -81,50 +90,42 @@ class PeekSheetController(
         }
 
         val header = createHeader(cleaned, density)
-        val webView = WebView(context).apply {
-            layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                0,
-                1f,
-            )
-            settings.javaScriptEnabled = true
-            settings.domStorageEnabled = true
-            settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-            settings.allowFileAccess = false
-            webViewClient = object : WebViewClient() {
-                override fun shouldInterceptRequest(
-                    view: WebView,
-                    request: WebResourceRequest,
-                ): WebResourceResponse? {
-                    val reqUrl = request.url.toString()
-                    return if (adBlocker.isAd(reqUrl, currentPeekUrl)) {
-                        WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
-                    } else {
-                        null
-                    }
-                }
-
-                override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
-                    if (!url.isNullOrBlank()) currentPeekUrl = url
-                }
-
-                override fun onPageFinished(view: WebView, url: String?) {
-                    if (!url.isNullOrBlank()) currentPeekUrl = url
-                    titleView?.text = view.title?.takeIf(String::isNotBlank)
-                        ?: hostOrUrl(url.orEmpty())
-                }
-            }
-            currentPeekUrl = cleaned
-            loadUrl(cleaned)
-        }
+        val webView = SecondaryWebViewFactory.create(
+            context = context,
+            adBlocker = adBlocker,
+            initialUrl = cleaned,
+            currentUrl = { currentPeekUrl },
+            onUrlChanged = { currentPeekUrl = it },
+            onTitle = { view, url ->
+                titleView?.text = view.title?.takeIf(String::isNotBlank)
+                    ?: NavigationSecurity.hostLabel(url.orEmpty())
+            },
+        )
         peekWebView = webView
         sheet.addView(header)
         sheet.addView(webView)
+
+        scrim.alpha = 0f
+        sheet.translationY = sheetHeight.toFloat()
+        sheet.pivotY = sheetHeight.toFloat()
+        sheet.scaleY = 0.96f
 
         scrimView = scrim
         sheetContainer = sheet
         uiLayout.addView(scrim)
         uiLayout.addView(sheet)
+
+        scrim.animate()
+            .alpha(1f)
+            .setDuration(OPEN_ANIMATION_MS)
+            .setInterpolator(DecelerateInterpolator())
+            .start()
+        sheet.animate()
+            .translationY(0f)
+            .scaleY(1f)
+            .setDuration(OPEN_ANIMATION_MS)
+            .setInterpolator(DecelerateInterpolator())
+            .start()
     }
 
     private fun createHeader(initialUrl: String, density: Float): LinearLayout {
@@ -136,7 +137,7 @@ class PeekSheetController(
         }
 
         val title = TextView(context).apply {
-            text = hostOrUrl(initialUrl)
+            text = NavigationSecurity.hostLabel(initialUrl)
             textSize = 14f
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
@@ -156,19 +157,19 @@ class PeekSheetController(
                 setOnClickListener { onClick() }
             }
 
-        val promoteBtn = btn(R.drawable.ic_action_tabs, R.string.peek_promote_tab) {
-            val url = currentPeekUrl.ifBlank { initialUrl }
-            close()
-            onPromoteToTab(url)
-        }
-        val splitBtn = btn(R.drawable.ic_action_swap_rail, R.string.peek_open_split) {
-            val url = currentPeekUrl.ifBlank { initialUrl }
-            close()
-            onOpenInSplitPane(url)
-        }
-        val closeBtn = btn(R.drawable.ic_action_delete, R.string.peek_dismiss) {
-            close()
-        }
+        val buttons = mapOf(
+            PeekAction.MINIMIZE to btn(PeekAction.MINIMIZE.iconRes, PeekAction.MINIMIZE.labelRes) {
+                val url = currentPeekUrl.ifBlank { initialUrl }
+                close()
+                onOpenInSplitPane(url)
+            },
+            PeekAction.MAXIMIZE to btn(PeekAction.MAXIMIZE.iconRes, PeekAction.MAXIMIZE.labelRes) {
+                promote()
+            },
+            PeekAction.CLOSE to btn(PeekAction.CLOSE.iconRes, PeekAction.CLOSE.labelRes) {
+                close()
+            },
+        )
 
         var downX = 0f
         var downY = 0f
@@ -193,11 +194,7 @@ class PeekSheetController(
                     val h = (sheetContainer?.height ?: 800).toDouble()
                     when (CremonaPostTabEngine.classifyPeekGesture(dx, dy, dt, h)) {
                         PeekGestureVerdict.DISMISS_DOWN -> close()
-                        PeekGestureVerdict.PROMOTE_UP -> {
-                            val url = currentPeekUrl.ifBlank { initialUrl }
-                            close()
-                            onPromoteToTab(url)
-                        }
+                        PeekGestureVerdict.PROMOTE_UP -> promote()
                         PeekGestureVerdict.SNAP_SPLIT_SIDE -> {
                             val url = currentPeekUrl.ifBlank { initialUrl }
                             close()
@@ -215,9 +212,9 @@ class PeekSheetController(
         }
 
         header.addView(title)
-        header.addView(promoteBtn)
-        header.addView(splitBtn)
-        header.addView(closeBtn)
+        PeekButtonOrder.normalize(buttonOrder()).forEach { action ->
+            buttons[action]?.let(header::addView)
+        }
         return header
     }
 
@@ -227,7 +224,47 @@ class PeekSheetController(
         peekWebView?.goBack()
     }
 
+    /**
+     * Maximise the sheet into a full tab. The sheet zooms up to fill the screen, then the
+     * requested URL is opened in a new tab so the user stays on the page they were reading.
+     */
+    private fun promote() {
+        if (promoting) return
+        val url = currentPeekUrl.ifBlank { pendingInitialUrl }
+        val sheet = sheetContainer
+        if (url.isBlank()) {
+            close()
+            return
+        }
+        if (sheet == null || sheet.height <= 0 || uiLayout.height <= 0) {
+            close()
+            onPromoteToTab(url)
+            return
+        }
+        promoting = true
+        val targetScale = (uiLayout.height.toFloat() / sheet.height.toFloat()).coerceAtLeast(1f)
+        scrimView?.animate()?.cancel()
+        sheet.animate().cancel()
+        scrimView?.animate()?.alpha(0f)?.setDuration(PROMOTE_ANIMATION_MS)?.start()
+        sheet.pivotY = sheet.height.toFloat()
+        sheet.animate()
+            .translationY(0f)
+            .scaleY(targetScale)
+            .setDuration(PROMOTE_ANIMATION_MS)
+            .setInterpolator(DecelerateInterpolator())
+            .withEndAction {
+                if (!promoting) return@withEndAction
+                promoting = false
+                close()
+                onPromoteToTab(url)
+            }
+            .start()
+    }
+
     fun close() {
+        promoting = false
+        sheetContainer?.animate()?.cancel()
+        scrimView?.animate()?.cancel()
         scrimView?.let(uiLayout::removeView)
         scrimView = null
         sheetContainer?.let(uiLayout::removeView)
@@ -252,6 +289,9 @@ class PeekSheetController(
         close()
     }
 
-    private fun hostOrUrl(url: String): String =
-        runCatching { URI(url).host }.getOrNull()?.takeIf(String::isNotBlank) ?: url
+
+    private companion object {
+        private const val OPEN_ANIMATION_MS = 200L
+        private const val PROMOTE_ANIMATION_MS = 220L
+    }
 }

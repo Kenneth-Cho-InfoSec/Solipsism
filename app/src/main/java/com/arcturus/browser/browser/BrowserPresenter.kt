@@ -128,6 +128,7 @@ class BrowserPresenter @Inject constructor(
     private val userPreferences: UserPreferences,
     private val browserCorePreferences: BrowserCorePreferences,
     private val siteShieldStore: SiteShieldStore,
+    private val tabTrailStore: com.arcturus.browser.posttab.TabTrailStore,
     private val tabSpacesStore: TabSpacesStore,
     private val userScriptManager: UserScriptManager,
     private val privacyStatsStore: PrivacyStatsStore,
@@ -322,7 +323,13 @@ class BrowserPresenter @Inject constructor(
         engine = engine,
         isMuted = id in mutedTabIds,
         playbackRate = tabPlaybackRates[id] ?: 1.0f,
+        hasPlaybackMedia = id in tabPlaybackRates || id in mutedTabIds,
         isHibernated = id in hibernatedTabIds,
+        // No public per-tab memory API exists; reporting process heap here was misleading, so
+        // leave it null (the rich-card memory chip hides itself) until a real stat is wired.
+        memoryBytes = null,
+        chipConsumptionPercent = null,
+        lastUsedAtMs = tabLastActiveMs[id] ?: 0L,
     )
 
     fun hibernateInactiveTabs(minIdleMs: Long = 0L): Int {
@@ -367,8 +374,7 @@ class BrowserPresenter @Inject constructor(
     fun reopenClosedTab(id: String): Boolean {
         val entry = recentTabModel.popEntry(id) ?: return false
         if (entry.url.isNotBlank()) {
-            onNewTabClick()
-            onSearch(entry.url)
+            onOpenUrlInNewTab(entry.url)
         }
         return true
     }
@@ -428,6 +434,7 @@ class BrowserPresenter @Inject constructor(
         currentTab?.isForeground = false
         currentTab = tabModel
         currentTab?.isForeground = true
+        tabModel?.let { tabLastActiveMs[it.id] = System.currentTimeMillis() }
         updateBrowserChromeOverlayVisibility()
 
         view?.clearSearchFocus()
@@ -715,11 +722,15 @@ class BrowserPresenter @Inject constructor(
     private fun createNewTabAndSelect(
         tabInitializer: TabInitializer,
         shouldSelect: Boolean,
-        tabType: TabModel.Type = TabModel.Type.NORMAL
+        tabType: TabModel.Type = TabModel.Type.NORMAL,
+        parentTabId: Int? = null
     ) {
         compositeDisposable += model.createTab(tabInitializer, tabType = tabType)
             .observeOn(mainScheduler)
             .subscribe { tab ->
+                // Brand new tabs opened from a foreground tab (peek promote, split promote,
+                // open-in-new-tab) become its trail children so crystallize sees the branch.
+                parentTabId?.let { tabTrailStore.linkChild(it, tab.id) }
                 if (shouldSelect) {
                     selectTab(model.selectTab(tab.id))
                 }
@@ -806,6 +817,7 @@ class BrowserPresenter @Inject constructor(
             return
         }
         hapticFeedback.tap(HapticFeedbackController.Category.TABS)
+        tabTrailStore.removeTab(tabListState[index].id)
         val nextTab = tabListState.nextSelected(index)
 
         val currentTabId = currentTab?.id
@@ -961,6 +973,16 @@ class BrowserPresenter @Inject constructor(
     fun onNewTabClick() {
         hapticFeedback.tap(HapticFeedbackController.Category.TABS)
         createNewTabAndSelect(homePageInitializer, shouldSelect = true)
+    }
+
+    /**
+     * Open [url] in a new tab and select it. Creating the tab with a [UrlInitializer] avoids
+     * the homepage/new-tab race that otherwise leaves the promoted page in the previous tab.
+     */
+    fun onOpenUrlInNewTab(url: String) {
+        if (url.isBlank()) return
+        val parentTabId = currentTabId().takeIf { it >= 0 }
+        createNewTabAndSelect(UrlInitializer(url), shouldSelect = true, parentTabId = parentTabId)
     }
 
     /**
@@ -1899,6 +1921,13 @@ class BrowserPresenter @Inject constructor(
                     historyRepository.deleteHistoryEntry(historyEntry.url)
                 )
         }
+    }
+
+    fun onHistoryEntryRemove(url: String) {
+        runDbActionAndReloadIf(
+            String::isHistoryUrl,
+            historyRepository.deleteHistoryEntry(url)
+        )
     }
 
     fun onClearAllHistoryClick() {

@@ -1,5 +1,6 @@
 package com.arcturus.browser.browser.download
 
+import com.arcturus.browser.constant.KO_FI_URL
 import android.Manifest
 import android.app.Dialog
 import android.os.Build
@@ -474,6 +475,5 @@ class DownloadPermissionsHelper @Inject constructor(
 
     companion object {
         private const val TAG = "DownloadPermissionsHelper"
-        private const val KO_FI_URL = "https://ko-fi.com/kennethchoinfosec"
     }
 }

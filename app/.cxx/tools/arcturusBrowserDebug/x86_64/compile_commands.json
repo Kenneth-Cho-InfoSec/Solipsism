@@ -1,8 +1,0 @@
-[
-{
-  "directory": "/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/x86_64",
-  "command": "/home/kenneth/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=x86_64-none-linux-android26 --sysroot=/home/kenneth/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Darcturus_cremona_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -std=gnu11 -fPIC -O2 -fvisibility=hidden -Wno-unused-function -Wno-unused-variable -Wno-unused-parameter -o CMakeFiles/arcturus_cremona.dir/arcturus_cremona_jni.c.o -c /home/kenneth/Solipsism/app/src/main/cpp/arcturus_cremona_jni.c",
-  "file": "/home/kenneth/Solipsism/app/src/main/cpp/arcturus_cremona_jni.c",
-  "output": "CMakeFiles/arcturus_cremona.dir/arcturus_cremona_jni.c.o"
-}
-]

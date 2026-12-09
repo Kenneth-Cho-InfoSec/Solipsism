@@ -13,6 +13,9 @@ import com.arcturus.browser.constant.DEFAULT_ENCODING
 import com.arcturus.browser.constant.SCHEME_HOMEPAGE
 import com.arcturus.browser.device.ScreenSize
 import com.arcturus.browser.html.homepage.HomepageSource
+import com.arcturus.browser.posttab.PeekAction
+import com.arcturus.browser.posttab.PeekButtonOrder
+import com.arcturus.browser.posttab.PeekTapGestureMode
 import com.arcturus.browser.preference.delegates.booleanPreference
 import com.arcturus.browser.preference.delegates.enumPreference
 import com.arcturus.browser.preference.delegates.intPreference
@@ -68,6 +71,22 @@ class UserPreferences @Inject constructor(
 
     /** Enable one-tap Crystallize Trail offline research cards. */
     var postTabCrystallizeEnabled by preferences.booleanPreference(POST_TAB_CRYSTALLIZE_ENABLED, true)
+
+    /** Order of the minimize, maximize, and close buttons in the Peek Sheet header. */
+    var peekButtonOrder by preferences.stringPreference(
+        PEEK_BUTTON_ORDER,
+        PeekButtonOrder.encode(PeekButtonOrder.default),
+    )
+
+    val peekButtonActions: List<PeekAction> get() = PeekButtonOrder.parse(peekButtonOrder)
+
+    /** Map one-finger vs two-finger link taps to peek, maximized tab, or normal handling. */
+    var peekTapGestureMode by preferences.stringPreference(
+        PEEK_TAP_GESTURE_MODE,
+        PeekTapGestureMode.default.id,
+    )
+
+    val peekTapGesture: PeekTapGestureMode get() = PeekTapGestureMode.parse(peekTapGestureMode)
 
     val isPeekActive: Boolean get() = postTabModeEnabled && postTabPeekEnabled
     val isTrailsActive: Boolean get() = postTabModeEnabled && postTabTrailsEnabled
@@ -584,6 +603,12 @@ class UserPreferences @Inject constructor(
 
     var showTabEngineBadges by preferences.booleanPreference(SHOW_TAB_ENGINE_BADGES, true)
 
+    /** Show optional memory / chip-consumption / last-used / playback-rate chips in `tab_rich_card_item`. Enabled by default. */
+    var showRichCardStatusChips by preferences.booleanPreference(SHOW_RICH_CARD_STATUS_CHIPS, true)
+
+    /** Whether the compact `tab_list_item` layout shows the browser-engine badge. Hidden by default. */
+    var showTabListEngineBadge by preferences.booleanPreference(SHOW_TAB_LIST_ENGINE_BADGE, false)
+
     var tabAutoSleepMinutes by preferences.intPreference(TAB_AUTO_SLEEP_MINUTES, 0)
 
     var httpsOnlyModeEnabled by preferences.booleanPreference(HTTPS_ONLY_MODE, false)
@@ -744,6 +769,8 @@ private const val ACCESSIBILITY_ANNOUNCEMENTS = "accessibilityAnnouncements"
 private const val RELEASE_NOTES_ENABLED = "releaseNotesEnabled"
 private const val UPDATE_NOTIFICATIONS_ENABLED = "updateNotificationsEnabled"
 private const val POST_TAB_MODE_ENABLED = "postTabModeEnabled"
+private const val PEEK_BUTTON_ORDER = "peekButtonOrder"
+private const val PEEK_TAP_GESTURE_MODE = "peekTapGestureMode"
 private const val POST_TAB_PEEK_ENABLED = "postTabPeekEnabled"
 private const val POST_TAB_PEEK_EXTERNAL_ONLY = "postTabPeekExternalOnly"
 private const val POST_TAB_TRAILS_ENABLED = "postTabTrailsEnabled"
@@ -823,6 +850,8 @@ private const val UI_DENSITY = "uiDensity"
 private const val TAB_DRAWER_LAYOUT_MODE = "tabDrawerLayoutMode"
 private const val REVERSE_TAB_DRAWER_ORDER = "reverseTabDrawerOrder"
 private const val SHOW_TAB_ENGINE_BADGES = "showTabEngineBadges"
+private const val SHOW_TAB_LIST_ENGINE_BADGE = "showTabListEngineBadge"
+private const val SHOW_RICH_CARD_STATUS_CHIPS = "showRichCardStatusChips"
 private const val TAB_AUTO_SLEEP_MINUTES = "tabAutoSleepMinutes"
 private const val HTTPS_ONLY_MODE = "httpsOnlyModeEnabled"
 private const val RAIL_BACKGROUND_IMAGE_PATH = "railBackgroundImagePath"

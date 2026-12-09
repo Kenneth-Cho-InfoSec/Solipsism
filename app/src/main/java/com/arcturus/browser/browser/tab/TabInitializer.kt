@@ -232,10 +232,7 @@ abstract class HtmlPageFactoryInitializer(
                 // Generated Downloads/History/Bookmarks pages are app-private files. File access
                 // is disabled after normal web navigation, so grant it only for this trusted
                 // internal root before loading the generated page.
-                val trustedRoots = listOf(
-                    File(webView.context.filesDir, "generated-html"),
-                    File(webView.context.filesDir, "homepage")
-                )
+                val trustedRoots = NavigationSecurity.trustedInternalRoots(webView.context)
                 webView.settings.allowFileAccess =
                     NavigationSecurity.isTrustedInternalFileUrl(pageUrl, trustedRoots)
                 webView.loadUrl(pageUrl, headers)

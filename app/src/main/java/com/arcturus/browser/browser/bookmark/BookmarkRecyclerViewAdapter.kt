@@ -2,6 +2,7 @@ package com.arcturus.browser.browser.bookmark
 
 import com.arcturus.browser.R
 import com.arcturus.browser.browser.image.ImageLoader
+import com.arcturus.browser.browser.tab.FallbackFavicon
 import com.arcturus.browser.database.Bookmark
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -59,7 +60,11 @@ class BookmarkRecyclerViewAdapter(
         if (showFavicons()) {
             imageLoader.loadImage(holder.binding.faviconBookmark, viewModel)
         } else {
-            holder.binding.faviconBookmark.setImageResource(R.drawable.ic_action_book)
+            val seed = when (viewModel) {
+                    is Bookmark.Entry -> viewModel.url + viewModel.title
+                    else -> viewModel.title
+                }
+                holder.binding.faviconBookmark.setImageResource(FallbackFavicon.forSeed(seed))
         }
 
         val showHandle = manualReorderEnabled && viewModel is Bookmark.Entry

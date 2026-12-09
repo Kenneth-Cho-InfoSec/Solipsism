@@ -30,7 +30,9 @@ fun <T> AlertDialog.Builder.withSingleChoiceItems(
  * Ensures that the dialog is appropriately sized and displays it.
  */
 fun AlertDialog.Builder.resizeAndShow(): Dialog =
-    show().also { BrowserDialog.setDialogSize(context, it) }
+    show().also {
+        BrowserDialog.setDialogSize(context, it)
+    }
 
 /** Adds the same 24dp horizontal inset used by Material dialog text content. */
 fun AlertDialog.Builder.setViewWithDialogMargins(view: View): AlertDialog.Builder {

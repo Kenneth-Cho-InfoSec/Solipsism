@@ -3,6 +3,7 @@ package com.arcturus.browser.browser.tab
 import com.arcturus.browser.Capabilities
 import com.arcturus.browser.browser.di.IncognitoMode
 import com.arcturus.browser.browser.view.CompositeTouchListener
+import com.arcturus.browser.browser.view.PeekTapTracker
 import com.arcturus.browser.isSupported
 import com.arcturus.browser.log.Logger
 import com.arcturus.browser.preference.UserPreferences
@@ -51,7 +52,10 @@ class WebViewFactory @Inject constructor(
      */
     fun createWebView(): Lazy<WebView> = lazy {
         WebView(activity).apply {
-            tag = CompositeTouchListener().also(::setOnTouchListener)
+            tag = CompositeTouchListener().also { listener ->
+                setOnTouchListener(listener)
+                listener.delegates[PeekTapTracker.DELEGATE_KEY] = PeekTapTracker()
+            }
             isFocusableInTouchMode = true
             isFocusable = true
             setBackgroundColor(Color.WHITE)
@@ -132,14 +136,13 @@ class WebViewFactory @Inject constructor(
 
         settings.useWideViewPort = userPreferences.useWideViewPortEnabled
         settings.loadWithOverviewMode = userPreferences.overviewModeEnabled
-        settings.textZoom = when (userPreferences.textSize) {
+        settings.textZoom = when (userPreferences.textSize.coerceIn(0, 5)) {
             0 -> 200
             1 -> 150
             2 -> 125
             3 -> 100
             4 -> 75
-            5 -> 50
-            else -> throw IllegalArgumentException("Unsupported text size")
+            else -> 50
         }
 
         CookieManager.getInstance().setAcceptThirdPartyCookies(

@@ -27,6 +27,15 @@ class TabViewHolder(
     val subtitle: TextView? = view.findViewById(R.id.tab_subtitle)
     val engineBadge: ImageView? = view.findViewById(R.id.tab_engine_badge)
     val previewImage: ImageView? = view.findViewById(R.id.preview_image)
+    val statusChips: android.view.ViewGroup? = view.findViewById(R.id.rich_card_status_chips)
+    val memoryChip: android.widget.TextView? = view.findViewById(R.id.chip_memory)
+    val chipConsumptionChip: android.widget.TextView? = view.findViewById(R.id.chip_chip_consumption)
+    val lastUsedChip: android.widget.TextView? = view.findViewById(R.id.chip_last_used)
+    val playbackRateChip: android.widget.TextView? = view.findViewById(R.id.chip_playback_rate)
+    val memoryChipRow: android.view.View? = view.findViewById(R.id.chip_memory_row)
+    val chipConsumptionChipRow: android.view.View? = view.findViewById(R.id.chip_chip_consumption_row)
+    val lastUsedChipRow: android.view.View? = view.findViewById(R.id.chip_last_used_row)
+    val playbackRateChipRow: android.view.View? = view.findViewById(R.id.chip_playback_rate_row)
 
     init {
         exitButton.setOnClickListener(this)

@@ -6,7 +6,8 @@ import com.arcturus.browser.constant.FILE
 import com.arcturus.browser.database.downloads.DownloadEntry
 import com.arcturus.browser.database.downloads.DownloadsRepository
 import com.arcturus.browser.html.HtmlPageFactory
-import com.arcturus.browser.html.ListPageReader
+import com.arcturus.browser.html.generatedHtmlFile
+import com.arcturus.browser.html.jsoup.toCssColor
 import com.arcturus.browser.html.jsoup.andBuild
 import com.arcturus.browser.html.jsoup.body
 import com.arcturus.browser.html.jsoup.clone
@@ -30,75 +31,33 @@ class DownloadPageFactory @Inject constructor(
     private val application: Application,
     private val userPreferences: UserPreferences,
     private val manager: DownloadsRepository,
-    private val listPageReader: ListPageReader,
+    private val downloadPageReader: DownloadPageReader,
     private val themeProvider: ThemeProvider
 ) : HtmlPageFactory {
 
-    private fun Int.toColor(): String {
-        val string = Integer.toHexString(this)
-
-        return string.substring(2) + string.substring(0, 2)
-    }
-
     private val backgroundColor: String
-        get() = themeProvider.color(R.attr.colorPrimary).toColor()
+        get() = themeProvider.color(R.attr.colorSurface).toCssColor()
     private val dividerColor: String
-        get() = themeProvider.color(R.attr.autoCompleteBackgroundColor).toColor()
+        get() = themeProvider.color(R.attr.autoCompleteBackgroundColor).toCssColor()
     private val textColor: String
-        get() = themeProvider.color(R.attr.autoCompleteTitleColor).toColor()
+        get() = themeProvider.color(R.attr.autoCompleteTitleColor).toCssColor()
     private val subtitleColor: String
-        get() = themeProvider.color(R.attr.autoCompleteUrlColor).toColor()
+        get() = themeProvider.color(R.attr.autoCompleteUrlColor).toCssColor()
 
     override fun buildPage(): Single<String> = manager
         .getAllDownloads()
         .map { list ->
-            val html = listPageReader.provideHtml().replace(
-                "<!--ACTION_BAR-->",
-                """
-                <div class="page_actions visible">
-                    <header class="page_header"><div class="page_icon" aria-hidden="true">⇩</div><h1>${application.getString(R.string.action_downloads)}</h1></header>
-                    <button class="history_clear_button" type="button">${application.getString(R.string.downloads_clear_history)}</button>
-                </div>
-                <script>
-                    (function () {
-                        var button = document.querySelector('.history_clear_button');
-                        if (!button) return;
-                        var timer = null;
-                        var longPress = false;
-                        button.addEventListener('click', function (event) {
-                            event.preventDefault();
-                            if (longPress) { longPress = false; return false; }
-                            window.location.href = 'arcturus://clear-download-history';
-                            return false;
-                        });
-                        button.addEventListener('contextmenu', function (event) {
-                            event.preventDefault();
-                            longPress = true;
-                            window.location.href = 'arcturus://download-decoy-mode';
-                            return false;
-                        });
-                        button.addEventListener('touchstart', function () {
-                            longPress = false;
-                            timer = window.setTimeout(function () {
-                                longPress = true;
-                                window.location.href = 'arcturus://download-decoy-mode';
-                            }, 260);
-                        }, { passive: false });
-                        button.addEventListener('touchend', function () { if (timer) window.clearTimeout(timer); });
-                        button.addEventListener('touchcancel', function () { if (timer) window.clearTimeout(timer); });
-                    }());
-                </script>
-                """.trimIndent()
-            )
-            parse(html) andBuild {
+            parse(downloadPageReader.provideHtml()) andBuild {
                 title { application.getString(R.string.action_downloads) }
                 style { content ->
                     content.replace("--body-bg: {COLOR}", "--body-bg: #$backgroundColor;")
-                        .replace("--divider-color: {COLOR}", "--divider-color: #$dividerColor;")
-                        .replace("--title-color: {COLOR}", "--title-color: #$textColor;")
-                        .replace("--subtitle-color: {COLOR}", "--subtitle-color: #$subtitleColor;")
+                        .replace("--divider: {COLOR}", "--divider: #$dividerColor;")
+                        .replace("--text-color: {COLOR}", "--text-color: #$textColor;")
+                        .replace("--text-dim: {COLOR}", "--text-dim: #$subtitleColor;")
                 }
                 body {
+                    id("page_title") { text(application.getString(R.string.action_downloads)) }
+                    id("clear") { text(application.getString(R.string.downloads_clear_history)) }
                     val repeatableElement = findId("repeated").removeElement()
                     id("content") {
                         list.forEach {
@@ -119,11 +78,7 @@ class DownloadPageFactory @Inject constructor(
         }
 
 
-    private fun createDownloadsPageFile(): File {
-        val generatedHtml = File(application.filesDir, "generated-html")
-        generatedHtml.mkdirs()
-        return File(generatedHtml, FILENAME)
-    }
+    private fun createDownloadsPageFile(): File = generatedHtmlFile(application, FILENAME)
 
     private fun createFileUrl(fileName: String): String =
         "$FILE${userPreferences.downloadDirectory}/$fileName"

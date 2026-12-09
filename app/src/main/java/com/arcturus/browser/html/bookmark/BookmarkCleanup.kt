@@ -14,7 +14,7 @@ class BookmarkCleanup @Inject constructor(
 
     override suspend fun execute() {
         withContext(Dispatchers.IO) {
-            application.filesDir.listFiles()
+            File(application.filesDir, "generated-html").listFiles()
                 ?.filter { it.endsWith(BookmarkPageFactory.FILENAME) }
                 ?.forEach(File::delete)
         }

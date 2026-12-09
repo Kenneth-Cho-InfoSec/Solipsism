@@ -37,7 +37,9 @@ import com.arcturus.browser.browser.view.delegates.ArcturusRailViewDelegate
 import com.arcturus.browser.browser.view.targetUrl.LongPress
 import com.arcturus.browser.system.SystemBarsController
 import com.arcturus.browser.browser.history.DecoyTimeframe
+import com.arcturus.browser.constant.FALLBACK_URL
 import com.arcturus.browser.constant.HTTP
+import com.arcturus.browser.constant.KO_FI_URL
 import com.arcturus.browser.database.Bookmark
 import com.arcturus.browser.database.HistoryEntry
 import com.arcturus.browser.database.SearchSuggestion
@@ -117,10 +119,12 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.MediaStore
 import android.speech.tts.TextToSpeech
+import android.text.TextUtils
 import android.view.GestureDetector
 import android.view.Gravity
 import android.view.KeyEvent
 import android.widget.ArrayAdapter
+import android.widget.GridLayout
 import android.widget.Spinner
 import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.GridLayoutManager
@@ -175,6 +179,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import com.arcturus.browser.database.bookmark.BookmarkSortOrder
 import com.arcturus.browser.browser.view.RailAutoHideController
 import com.arcturus.browser.interpolator.BezierDecelerateInterpolator
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.switchmaterial.SwitchMaterial
 import org.json.JSONTokener
@@ -596,6 +601,8 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
         drawerAdapter.layoutMode = mode
         drawerAdapter.density = userPreferences.uiDensity
         drawerAdapter.showEngineBadges = userPreferences.showTabEngineBadges
+        drawerAdapter.showListEngineBadge = userPreferences.showTabListEngineBadge
+        drawerAdapter.showRichCardStatusChips = userPreferences.showRichCardStatusChips
         drawerAdapter.trailsEnabled = userPreferences.isTrailsActive
         val desiredSpan = if (mode == TabDrawerLayoutMode.PREVIEW_GRID) 2 else 1
         val reverseOrder = userPreferences.reverseTabDrawerOrder
@@ -1259,10 +1266,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
                     themeProvider = themeProvider,
                     onClick = presenter::onTabClick,
                     onLongClick = presenter::onTabLongClick,
-                    onCloseClick = presenter::onTabClose,
-                    onBackClick = { presenter.onBackClick() },
-                    onForwardClick = { presenter.onForwardClick() },
-                    onHomeClick = { presenter.onHomeClick() }
+                    onCloseClick = presenter::onTabClose
                 )
             } else {
                 DrawerTabRecyclerViewAdapter(
@@ -2098,7 +2102,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
 
     override fun currentWebView(): android.webkit.WebView? = presenter.currentWebViewForConsole()
 
-    override fun currentUrl(): String = presenter.currentUrlForEditing().ifBlank { "https://example.com" }
+    override fun currentUrl(): String = presenter.currentUrlForEditing().ifBlank { FALLBACK_URL }
 
     override fun elementsHtmlBeautify(): Boolean =
         getSharedPreferences("developer_settings", 0).getBoolean("elementsHtmlBeautify", true)
@@ -3121,91 +3125,197 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
      * @see BrowserContract.View.showCloseBrowserDialog
      */
     override fun showCloseBrowserDialog(id: Int) {
-        BrowserDialog.show(
-            this,
-            getString(
-                R.string.dialog_title_tab_management,
-                tabPager.estimatedMemoryForTab(id)
-            ),
-            DialogItem(title = R.string.close_tab) {
-                presenter.onCloseBrowserEvent(id, BrowserContract.CloseTabEvent.CLOSE_CURRENT)
-            },
-            DialogItem(title = R.string.close_other_tabs) {
-                presenter.onCloseBrowserEvent(id, BrowserContract.CloseTabEvent.CLOSE_OTHERS)
-            },
-            DialogItem(
-                title = R.string.tab_move_to_space,
-                isConditionMet = presenter.spaces().size > 1,
-            ) {
-                showMoveTabToSpaceDialog(id)
-            },
-            DialogItem(title = R.string.settings_tab_drawer_layout) {
-                val modes = TabDrawerLayoutMode.entries
-                val next = modes[(userPreferences.tabDrawerLayoutMode.ordinal + 1) % modes.size]
-                userPreferences.tabDrawerLayoutMode = next
-                applyTabDrawerLayoutMode()
-            },
-            DialogItem(
-                title = if (presenter.isTabMuted(id)) R.string.media_hub_unmute_tab else R.string.media_hub_mute_tab,
-            ) {
-                val muted = presenter.toggleTabMute(id)
-                currentWebView()?.evaluateJavascript(
-                    com.arcturus.browser.audio.MediaHubScripts.applyTabMediaStateJs(
-                        muted = muted,
-                        playbackRate = presenter.tabPlaybackRate(id),
-                    ),
+        val density = resources.displayMetrics.density
+        val iconColor = MaterialColors.getColor(this, R.attr.iconColor, android.graphics.Color.WHITE)
+        val textColor = MaterialColors.getColor(this, R.attr.colorOnSurface, android.graphics.Color.WHITE)
+
+        data class TabManagementAction(
+            val titleRes: Int,
+            val iconRes: Int,
+            val onClick: () -> Unit,
+        )
+
+        val closeCurrentTab = TabManagementAction(R.string.close_tab, R.drawable.ic_peek_close) {
+            presenter.onCloseBrowserEvent(id, BrowserContract.CloseTabEvent.CLOSE_CURRENT)
+        }
+        val closeOtherTabs = TabManagementAction(R.string.close_other_tabs, R.drawable.ic_action_close) {
+            presenter.onCloseBrowserEvent(id, BrowserContract.CloseTabEvent.CLOSE_OTHERS)
+        }
+        val closeAllTabs = TabManagementAction(R.string.close_all_tabs, R.drawable.ic_action_delete) {
+            presenter.onCloseBrowserEvent(id, BrowserContract.CloseTabEvent.CLOSE_ALL)
+        }
+
+        val otherActions = buildList {
+            if (presenter.spaces().size > 1) {
+                add(
+                    TabManagementAction(R.string.tab_move_to_space, R.drawable.ic_action_home) {
+                        showMoveTabToSpaceDialog(id)
+                    }
+                )
+            }
+            add(
+                TabManagementAction(R.string.settings_tab_drawer_layout, R.drawable.ic_action_tab_grid) {
+                    val modes = TabDrawerLayoutMode.entries
+                    val next = modes[(userPreferences.tabDrawerLayoutMode.ordinal + 1) % modes.size]
+                    userPreferences.tabDrawerLayoutMode = next
+                    applyTabDrawerLayoutMode()
+                }
+            )
+            add(
+                TabManagementAction(
+                    if (presenter.isTabMuted(id)) R.string.media_hub_unmute_tab else R.string.media_hub_mute_tab,
+                    R.drawable.ic_settings_audio,
+                ) {
+                    val muted = presenter.toggleTabMute(id)
+                    currentWebView()?.evaluateJavascript(
+                        com.arcturus.browser.audio.MediaHubScripts.applyTabMediaStateJs(
+                            muted = muted,
+                            playbackRate = presenter.tabPlaybackRate(id),
+                        ),
+                        null,
+                    )
+                }
+            )
+            add(TabManagementAction(R.string.tab_media_short, R.drawable.ic_music_note) { showMediaHubDialog() })
+            add(
+                TabManagementAction(
+                    R.string.tab_split_short,
+                    R.drawable.ic_peek_minimize,
+                ) {
+                    if (splitPaneController?.isOpen == true) {
+                        splitPaneController?.close()
+                    } else {
+                        openInSplitPane(presenter.viewState.displayUrl.ifBlank { FALLBACK_URL })
+                    }
+                }
+            )
+            add(TabManagementAction(R.string.web_clipper_title, R.drawable.ic_action_book) { showWebClipperDialog() })
+            add(TabManagementAction(R.string.tab_screenshot_short, R.drawable.ic_action_screenshot) { captureFullPageScreenshot() })
+            if (userPreferences.isWatchpinsActive) {
+                add(TabManagementAction(R.string.tab_pin_short, R.drawable.ic_action_star) { pinElementToHomepage() })
+            }
+            if (userPreferences.isCrystallizeActive) {
+                add(TabManagementAction(R.string.crystallize_trail_action, R.drawable.ic_rich_card_memory) { crystallizeTrailBranch(id) })
+            }
+            add(TabManagementAction(R.string.tab_feeds_short, R.drawable.ic_action_compass) { showRssFeedDialog() })
+            add(TabManagementAction(R.string.focus_mode_title, R.drawable.ic_action_rocket) { showFocusModeDialog() })
+            add(TabManagementAction(R.string.tab_panic_burn_short, R.drawable.ic_block) { panicBurnSession() })
+            add(TabManagementAction(R.string.tab_recent_short, R.drawable.ic_history) { showRecentlyClosedTabsDialog() })
+            add(
+                TabManagementAction(R.string.tab_hibernate_short, R.drawable.ic_frozen) {
+                    val count = presenter.hibernateInactiveTabs(0L)
+                    snackbar(getString(R.string.tab_hibernate_result, count))
+                }
+            )
+        }
+
+        lateinit var dialog: android.app.Dialog
+
+        fun squareButton(action: TabManagementAction, tall: Boolean): com.google.android.material.card.MaterialCardView =
+            com.google.android.material.card.MaterialCardView(this).apply {
+                radius = 16 * density
+                cardElevation = 0f
+                strokeWidth = (1 * density).toInt()
+                strokeColor = MaterialColors.getColor(this, R.attr.dividerColor, android.graphics.Color.GRAY)
+                setCardBackgroundColor(MaterialColors.getColor(this, R.attr.colorSurfaceContainer, android.graphics.Color.DKGRAY))
+                isClickable = true
+                isFocusable = true
+                foreground = android.graphics.drawable.RippleDrawable(
+                    android.content.res.ColorStateList.valueOf(android.graphics.Color.argb(48, 255, 255, 255)),
+                    null,
                     null,
                 )
-            },
-            DialogItem(title = R.string.media_hub_title) {
-                showMediaHubDialog()
-            },
-            DialogItem(
-                title = if (splitPaneController?.isOpen == true) R.string.split_pane_close else R.string.split_pane_title,
-            ) {
-                if (splitPaneController?.isOpen == true) {
-                    splitPaneController?.close()
-                } else {
-                    openInSplitPane(presenter.viewState.displayUrl.ifBlank { "https://example.com" })
+                setOnClickListener {
+                    dialog.dismiss()
+                    action.onClick()
                 }
-            },
-            DialogItem(title = R.string.web_clipper_title) {
-                showWebClipperDialog()
-            },
-            DialogItem(title = R.string.full_page_screenshot_title) {
-                captureFullPageScreenshot()
-            },
-            DialogItem(
-                title = R.string.watchpin_pin_element,
-                isConditionMet = userPreferences.isWatchpinsActive,
-            ) {
-                pinElementToHomepage()
-            },
-            DialogItem(
-                title = R.string.crystallize_trail_action,
-                isConditionMet = userPreferences.isCrystallizeActive,
-            ) {
-                crystallizeTrailBranch(id)
-            },
-            DialogItem(title = R.string.rss_feeds_title) {
-                showRssFeedDialog()
-            },
-            DialogItem(title = R.string.focus_mode_title) {
-                showFocusModeDialog()
-            },
-            DialogItem(title = R.string.panic_burn_title) {
-                panicBurnSession()
-            },
-            DialogItem(title = R.string.recently_closed_tabs_title) {
-                showRecentlyClosedTabsDialog()
-            },
-            DialogItem(title = R.string.tab_hibernate_inactive) {
-                val count = presenter.hibernateInactiveTabs(0L)
-                snackbar(getString(R.string.tab_hibernate_result, count))
-            },
-            DialogItem(title = R.string.close_all_tabs, onClick = {
-                presenter.onCloseBrowserEvent(id, BrowserContract.CloseTabEvent.CLOSE_ALL)
+
+                val content = LinearLayout(this@BrowserActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    gravity = Gravity.CENTER
+                    setPadding((4 * density).toInt(), (4 * density).toInt(), (4 * density).toInt(), (4 * density).toInt())
+                }
+                val iconSizePx = (24 * density).toInt()
+                val iconView = android.widget.ImageView(this@BrowserActivity).apply {
+                    setImageResource(action.iconRes)
+                    imageTintList = android.content.res.ColorStateList.valueOf(iconColor)
+                    scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+                    contentDescription = null
+                }
+                content.addView(iconView, LinearLayout.LayoutParams(iconSizePx, iconSizePx))
+                val label = TextView(this@BrowserActivity).apply {
+                    text = getString(action.titleRes)
+                    textSize = 11f
+                    maxLines = 3
+                    ellipsize = TextUtils.TruncateAt.END
+                    gravity = Gravity.CENTER
+                    setTextColor(textColor)
+                    includeFontPadding = false
+                    val gap = (2 * density).toInt()
+                    setPadding(0, 0, 0, 0)
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ).apply { topMargin = gap }
+                }
+                content.addView(label)
+                addView(content, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            }
+
+        fun GridLayout.addSquare(action: TabManagementAction, heightDp: Float) {
+            val button = squareButton(action, heightDp > 60f)
+            val params = GridLayout.LayoutParams(
+                GridLayout.spec(GridLayout.UNDEFINED, 1f),
+                GridLayout.spec(GridLayout.UNDEFINED, 1f),
+            ).apply {
+                width = 0
+                height = (heightDp * density).toInt()
+                val gap = (8 * density).toInt()
+                setMargins(gap / 2, gap / 2, gap / 2, gap / 2)
+            }
+            button.layoutParams = params
+            addView(button)
+        }
+
+        val closeRow = GridLayout(this).apply {
+            columnCount = 3
+            rowCount = 1
+            addSquare(closeCurrentTab, 56f)
+            addSquare(closeOtherTabs, 56f)
+            addSquare(closeAllTabs, 56f)
+        }
+
+        val grid = GridLayout(this).apply {
+            columnCount = 3
+            otherActions.forEach { action -> addSquare(action, 92f) }
+        }
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding((12 * density).toInt(), (4 * density).toInt(), (12 * density).toInt(), (8 * density).toInt())
+            addView(closeRow, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+            addView(grid, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                topMargin = (4 * density).toInt()
             })
+        }
+
+        dialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(
+                getString(
+                    R.string.dialog_title_tab_management,
+                    tabPager.estimatedMemoryForTab(id)
+                )
+            )
+            .setView(root)
+            .setNegativeButton(R.string.action_cancel, null)
+            .create()
+
+        dialog.show()
+        val screenWidth = resources.displayMetrics.widthPixels
+        val sideInset = (8 * density).toInt()
+        dialog.window?.setLayout(
+            (screenWidth - 2 * sideInset).coerceAtLeast((350 * density).toInt()),
+            ViewGroup.LayoutParams.WRAP_CONTENT,
         )
     }
 
@@ -3527,7 +3637,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
                 if (splitPaneController?.isOpen == true) {
                     splitPaneController?.close()
                 } else {
-                    openInSplitPane(presenter.viewState.displayUrl.ifBlank { "https://example.com" })
+                    openInSplitPane(presenter.viewState.displayUrl.ifBlank { FALLBACK_URL })
                 }
             }
             GestureAction.MEDIA_HUB -> showMediaHubDialog()
@@ -3656,8 +3766,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
                 mainUrl
             },
             onPromoteToMainTab = { targetUrl ->
-                presenter.onNewTabClick()
-                if (targetUrl.isNotBlank()) presenter.onSearch(targetUrl)
+                presenter.onOpenUrlInNewTab(targetUrl)
             },
         ).also { splitPaneController = it }
         controller.open(url)
@@ -3879,14 +3988,21 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
             uiLayout = binding.uiLayout,
             adBlocker = adBlocker,
             onPromoteToTab = { promotedUrl ->
-                presenter.onNewTabClick()
-                presenter.onSearch(promotedUrl)
+                presenter.onOpenUrlInNewTab(promotedUrl)
             },
             onOpenInSplitPane = { splitUrl ->
                 openInSplitPane(splitUrl)
             },
+            buttonOrder = { userPreferences.peekButtonActions },
         ).also { peekSheetController = it }
         controller.open(url)
+    }
+
+    /** Skip Peek entirely and open [url] in a full tab. */
+    fun openUrlMaximizedBypassPeek(url: String) {
+        if (!::binding.isInitialized) return
+        peekSheetController?.close()
+        presenter.onOpenUrlInNewTab(url)
     }
 
     fun openUrlFromHomepage(url: String) {
@@ -4067,6 +4183,10 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
 
     fun clearAllHistoryFromHistoryPage() {
         presenter.onClearAllHistoryClick()
+    }
+
+    fun removeHistoryEntryFromHistoryPage(url: String) {
+        presenter.onHistoryEntryRemove(url)
     }
 
     fun clearAllDownloadsFromDownloadsPage() {
@@ -4387,7 +4507,6 @@ private const val SCREENSHOT_ANIMATION_DURATION_MS = 650L
 private const val SCREENSHOT_SHRINK_SCALE = 0.70f
 private const val BROWSER_MENU_MAX_WIDTH_DP = 258
 private const val BROWSER_MENU_SCREEN_MARGIN_DP = 14
-private const val KO_FI_URL = "https://ko-fi.com/kennethchoinfosec"
 private const val ADDRESS_OVERLAY_ENTER_DURATION_MS = 360L
 private const val ADDRESS_OVERLAY_EXIT_DURATION_MS = 180L
 private const val RAIL_AUTO_HIDE_DURATION_MS = 250L

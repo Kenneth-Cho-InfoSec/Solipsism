@@ -45,6 +45,40 @@ class IntentUtilsTest {
         assertThat(shadowOf(activity).nextStartedActivity).isNull()
     }
 
+
+    @Test
+    fun `http destination is accepted and leading whitespace is trimmed`() {
+        val handled = intentUtils.startActivityForUrl(
+            webView,
+            "intent://example.com/#Intent;scheme=http;end"
+        )
+
+        assertThat(handled).isTrue()
+        assertThat(shadowOf(webView).lastLoadedUrl).isEqualTo("http://example.com/")
+    }
+
+    @Test
+    fun `malformed http destination is rejected without webview load`() {
+        val handled = intentUtils.startActivityForUrl(
+            webView,
+            "intent:///#Intent;scheme=https;end"
+        )
+
+        assertThat(handled).isFalse()
+        assertThat(shadowOf(webView).lastLoadedUrl).isNull()
+    }
+
+    @Test
+    fun `destination with control characters is rejected`() {
+        val handled = intentUtils.startActivityForUrl(
+            webView,
+            "intent://example.com/\u0000#Intent;scheme=https;end"
+        )
+
+        assertThat(handled).isFalse()
+        assertThat(shadowOf(webView).lastLoadedUrl).isNull()
+    }
+
     @Test
     fun `plain https url is not consumed`() {
         val handled = intentUtils.startActivityForUrl(webView, "https://example.com/")

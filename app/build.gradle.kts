@@ -32,10 +32,36 @@ android {
         releaseKeyAlias,
         releaseKeyPassword,
     ).all { !it.isNullOrBlank() }
+    val allowUnsignedRelease = providers.gradleProperty("allowUnsignedRelease")
+        .map { it.equals("true", ignoreCase = true) }
+        .orElse(false)
+        .get()
+    val antaresCertConfigured = !providers.gradleProperty("antaresCertSha256").orElse("").get().isBlank()
+    // Refuse to silently produce unsigned/unpinned release artifacts. Smoke builds can opt out
+    // explicitly with -PallowUnsignedRelease=true.
+    gradle.taskGraph.whenReady {
+        val releaseBuild = allTasks.any {
+            it.name.contains("Release") && (it.name.startsWith("assemble") || it.name.startsWith("bundle"))
+        }
+        if (releaseBuild && !allowUnsignedRelease) {
+            check(hasReleaseSigning) {
+                "Release signing env (KEYSTORE/STORE_PASSWORD/ALIAS/KEY_PASSWORD) is not set; " +
+                    "refusing unsigned release build. Use -PallowUnsignedRelease=true only for smoke builds."
+            }
+            check(antaresCertConfigured) {
+                "antaresCertSha256 gradle property is blank; refusing release build without the Antares cert pin."
+            }
+        }
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 
     defaultConfig {
         minSdk = 26
         targetSdk = 37
+        versionCode = 165
         versionName = "10.0.0"
         vectorDrawables.useSupportLibrary = true
     }
@@ -120,7 +146,6 @@ android {
                 "\"480BED986E48910C5A028C60A207E85535AE00832AECDAEFA5C1BC2D68D80EEF\""
             )
             applicationId = "com.arcturus.browser"
-            versionCode = 165
         }
     }
     packaging {
@@ -165,6 +190,7 @@ dependencies {
     implementation("androidx.coordinatorlayout:coordinatorlayout:1.3.0")
     implementation("androidx.core:core:1.19.1")
     implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("androidx.datastore:datastore:$datastore")
     implementation("androidx.datastore:datastore-core:$datastore")
     implementation("androidx.datastore:datastore-preferences:$datastore")
@@ -220,7 +246,8 @@ dependencies {
 
 mezzanine {
     files = files(
-        "src/main/html/list.html",
+        "src/main/html/downloads.html",
+        "src/main/html/history.html",
         "src/main/html/bookmarks.html",
         "src/main/js/InvertPage.js",
         "src/main/js/TextReflow.js",
@@ -326,13 +353,14 @@ val compileCremonaCore = tasks.register("compileCremonaCore") {
     val emitScriptObj = rootProject.file("scripts/emit_cremona_c.sh")
     val rootDirPath = rootProject.projectDir
     val cremonaBinProvider = providers.environmentVariable("CREMONA_BIN")
-        .orElse("/home/kenneth/Cremona/target/release/cremona")
     inputs.dir(cremonaSrcDir)
+    inputs.file(emitScriptObj)
     outputs.file(outFileObj)
     doLast {
-        val binFile = File(cremonaBinProvider.get())
-        if (!binFile.isFile || !binFile.canExecute()) {
-            logger.lifecycle("Cremona compiler not found at ${binFile.path}; using checked-in ${outFileObj.name}")
+        val binPath = cremonaBinProvider.orNull
+        val binFile = binPath?.let(::File)
+        if (binFile == null || !binFile.isFile || !binFile.canExecute()) {
+            logger.lifecycle("Cremona compiler not configured (CREMONA_BIN=${binPath ?: "unset"}); using checked-in ${outFileObj.name} - output may be stale vs src/main/cremona")
             return@doLast
         }
         val proc = ProcessBuilder(binFile.absolutePath, "build", entryFileObj.absolutePath)

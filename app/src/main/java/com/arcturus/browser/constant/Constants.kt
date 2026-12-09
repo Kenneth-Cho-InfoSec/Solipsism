@@ -42,6 +42,8 @@ fun chromeCompatibilityUserAgent(providerUserAgent: String): String {
 const val HTTP = "http://"
 const val HTTPS = "https://"
 const val FILE = "file://"
+const val KO_FI_URL = "https://ko-fi.com/kennethchoinfosec"
+const val FALLBACK_URL = "https://example.com"
 const val ABOUT = "about:"
 const val FOLDER = "folder://"
 

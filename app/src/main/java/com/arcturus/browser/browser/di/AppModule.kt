@@ -6,11 +6,12 @@ import com.arcturus.browser.concurrency.CoroutineDispatchers
 import com.arcturus.browser.device.BuildInfo
 import com.arcturus.browser.device.BuildType
 import com.arcturus.browser.favicon.FaviconCleanup
-import com.arcturus.browser.html.ListPageReader
+import com.arcturus.browser.html.download.DownloadPageReader
 import com.arcturus.browser.html.bookmark.BookmarkCleanup
 import com.arcturus.browser.html.bookmark.BookmarkPageReader
 import com.arcturus.browser.html.download.DownloadCleanup
 import com.arcturus.browser.html.history.HistoryCleanup
+import com.arcturus.browser.html.history.HistoryPageReader
 import com.arcturus.browser.html.homepage.HomeCleanup
 import com.arcturus.browser.js.InvertPage
 import com.arcturus.browser.js.TextReflow
@@ -206,10 +207,13 @@ class AppModule {
     }
 
     @Provides
-    fun providesListPageReader(): ListPageReader = mezzanine()
+    fun providesDownloadPageReader(): DownloadPageReader = mezzanine()
 
     @Provides
     fun providesBookmarkPageReader(): BookmarkPageReader = mezzanine()
+
+    @Provides
+    fun providesHistoryPageReader(): HistoryPageReader = mezzanine()
 
     @Provides
     fun providesTextReflow(): TextReflow = mezzanine()

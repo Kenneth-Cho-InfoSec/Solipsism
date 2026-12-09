@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.Arcturus.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.LightTheme</item>
+    </style>
     <style name="ThemeOverlay.Arcturus.Accent.System_Light" parent="ThemeOverlay.Arcturus.Accent.Base.Light">
         <item name="colorAccent">@android:color/system_accent1_600</item>
         <item name="colorPrimaryContainer">@android:color/system_accent1_100</item>

@@ -11,6 +11,8 @@ import com.arcturus.browser.extensions.safeUse
 import com.arcturus.browser.favicon.FaviconModel
 import com.arcturus.browser.favicon.toValidUri
 import com.arcturus.browser.html.HtmlPageFactory
+import com.arcturus.browser.html.generatedHtmlFile
+import com.arcturus.browser.html.jsoup.toCssColor
 import com.arcturus.browser.html.jsoup.andBuild
 import com.arcturus.browser.html.jsoup.body
 import com.arcturus.browser.html.jsoup.clone
@@ -55,18 +57,12 @@ class BookmarkPageFactory @Inject constructor(
         File(FaviconModel.faviconCacheFolder(application), DEFAULT_ICON)
     }
 
-    private fun Int.toColor(): String {
-        val string = Integer.toHexString(this)
-
-        return string.substring(2) + string.substring(0, 2)
-    }
-
     private val backgroundColor: String
-        get() = themeProvider.color(R.attr.colorPrimary).toColor()
+        get() = themeProvider.color(R.attr.colorSurface).toCssColor()
     private val cardColor: String
-        get() = themeProvider.color(R.attr.autoCompleteBackgroundColor).toColor()
+        get() = themeProvider.color(R.attr.autoCompleteBackgroundColor).toCssColor()
     private val textColor: String
-        get() = themeProvider.color(R.attr.autoCompleteTitleColor).toColor()
+        get() = themeProvider.color(R.attr.autoCompleteTitleColor).toCssColor()
 
     override fun buildPage(): Single<String> = bookmarkModel
         .getAllBookmarksSorted(userPreferences.bookmarkSortOrder)
@@ -127,6 +123,11 @@ class BookmarkPageFactory @Inject constructor(
             }
             body {
                 id("bookmark-title") { appendText(title) }
+                id("bookmark-search") {
+                    attr("placeholder", application.getString(R.string.bookmark_search_hint))
+                    attr("aria-label", application.getString(R.string.bookmark_search_hint))
+                }
+                id("bookmark-empty") { text(application.getString(R.string.bookmarks_empty_search)) }
                 val repeatableElement = findId("repeated").removeElement()
                 id("content") {
                     list.forEach {
@@ -194,9 +195,7 @@ class BookmarkPageFactory @Inject constructor(
         } else {
             ""
         }
-        val generatedHtml = File(application.filesDir, "generated-html")
-        generatedHtml.mkdirs()
-        return File(generatedHtml, prefix + FILENAME)
+        return generatedHtmlFile(application, prefix + FILENAME)
     }
 
     companion object {

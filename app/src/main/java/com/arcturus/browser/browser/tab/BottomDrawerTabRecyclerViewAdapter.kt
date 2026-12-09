@@ -8,6 +8,7 @@ import com.arcturus.browser.extensions.inflater
 import android.graphics.Bitmap
 import android.view.ViewGroup
 import android.widget.ImageView
+import com.arcturus.browser.extensions.desaturate
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.graphics.scale
 import androidx.recyclerview.widget.DiffUtil
@@ -39,18 +40,9 @@ class BottomDrawerTabRecyclerViewAdapter(
     private val themeProvider: ThemeProvider,
     private val onClick: (Int) -> Unit,
     private val onLongClick: (Int) -> Unit,
-    private val onCloseClick: (Int) -> Unit,
-    private val onBackClick: (Int) -> Unit,
-    private val onForwardClick: (Int) -> Unit,
-    private val onHomeClick: (Int) -> Unit
+    private val onCloseClick: (Int) -> Unit
 ) : ListAdapter<TabViewState, TabViewHolder>(
-    object : DiffUtil.ItemCallback<TabViewState>() {
-        override fun areItemsTheSame(oldItem: TabViewState, newItem: TabViewState): Boolean =
-            oldItem.id == newItem.id
-
-        override fun areContentsTheSame(oldItem: TabViewState, newItem: TabViewState): Boolean =
-            oldItem == newItem
-    }
+    TabDiffCallback
 ) {
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, i: Int): TabViewHolder {
@@ -64,19 +56,10 @@ class BottomDrawerTabRecyclerViewAdapter(
             onCloseClick = onCloseClick
         ).apply {
             tabPreviewItemBinding.previewImage.setOnClickListener { onClick(bindingAdapterPosition) }
-//            tabPreviewItemBinding.actionBack.setOnClickListener { onBackClick(bindingAdapterPosition) }
-//            tabPreviewItemBinding.actionForward.setOnClickListener {
-//                onForwardClick(
-//                    bindingAdapterPosition
-//                )
-//            }
-//            tabPreviewItemBinding.actionHome.setOnClickListener { onHomeClick(bindingAdapterPosition) }
         }
     }
 
     override fun onBindViewHolder(holder: TabViewHolder, position: Int) {
-        holder.exitButton.tag = position
-
         val tab = getItem(position)
 
         holder.txtTitle.text = tab.title
@@ -87,8 +70,10 @@ class BottomDrawerTabRecyclerViewAdapter(
             holder.view.background = holder.view.context.drawable(R.drawable.tab_background)
         }
 
-        tab.icon?.let(holder.favicon::setImageBitmap)
-            ?: holder.favicon.setImageResource(R.drawable.ic_webpage)
+        tab.icon?.let {
+            holder.favicon.setImageBitmap(if (tab.isSelected) it else it.desaturate())
+        }
+            ?: holder.favicon.setImageResource(FallbackFavicon.forTab(tab.id))
         loadImage(holder.itemView.findViewById(R.id.preview_image), tab)
     }
 

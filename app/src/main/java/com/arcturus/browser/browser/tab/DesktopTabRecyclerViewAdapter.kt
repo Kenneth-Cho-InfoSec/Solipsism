@@ -26,13 +26,7 @@ class DesktopTabRecyclerViewAdapter(
     private val onLongClick: (Int) -> Unit,
     private val onCloseClick: (Int) -> Unit,
 ) : ListAdapter<TabViewState, TabViewHolder>(
-    object : DiffUtil.ItemCallback<TabViewState>() {
-        override fun areItemsTheSame(oldItem: TabViewState, newItem: TabViewState): Boolean =
-            oldItem.id == newItem.id
-
-        override fun areContentsTheSame(oldItem: TabViewState, newItem: TabViewState): Boolean =
-            oldItem == newItem
-    }
+    TabDiffCallback
 ) {
     private val backgroundTabDrawable: Drawable =
         requireNotNull(AppCompatResources.getDrawable(context, R.drawable.tab_background))
@@ -57,14 +51,15 @@ class DesktopTabRecyclerViewAdapter(
 
         holder.txtTitle.text = tab.title
         updateViewHolderAppearance(holder, tab.isSelected)
-        updateViewHolderFavicon(holder, tab.icon, tab.isSelected)
+        updateViewHolderFavicon(holder, tab.icon, tab.isSelected, tab.id)
         updateViewHolderBackground(holder, tab.isSelected)
     }
 
     private fun updateViewHolderFavicon(
         viewHolder: TabViewHolder,
         favicon: Bitmap?,
-        isForeground: Boolean
+        isForeground: Boolean,
+        fallbackTabId: Int
     ) {
         favicon?.let {
             if (isForeground) {
@@ -72,7 +67,7 @@ class DesktopTabRecyclerViewAdapter(
             } else {
                 viewHolder.favicon.setImageBitmap(it.desaturate())
             }
-        } ?: viewHolder.favicon.setImageResource(R.drawable.ic_webpage)
+        } ?: viewHolder.favicon.setImageResource(FallbackFavicon.forTab(fallbackTabId))
     }
 
     private fun updateViewHolderBackground(viewHolder: TabViewHolder, isForeground: Boolean) {

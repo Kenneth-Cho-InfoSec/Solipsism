@@ -38,6 +38,9 @@ local.properties
 build
 .gradle
 .kotlin
+.hxx/
+.cxx/
+/target/
 
 # https://gist.github.com/AltNico/c581f370b3f88715876b
 *.apk

@@ -16,6 +16,9 @@ import com.arcturus.browser.extensions.toast
 import com.arcturus.browser.log.Logger
 import com.arcturus.browser.posttab.CremonaPostTabEngine
 import com.arcturus.browser.posttab.PeekLinkDecision
+import com.arcturus.browser.posttab.PeekTapAction
+import com.arcturus.browser.browser.view.CompositeTouchListener
+import com.arcturus.browser.browser.view.PeekTapTracker
 import com.arcturus.browser.preference.UserPreferences
 import com.arcturus.browser.security.NavigationThreat
 import com.arcturus.browser.security.PrivacyStatsStore
@@ -34,6 +37,7 @@ import android.webkit.WebView
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import java.io.File
+import java.net.URLDecoder
 import javax.inject.Inject
 
 /**
@@ -56,12 +60,7 @@ class UrlHandler @Inject constructor(
      * Return true if the [url] should be loaded by another app or in another way, false if the
      * browser can let the [view] continue loading as it wants.
      */
-    private val trustedRoots: List<File> by lazy {
-        listOf(
-            File(activity.filesDir, "generated-html"),
-            File(activity.filesDir, "homepage")
-        )
-    }
+    private val trustedRoots: List<File> by lazy { NavigationSecurity.trustedInternalRoots(activity) }
 
     fun shouldOverrideLoading(
         view: WebView,
@@ -76,23 +75,32 @@ class UrlHandler @Inject constructor(
             // trips StrictMode stacks without benefit.
             view.settings.allowFileAccess = false
         }
-        if (url == HISTORY_CLEAR_URL) {
-            (activity as? BrowserActivity)?.clearAllHistoryFromHistoryPage()
-            return true
+        when (routeFor(url)) {
+            ArcturusRoute.REMOVE_HISTORY_ENTRY -> {
+                (activity as? BrowserActivity)?.removeHistoryEntryFromHistoryPage(
+                    URLDecoder.decode(url.removePrefix(HISTORY_REMOVE_URL_PREFIX), "UTF-8")
+                )
+                return true
+            }
+            ArcturusRoute.CLEAR_HISTORY -> {
+                (activity as? BrowserActivity)?.clearAllHistoryFromHistoryPage()
+                return true
+            }
+            ArcturusRoute.HISTORY_DECOY_MODE -> {
+                (activity as? BrowserActivity)?.showHistoryDecoyModePrompt()
+                return true
+            }
+            ArcturusRoute.CLEAR_DOWNLOADS -> {
+                (activity as? BrowserActivity)?.clearAllDownloadsFromDownloadsPage()
+                return true
+            }
+            ArcturusRoute.DOWNLOADS_DECOY_MODE -> {
+                (activity as? BrowserActivity)?.showDownloadDecoyModePrompt()
+                return true
+            }
+            ArcturusRoute.DECOY_DOWNLOAD -> return true
+            ArcturusRoute.NONE -> Unit
         }
-        if (url == HISTORY_DECOY_URL) {
-            (activity as? BrowserActivity)?.showHistoryDecoyModePrompt()
-            return true
-        }
-        if (url == DOWNLOADS_CLEAR_URL) {
-            (activity as? BrowserActivity)?.clearAllDownloadsFromDownloadsPage()
-            return true
-        }
-        if (url == DOWNLOADS_DECOY_URL) {
-            (activity as? BrowserActivity)?.showDownloadDecoyModePrompt()
-            return true
-        }
-        if (url.startsWith(DECOY_DOWNLOAD_URL_PREFIX)) return true
         if (incognitoMode) {
             // If we are in incognito, immediately load, we don't want the url to leave the app
             return continueLoadingUrl(view, url, headers, isMainFrame)
@@ -149,6 +157,13 @@ class UrlHandler @Inject constructor(
         activity.toast(message)
     }
 
+    /** Fingers used on the tap that produced this navigation, if a tracker is attached. */
+    private fun peekTapPointerCount(webView: WebView): Int {
+        val listener = webView.tag as? CompositeTouchListener ?: return 1
+        val tracker = listener.delegates[PeekTapTracker.DELEGATE_KEY] as? PeekTapTracker ?: return 1
+        return tracker.lastTapPointerCount.takeIf { it >= 1 } ?: tracker.currentPointerCount.takeIf { it >= 1 } ?: 1
+    }
+
     private fun continueLoadingUrl(
         webView: WebView,
         url: String,
@@ -187,8 +202,21 @@ class UrlHandler @Inject constructor(
                         peekExternalOnly = userPreferences.postTabPeekExternalOnly,
                     )
                     if (decision == PeekLinkDecision.OPEN_PEEK) {
-                        (activity as? BrowserActivity)?.openPeekSheet(url)
-                        return true
+                        val browser = activity as? BrowserActivity
+                        val pointerCount = peekTapPointerCount(webView)
+                        when (userPreferences.peekTapGesture.resolve(pointerCount)) {
+                            PeekTapAction.PEEK -> {
+                                browser?.openPeekSheet(url)
+                                return true
+                            }
+                            PeekTapAction.MAXIMIZE -> {
+                                browser?.openUrlMaximizedBypassPeek(url)
+                                return true
+                            }
+                            PeekTapAction.DEFAULT -> {
+                                // Fall through to normal WebView link handling.
+                            }
+                        }
                     }
                 }
             }
@@ -242,14 +270,30 @@ class UrlHandler @Inject constructor(
 
     private fun isMailOrIntent(url: String, view: WebView): Boolean {
         if (url.startsWith("mailto:")) {
-            val mailTo = MailTo.parse(url)
-            val i = Utils.newEmailIntent(mailTo.to, mailTo.subject, mailTo.body, mailTo.cc)
-            activity.startActivity(i)
-            view.reload()
+            val mailTo = try {
+                MailTo.parse(url)
+            } catch (_: RuntimeException) {
+                return true // Consume malformed mailto links without crashing WebView.
+            }
+            val i = try {
+                Utils.newEmailIntent(mailTo.to, mailTo.subject, mailTo.body, mailTo.cc)
+            } catch (_: RuntimeException) {
+                return true // Malformed mail headers; consume navigation.
+            }
+            try {
+                activity.startActivity(i)
+                view.reload()
+            } catch (_: android.content.ActivityNotFoundException) {
+                // No email app; don't crash.
+            } catch (_: RuntimeException) {
+                // Malformed mail headers; consume the navigation.
+            }
             return true
         } else if (url.startsWith("intent://")) {
             // All intent:// URLs must go through IntentUtils, which rejects unsafe data schemes.
-            return intentUtils.startActivityForUrl(view, url)
+            // Consume malformed intent URLs so WebView is never handed an intent:// destination.
+            intentUtils.startActivityForUrl(view, url)
+            return true
         } else if (URLUtil.isFileUrl(url)) {
             if (NavigationSecurity.isTrustedInternalFileUrl(url, trustedRoots)) {
                 return false
@@ -295,6 +339,22 @@ class UrlHandler @Inject constructor(
 
     companion object {
         private const val TAG = "UrlHandler"
+
+        internal enum class ArcturusRoute {
+            REMOVE_HISTORY_ENTRY, CLEAR_HISTORY, HISTORY_DECOY_MODE,
+            CLEAR_DOWNLOADS, DOWNLOADS_DECOY_MODE, DECOY_DOWNLOAD, NONE
+        }
+
+        internal fun routeFor(url: String): ArcturusRoute = when {
+            url.startsWith(HISTORY_REMOVE_URL_PREFIX) -> ArcturusRoute.REMOVE_HISTORY_ENTRY
+            url == HISTORY_CLEAR_URL -> ArcturusRoute.CLEAR_HISTORY
+            url == HISTORY_DECOY_URL -> ArcturusRoute.HISTORY_DECOY_MODE
+            url == DOWNLOADS_CLEAR_URL -> ArcturusRoute.CLEAR_DOWNLOADS
+            url == DOWNLOADS_DECOY_URL -> ArcturusRoute.DOWNLOADS_DECOY_MODE
+            url.startsWith(DECOY_DOWNLOAD_URL_PREFIX) -> ArcturusRoute.DECOY_DOWNLOAD
+            else -> ArcturusRoute.NONE
+        }
+        private const val HISTORY_REMOVE_URL_PREFIX = "arcturus://remove-history/"
         private const val HISTORY_CLEAR_URL = "arcturus://clear-history"
         private const val HISTORY_DECOY_URL = "arcturus://decoy-mode"
         private const val DOWNLOADS_CLEAR_URL = "arcturus://clear-download-history"

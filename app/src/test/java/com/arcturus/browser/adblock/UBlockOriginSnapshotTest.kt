@@ -41,10 +41,12 @@ class UBlockOriginSnapshotTest {
     }
 
     @Test
-    fun `no snapshot and unloadable asset blocks nothing instead of crashing`() {
-        // The bundled asset is not packaged with unit tests, so the loader
-        // falls back to the empty list; blocking must fail open, never crash.
-        assertThat(blocker.isAd("https://bluekai.com/ads.js")).isFalse()
+    fun `no snapshot blocks nothing unlisted instead of crashing`() {
+        // With no downloaded snapshot the blocker may load the bundled asset
+        // (packaged for unit tests via includeAndroidResources) or fall back to
+        // empty; either way an unlisted domain must never be blocked, and
+        // loading must fail open, never crash.
+        assertThat(blocker.isAd("https://definitely-not-in-any-filter-list.invalid/ads.js")).isFalse()
         assertThat(blocker.isAd("https://example.com/ads.js")).isFalse()
     }
 

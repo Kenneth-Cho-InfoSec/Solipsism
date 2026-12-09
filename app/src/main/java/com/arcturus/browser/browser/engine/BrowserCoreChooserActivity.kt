@@ -20,6 +20,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -69,6 +70,7 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
     private var launchBrowserAfterChoice = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         ThemeApplication.applySavedTheme(this)
         super.onCreate(savedInstanceState)
         preferences = BrowserCorePreferences(applicationContext)

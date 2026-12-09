@@ -14,12 +14,15 @@ import java.net.URISyntaxException
  * default browser. All in-app links must go through this so tapping them never
  * escapes to an external browser.
  */
-fun Context.openUrlInOwnBrowser(url: String) = startActivity(
-    Intent(Intent.ACTION_VIEW, url.toUri()).apply {
-        setClass(this@openUrlInOwnBrowser, DefaultBrowserActivity::class.java)
-        addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT)
-    }
-)
+fun Context.openUrlInOwnBrowser(url: String) {
+    if (!NavigationSecurity.isSafeHttpDestination(url)) return
+    startActivity(
+        Intent(Intent.ACTION_VIEW, url.toUri()).apply {
+            setClass(this@openUrlInOwnBrowser, DefaultBrowserActivity::class.java)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT)
+        }
+    )
+}
 
 class IntentUtils(private val activity: Activity) {
 
@@ -37,16 +40,18 @@ class IntentUtils(private val activity: Activity) {
             Intent.parseUri(url, Intent.URI_INTENT_SCHEME)
         } catch (_: URISyntaxException) {
             return false
-        }
-
-        val target = parsedIntent.data?.toString() ?: return false
-        if (!target.startsWith("http://") && !target.startsWith("https://")) {
+        } catch (_: RuntimeException) {
             return false
         }
+
+        val target = parsedIntent.data?.toString()?.trim().orEmpty()
+        if (!isSafeHttpUrl(target)) return false
 
         tab.loadUrl(target)
         return true
     }
+
+    private fun isSafeHttpUrl(url: String): Boolean = NavigationSecurity.isSafeHttpDestination(url)
 
     /**
      * Shares a URL to the system.

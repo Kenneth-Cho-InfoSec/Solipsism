@@ -27,6 +27,8 @@ import android.widget.ArrayAdapter
 import android.widget.Spinner
 import com.arcturus.browser.html.homepage.HomepageSource
 import com.arcturus.browser.html.homepage.StaticHomepageSanitizer
+import com.arcturus.browser.posttab.PeekButtonOrder
+import com.arcturus.browser.posttab.PeekTapGestureMode
 import android.net.Uri
 import androidx.core.net.toUri
 import android.os.Bundle
@@ -40,6 +42,8 @@ import android.widget.LinearLayout
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.GridLayout
+import android.widget.ImageButton
+import android.widget.ImageView
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.widget.SeekBar
@@ -286,6 +290,8 @@ open class DisplaySettingsFragment : AbstractSettingsFragment() {
         val postTabChildKeys = listOf(
             "post_tab_peek_enabled",
             "post_tab_peek_external_only",
+            "peek_button_order",
+            "peek_tap_gesture_mode",
             "post_tab_trails_enabled",
             "post_tab_watchpins_enabled",
             "post_tab_crystallize_enabled",
@@ -313,6 +319,16 @@ open class DisplaySettingsFragment : AbstractSettingsFragment() {
             isChecked = userPreferences.postTabPeekExternalOnly,
             onCheckChange = { userPreferences.postTabPeekExternalOnly = it }
         )
+        clickableDynamicPreference(
+            preference = "peek_button_order",
+            summary = peekButtonOrderSummary(),
+            onClick = { showPeekButtonOrderPicker() },
+        )
+        clickableDynamicPreference(
+            preference = "peek_tap_gesture_mode",
+            summary = getString(userPreferences.peekTapGesture.labelRes),
+            onClick = { showPeekTapGestureModePicker() },
+        )
         togglePreference(
             preference = "post_tab_trails_enabled",
             isChecked = userPreferences.postTabTrailsEnabled,
@@ -330,6 +346,119 @@ open class DisplaySettingsFragment : AbstractSettingsFragment() {
         )
         syncPostTabChildren(userPreferences.postTabModeEnabled)
 
+    }
+
+    private fun showPeekTapGestureModePicker() {
+        val modes = PeekTapGestureMode.entries
+        val labels = modes.map { getString(it.labelRes) }.toTypedArray()
+        val current = modes.indexOf(userPreferences.peekTapGesture).coerceAtLeast(0)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.settings_peek_tap_gesture_mode)
+            .setSingleChoiceItems(labels, current) { dialog, which ->
+                val chosen = modes[which]
+                userPreferences.peekTapGestureMode = chosen.id
+                findPreference<androidx.preference.Preference>("peek_tap_gesture_mode")?.summary =
+                    getString(chosen.labelRes)
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun peekButtonOrderSummary(): String =
+        userPreferences.peekButtonActions.joinToString(" · ") { getString(it.labelRes) }
+
+    private fun showPeekButtonOrderPicker() {
+        val context = requireContext()
+        val density = resources.displayMetrics.density
+        fun dp(value: Int) = (value * density).toInt()
+        val actions = userPreferences.peekButtonActions.toMutableList()
+        val tint = MaterialColors.getColor(
+            requireView(),
+            com.google.android.material.R.attr.colorOnSurface,
+        )
+        val rows = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(8), dp(20), dp(8))
+        }
+
+        fun arrowButton(
+            iconRes: Int,
+            description: String,
+            enabled: Boolean,
+            onClick: () -> Unit,
+        ) = ImageButton(context).apply {
+            setImageResource(iconRes)
+            setColorFilter(tint)
+            contentDescription = description
+            isEnabled = enabled
+            alpha = if (enabled) 1f else 0.3f
+            setBackgroundResource(R.drawable.arcturus_blend_button_background)
+            layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
+            setOnClickListener { onClick() }
+        }
+
+        lateinit var render: () -> Unit
+        render = {
+            rows.removeAllViews()
+            actions.forEachIndexed { index, action ->
+                val row = LinearLayout(context).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    setPadding(0, dp(4), 0, dp(4))
+                }
+                row.addView(ImageView(context).apply {
+                    setImageResource(action.iconRes)
+                    setColorFilter(tint)
+                    layoutParams = LinearLayout.LayoutParams(dp(24), dp(24))
+                })
+                row.addView(TextView(context).apply {
+                    text = getString(action.labelRes)
+                    textSize = 16f
+                    setTextColor(tint)
+                    layoutParams = LinearLayout.LayoutParams(
+                        0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        1f,
+                    ).apply { marginStart = dp(16) }
+                })
+                row.addView(
+                    arrowButton(
+                        R.drawable.ic_peek_arrow_up,
+                        getString(R.string.settings_peek_button_move_up),
+                        index > 0,
+                    ) {
+                        val moved = actions.removeAt(index)
+                        actions.add(index - 1, moved)
+                        render()
+                    }
+                )
+                row.addView(
+                    arrowButton(
+                        R.drawable.ic_peek_arrow_down,
+                        getString(R.string.settings_peek_button_move_down),
+                        index < actions.lastIndex,
+                    ) {
+                        val moved = actions.removeAt(index)
+                        actions.add(index + 1, moved)
+                        render()
+                    }
+                )
+                rows.addView(row)
+            }
+        }
+        render()
+
+        MaterialAlertDialogBuilder(requireActivity())
+            .setTitle(R.string.settings_peek_button_order)
+            .setView(rows)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                userPreferences.peekButtonOrder = PeekButtonOrder.encode(actions)
+                findPreference<androidx.preference.Preference>("peek_button_order")?.summary =
+                    peekButtonOrderSummary()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun showTextSizePicker() {
@@ -1361,9 +1490,19 @@ open class DisplaySettingsFragment : AbstractSettingsFragment() {
             setText(R.string.tab_drawer_show_engine_badges)
             isChecked = userPreferences.showTabEngineBadges
         }
+        val listBadgeSwitch = SwitchMaterial(requireContext()).apply {
+            setText(R.string.tab_drawer_show_engine_badge_list)
+            isChecked = userPreferences.showTabListEngineBadge
+        }
+        val richCardStatusChipsSwitch = SwitchMaterial(requireContext()).apply {
+            setText(R.string.tab_drawer_show_rich_card_status_chips)
+            isChecked = userPreferences.showRichCardStatusChips
+        }
         container.addView(modeSpinner)
         container.addView(reverseOrderSwitch)
         container.addView(badgesSwitch)
+        container.addView(listBadgeSwitch)
+        container.addView(richCardStatusChipsSwitch)
         MaterialAlertDialogBuilder(requireActivity())
             .setTitle(R.string.settings_tab_drawer_layout)
             .setView(container)
@@ -1373,6 +1512,8 @@ open class DisplaySettingsFragment : AbstractSettingsFragment() {
                     TabDrawerLayoutMode.fromOrdinal(modeSpinner.selectedItemPosition)
                 userPreferences.reverseTabDrawerOrder = reverseOrderSwitch.isChecked
                 userPreferences.showTabEngineBadges = badgesSwitch.isChecked
+                userPreferences.showTabListEngineBadge = listBadgeSwitch.isChecked
+                userPreferences.showRichCardStatusChips = richCardStatusChipsSwitch.isChecked
                 summaryUpdater.updateSummary(tabDrawerLayoutSummary())
             }
             .resizeAndShow()

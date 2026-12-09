@@ -52,3 +52,10 @@ inline fun Element.findId(string: String): Element {
 inline fun Element.removeElement(): Element {
     return also(Element::remove)
 }
+
+/** ARGB color -> CSS hex without '#', alpha last (e.g. ff000080 for translucent red). padded so short hex values stay 8 digits. */
+fun Int.toCssColor(): String {
+    val string = Integer.toHexString(this).padStart(8, '0')
+
+    return string.substring(2) + string.substring(0, 2)
+}

@@ -1,3 +1,0 @@
-/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/x86_64/CMakeFiles/arcturus_cremona.dir
-/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/x86_64/CMakeFiles/edit_cache.dir
-/home/kenneth/Solipsism/app/.cxx/Debug/4x0cl4f2/x86_64/CMakeFiles/rebuild_cache.dir

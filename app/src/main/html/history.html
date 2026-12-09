@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns=http://www.w3.org/1999/xhtml>
+
+<head>
+    <meta content=en-us http-equiv=Content-Language/>
+    <meta content='text/html; charset=utf-8' http-equiv=Content-Type/>
+    <meta name=viewport content='width=device-width, initial-scale=1'>
+    <title>
+
+    </title>
+</head>
+<style>
+    :root {
+        --body-bg: {COLOR};
+        --text-color: {COLOR};
+        --text-dim: {COLOR};
+        --divider: {COLOR};
+        --circle: {COLOR};
+    }
+
+    * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--body-bg);
+        color: var(--text-color);
+        font-family: sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        min-height: 52px;
+        padding: 16px 16px 0;
+    }
+
+    .header h1 {
+        flex: 1;
+        margin: 0;
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 26px;
+    }
+
+    .intro {
+        padding: 15px 17px 0;
+        font-size: 14px;
+        line-height: 19.9px;
+        color: var(--text-dim);
+    }
+
+    .delete-row {
+        padding: 33px 17px 16px;
+    }
+
+    .history_clear_button {
+        border: 0;
+        background: none;
+        margin: 0;
+        padding: 0;
+        color: var(--text-color);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 4px;
+    }
+
+    .history_clear_button:active {
+        opacity: .6;
+    }
+
+    .divider {
+        height: 1px;
+        background: var(--divider);
+    }
+
+    .section-label {
+        padding: 23px 17px 12px;
+        font-size: 14px;
+        color: var(--text-dim);
+    }
+
+    .entry {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 12px 20px 12px 24px;
+        color: var(--text-color);
+        text-decoration: none;
+    }
+
+    .entry:active {
+        background: var(--divider);
+    }
+
+    .entry .hit {
+        position: absolute;
+        inset: 0;
+    }
+
+    .icon {
+        display: flex;
+        flex: none;
+        width: 20px;
+        height: 20px;
+        margin-right: 29px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--circle);
+        color: var(--body-bg);
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .labels {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .title {
+        font-size: 16px;
+        line-height: 21px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .url {
+        margin-top: 1px;
+        font-size: 14px;
+        line-height: 18px;
+        color: var(--text-dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .remove {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex: none;
+        width: 17px;
+        height: 17px;
+        margin-left: 19px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--circle);
+        color: var(--body-bg);
+    }
+
+    .remove svg {
+        display: block;
+        width: 8px;
+        height: 8px;
+    }
+</style>
+
+<body>
+<div class="header">
+    <h1 id="page_title">{TITLE}</h1>
+</div>
+
+<div class="intro" id="intro">{INTRO}</div>
+
+<div class="delete-row">
+    <button class="history_clear_button" id="clear" type="button">{CLEAR}</button>
+</div>
+
+<div class="divider"></div>
+
+<div id="content">
+
+    <div id=repeated class=entry>
+        <a class=hit id=hit href='{URL}'></a>
+        <div class=icon id='icon' aria-hidden="true">•</div>
+        <div class=labels>
+            <div class=title id='title'>{TITLE}</div>
+            <div class=url id='url'>{URL}</div>
+        </div>
+        <a class=remove id='remove' href='{REMOVE_URL}' aria-label="{REMOVE_LABEL}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                <path d="M5 5l14 14M19 5L5 19"/>
+            </svg>
+        </a>
+    </div>
+
+</div>
+
+<script>
+    (function () {
+        var button = document.querySelector('.history_clear_button');
+        if (!button) return;
+        var timer = null;
+        var longPress = false;
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            if (longPress) {
+                longPress = false;
+                return false;
+            }
+            window.location.href = 'arcturus://clear-history';
+            return false;
+        });
+        button.addEventListener('contextmenu', function (event) {
+            event.preventDefault();
+            longPress = true;
+            window.location.href = 'arcturus://decoy-mode';
+            return false;
+        });
+        function startPress() {
+            longPress = false;
+            timer = window.setTimeout(function () {
+                longPress = true;
+                window.location.href = 'arcturus://decoy-mode';
+            }, 260);
+        }
+        function cancelPress() {
+            if (timer) window.clearTimeout(timer);
+        }
+        button.addEventListener('touchstart', startPress, { passive: false });
+        button.addEventListener('mousedown', startPress);
+        ['touchend', 'touchcancel', 'mouseup'].forEach(function (type) {
+            button.addEventListener(type, cancelPress);
+        });
+    })();
+</script>
+</body>
+
+</html>

@@ -13,6 +13,9 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
+import com.arcturus.browser.utils.NavigationSecurity
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -22,7 +25,6 @@ import com.arcturus.browser.adblock.AdBlocker
 import com.arcturus.browser.security.PrivacyUrlGuard
 import com.arcturus.browser.utils.ThemeUtils
 import java.io.ByteArrayInputStream
-import java.net.URI
 
 /**
  * Coordinates a secondary split-pane WebView alongside `content_frame` without reparenting
@@ -41,6 +43,9 @@ class SplitPaneController(
     private var secondaryWebView: WebView? = null
     private var secondaryTitleView: TextView? = null
     private var splitRatio: Float = 0.5f
+    private var minimized: Boolean = false
+    private var minimizedSlot: Int = 0
+    private var minimizedStackSize: Int = 1
     private var savedContentParams: FrameLayout.LayoutParams? = null
     private var layoutListener: View.OnLayoutChangeListener? = null
     @Volatile private var currentSecondaryUrl: String = ""
@@ -53,10 +58,11 @@ class SplitPaneController(
     fun open(url: String) {
         val cleaned = PrivacyUrlGuard.stripTrackingParams(url).url.takeIf { it.isNotBlank() } ?: url
         if (isOpen) {
-            secondaryWebView?.loadUrl(cleaned)
+            if (NavigationSecurity.isAllowedTopLevelNavigation(cleaned)) secondaryWebView?.loadUrl(cleaned)
             return
         }
         val orig = contentFrame.layoutParams as FrameLayout.LayoutParams
+        minimized = false
         savedContentParams = FrameLayout.LayoutParams(orig.width, orig.height).apply {
             leftMargin = orig.leftMargin
             topMargin = orig.topMargin
@@ -85,6 +91,8 @@ class SplitPaneController(
     fun close() {
         layoutListener?.let(uiLayout::removeOnLayoutChangeListener)
         layoutListener = null
+        minimized = false
+        dividerView?.visibility = View.VISIBLE
         dividerView?.let(uiLayout::removeView)
         dividerView = null
         secondaryContainer?.let(uiLayout::removeView)
@@ -178,7 +186,7 @@ class SplitPaneController(
         }
 
         val titleView = TextView(context).apply {
-            text = hostOrUrl(initialUrl)
+            text = NavigationSecurity.hostLabel(initialUrl)
             textSize = 13f
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
@@ -206,58 +214,36 @@ class SplitPaneController(
             val mainUrl = onSwapWithMain(secUrl)
             if (!mainUrl.isNullOrBlank()) secondaryWebView?.loadUrl(mainUrl)
         }
-        val promoteBtn = headerButton(R.drawable.ic_action_tabs, R.string.split_pane_open_tab) {
+        val minimizeBtn = headerButton(R.drawable.ic_peek_minimize, R.string.peek_minimize) {
+            toggleMinimized()
+        }
+        val promoteBtn = headerButton(R.drawable.ic_peek_maximize, R.string.peek_maximize) {
             val secUrl = secondaryWebView?.url ?: initialUrl
             close()
             onPromoteToMainTab(secUrl)
         }
-        val closeBtn = headerButton(R.drawable.ic_action_delete, R.string.split_pane_close) {
+        val closeBtn = headerButton(R.drawable.ic_peek_close, R.string.peek_close) {
             close()
         }
 
         header.addView(titleView)
         header.addView(backBtn)
         header.addView(swapBtn)
+        header.addView(minimizeBtn)
         header.addView(promoteBtn)
         header.addView(closeBtn)
 
-        val webView = WebView(context).apply {
-            layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                0,
-                1f,
-            )
-            settings.javaScriptEnabled = true
-            settings.domStorageEnabled = true
-            settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-            settings.allowFileAccess = false
-            webViewClient = object : WebViewClient() {
-                override fun shouldInterceptRequest(
-                    view: WebView,
-                    request: WebResourceRequest,
-                ): WebResourceResponse? {
-                    val reqUrl = request.url.toString()
-                    val pageUrl = currentSecondaryUrl
-                    return if (adBlocker.isAd(reqUrl, pageUrl)) {
-                        WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
-                    } else {
-                        null
-                    }
-                }
-
-                override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
-                    if (!url.isNullOrBlank()) currentSecondaryUrl = url
-                }
-
-                override fun onPageFinished(view: WebView, url: String?) {
-                    if (!url.isNullOrBlank()) currentSecondaryUrl = url
-                    secondaryTitleView?.text = view.title?.takeIf(String::isNotBlank)
-                        ?: hostOrUrl(url.orEmpty())
-                }
-            }
-            currentSecondaryUrl = initialUrl
-            loadUrl(initialUrl)
-        }
+        val webView = SecondaryWebViewFactory.create(
+            context = context,
+            adBlocker = adBlocker,
+            initialUrl = initialUrl,
+            currentUrl = { currentSecondaryUrl },
+            onUrlChanged = { currentSecondaryUrl = it },
+            onTitle = { view, url ->
+                secondaryTitleView?.text = view.title?.takeIf(String::isNotBlank)
+                    ?: NavigationSecurity.hostLabel(url.orEmpty())
+            },
+        )
         secondaryWebView = webView
 
         return LinearLayout(context).apply {
@@ -268,6 +254,34 @@ class SplitPaneController(
         }
     }
 
+    /** Windows-style minimize: leave only the title bar on bottom; rest stays on main page. */
+    fun minimize() {
+        if (minimized) return
+        minimized = true
+        secondaryWebView?.visibility = View.GONE
+        dividerView?.visibility = View.GONE
+        applyGeometry()
+    }
+
+    /** Place this minimized title bar in a bottom-up stack slot, max [MAX_MINIMIZED_TABS]. */
+    fun setMinimizedSlot(slot: Int, stackSize: Int = minimizedStackSize) {
+        minimizedSlot = slot.coerceIn(0, MAX_MINIMIZED_TABS - 1)
+        minimizedStackSize = stackSize.coerceIn(1, MAX_MINIMIZED_TABS)
+        if (minimized) applyGeometry()
+    }
+
+    fun restore() {
+        if (!minimized) return
+        minimized = false
+        secondaryWebView?.visibility = View.VISIBLE
+        dividerView?.visibility = View.VISIBLE
+        applyGeometry()
+    }
+
+    fun toggleMinimized() {
+        if (minimized) restore() else minimize()
+    }
+
     private fun applyGeometry() {
         val orig = savedContentParams ?: return
         val w = uiLayout.width
@@ -275,6 +289,40 @@ class SplitPaneController(
         if (w <= 0 || h <= 0) return
 
         val density = context.resources.displayMetrics.density
+        if (minimized) {
+            val headerHeightPx = (40 * density).toInt()
+            // Restore main pane to full; leave only split title bar on bottom.
+            contentFrame.layoutParams = FrameLayout.LayoutParams(
+                savedContentParams?.width ?: ViewGroup.LayoutParams.MATCH_PARENT,
+                savedContentParams?.height ?: ViewGroup.LayoutParams.MATCH_PARENT,
+            ).apply {
+                leftMargin = savedContentParams?.leftMargin ?: 0
+                topMargin = savedContentParams?.topMargin ?: 0
+                rightMargin = savedContentParams?.rightMargin ?: 0
+                bottomMargin = (savedContentParams?.bottomMargin ?: 0) + minimizedStackSize * headerHeightPx
+                gravity = savedContentParams?.gravity ?: Gravity.TOP or Gravity.START
+            }
+            dividerView?.visibility = View.GONE
+            dividerView?.layoutParams = FrameLayout.LayoutParams(0, 0)
+            secondaryContainer?.layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                headerHeightPx,
+                Gravity.BOTTOM,
+            ).apply {
+                leftMargin = savedContentParams?.leftMargin ?: 0
+                rightMargin = savedContentParams?.rightMargin ?: 0
+                bottomMargin = (savedContentParams?.bottomMargin ?: 0) + minimizedSlot * headerHeightPx
+                topMargin = 0
+            }
+            contentFrame.requestLayout()
+            secondaryContainer?.apply {
+                translationY = 0f
+                translationZ = 8f * density
+                requestLayout()
+                invalidate()
+            }
+            return
+        }
         val isLandscape = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         val layout = SplitPaneGeometry.compute(
             containerWidth = w,
@@ -301,6 +349,8 @@ class SplitPaneController(
         }
     }
 
-    private fun hostOrUrl(url: String): String =
-        runCatching { URI(url).host }.getOrNull()?.takeIf(String::isNotBlank) ?: url
+    companion object {
+        const val MAX_MINIMIZED_TABS = 5
+    }
+
 }

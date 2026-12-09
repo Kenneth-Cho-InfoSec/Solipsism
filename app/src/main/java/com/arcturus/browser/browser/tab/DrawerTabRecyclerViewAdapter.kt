@@ -28,17 +28,13 @@ class DrawerTabRecyclerViewAdapter(
     private val onLongClick: (Int) -> Unit,
     private val onCloseClick: (Int) -> Unit,
 ) : ListAdapter<TabViewState, TabViewHolder>(
-    object : DiffUtil.ItemCallback<TabViewState>() {
-        override fun areItemsTheSame(oldItem: TabViewState, newItem: TabViewState): Boolean =
-            oldItem.id == newItem.id
-
-        override fun areContentsTheSame(oldItem: TabViewState, newItem: TabViewState): Boolean =
-            oldItem == newItem
-    },
+    TabDiffCallback,
 ) {
     var layoutMode: TabDrawerLayoutMode = TabDrawerLayoutMode.COMPACT_LIST
     var density: UiDensity = UiDensity.STANDARD
     var showEngineBadges: Boolean = true
+    var showListEngineBadge: Boolean = false
+    var showRichCardStatusChips: Boolean = true
     var trailsEnabled: Boolean = true
 
     override fun getItemViewType(position: Int): Int = layoutMode.ordinal
@@ -91,7 +87,11 @@ class DrawerTabRecyclerViewAdapter(
             text = domain
         }
         holder.engineBadge?.apply {
-            isVisible = showEngineBadges
+            isVisible = if (layoutMode == TabDrawerLayoutMode.COMPACT_LIST) {
+                showListEngineBadge
+            } else {
+                showEngineBadges
+            }
             val isAntares = tab.engine == BrowserCore.ANTARES
             setImageResource(
                 if (isAntares) R.drawable.ic_antares_core_badge else R.drawable.ic_android_logo
@@ -109,14 +109,76 @@ class DrawerTabRecyclerViewAdapter(
             }
         }
         updateViewHolderAppearance(holder, tab.isSelected)
-        updateViewHolderFavicon(holder, tab.icon, tab.isSelected)
+        updateViewHolderFavicon(holder, tab.icon, tab.isSelected, tab.id)
         updateViewHolderBackground(holder, tab.isSelected)
+        updateRichCardStatusChips(holder, tab)
     }
+
+    private fun updateRichCardStatusChips(holder: TabViewHolder, tab: TabViewState) {
+        val container = holder.statusChips ?: return
+        val baseVisible = showRichCardStatusChips && layoutMode == TabDrawerLayoutMode.RICH_CARDS
+        val context = holder.itemView.context
+
+        val showMemory = baseVisible && tab.memoryBytes != null
+        holder.memoryChip?.apply {
+            if (showMemory) {
+                text = context.getString(
+                    R.string.rich_card_chip_memory,
+                    android.text.format.Formatter.formatShortFileSize(context, tab.memoryBytes ?: 0L),
+                )
+            }
+            isVisible = showMemory
+        }
+        holder.memoryChipRow?.isVisible = showMemory
+
+        val showChipConsumption = baseVisible && tab.chipConsumptionPercent != null
+        holder.chipConsumptionChip?.apply {
+            if (showChipConsumption) {
+                text = context.getString(
+                    R.string.rich_card_chip_chip_consumption,
+                    "%.0f%%".format(tab.chipConsumptionPercent ?: 0f),
+                )
+            }
+            isVisible = showChipConsumption
+        }
+        holder.chipConsumptionChipRow?.isVisible = showChipConsumption
+
+        val showLastUsed = baseVisible && tab.lastUsedAtMs > 0L
+        holder.lastUsedChip?.apply {
+            if (showLastUsed) {
+                text = context.getString(R.string.rich_card_chip_last_used, formatLastUsed(tab.lastUsedAtMs))
+            }
+            isVisible = showLastUsed
+        }
+        holder.lastUsedChipRow?.isVisible = showLastUsed
+
+        val showPlaybackRate = baseVisible && tab.hasPlaybackMedia && tab.playbackRate > 0f
+        holder.playbackRateChip?.apply {
+            if (showPlaybackRate) {
+                text = context.getString(R.string.rich_card_chip_playback_rate, formatPlaybackRate(tab.playbackRate))
+            }
+            isVisible = showPlaybackRate
+        }
+        holder.playbackRateChipRow?.isVisible = showPlaybackRate
+
+        container.isVisible = showMemory || showChipConsumption || showLastUsed || showPlaybackRate
+    }
+
+    private fun formatLastUsed(lastUsedAtMs: Long): String =
+        android.text.format.DateUtils.getRelativeTimeSpanString(
+            lastUsedAtMs,
+            System.currentTimeMillis(),
+            android.text.format.DateUtils.MINUTE_IN_MILLIS,
+        ).toString()
+
+    private fun formatPlaybackRate(rate: Float): String =
+        if (kotlin.math.abs(rate - 1f) < 0.001f) "1×" else "%.2g×".format(rate)
 
     private fun updateViewHolderFavicon(
         viewHolder: TabViewHolder,
         favicon: Bitmap?,
         isForeground: Boolean,
+        fallbackTabId: Int,
     ) {
         favicon?.let {
             if (isForeground) {
@@ -124,7 +186,7 @@ class DrawerTabRecyclerViewAdapter(
             } else {
                 viewHolder.favicon.setImageBitmap(it.desaturate())
             }
-        } ?: viewHolder.favicon.setImageResource(R.drawable.ic_webpage)
+        } ?: viewHolder.favicon.setImageResource(FallbackFavicon.forTab(fallbackTabId))
     }
 
     private fun updateViewHolderBackground(viewHolder: TabViewHolder, isForeground: Boolean) {
