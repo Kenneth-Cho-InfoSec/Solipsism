@@ -30,7 +30,6 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 import java.io.File
-import org.servo.servoview.Servo
 import org.servo.servoview.ServoView
 
 /**
@@ -52,7 +51,7 @@ class AntaresEngineService : Service() {
     }
 
     /** Servo's Android wrapper currently supports one native instance per process. */
-    private val rendererClient = object : Servo.Client {
+    private val rendererClient = object : ServoView.Client {
         override fun onAlert(message: String) = activeSession?.onAlert(message) ?: Unit
         override fun onLoadStarted() = activeSession?.onLoadStarted() ?: Unit
         override fun onLoadEnded() {
@@ -193,7 +192,7 @@ class AntaresEngineService : Service() {
         private var darkTheme: Boolean,
         private val callback: IAntaresSessionCallback,
         private val onClosed: (AntaresSession) -> Unit,
-    ) : IAntaresSession.Stub(), Servo.Client {
+    ) : IAntaresSession.Stub(), ServoView.Client {
         private var closed = false
         private var inputEnabled = true
 

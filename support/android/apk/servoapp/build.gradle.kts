@@ -24,6 +24,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    buildFeatures {
+        aidl = true
+        buildConfig = true
+    }
+
     System.getenv("APK_SIGNING_KEY_STORE_PATH")?.let { storeFilePath ->
         signingConfigs {
             register("release") {

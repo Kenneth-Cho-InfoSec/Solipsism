@@ -32,8 +32,6 @@ internal class JNIServo {
         surface: Surface,
     )
 
-    external fun addPlatformWindow(size: Size, density: Float, surface: Surface)
-
     external fun performUpdates()
 
     external fun needsVsync(): Boolean
@@ -49,6 +47,14 @@ internal class JNIServo {
     external fun goForward()
 
     external fun loadUri(uri: String)
+
+    external fun evaluateJavascript(script: String)
+
+    external fun setUserAgent(userAgent: String)
+
+    external fun setTheme(darkTheme: Boolean)
+
+    external fun setContentBlocking(blockAds: Boolean, blockGifs: Boolean, policy: String)
 
     external fun keydown(keycode: Int, unicode: Int)
 

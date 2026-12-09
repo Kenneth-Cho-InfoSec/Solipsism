@@ -261,6 +261,8 @@ internal class Servo(
     url: String?,
     logStr: String?,
     experimentalMode: Boolean,
+    private val userAgent: String = "",
+    private val darkTheme: Boolean = false,
     private val scope: CoroutineScope,
     context: Context,
     navigator: ServoNavigator,
@@ -313,7 +315,6 @@ internal class Servo(
                 density,
                 surface,
             )
-            jni.addPlatformWindow(size, density, surface)
         }
     }
 
@@ -350,19 +351,27 @@ internal class Servo(
     }
 
     fun imeInsertText(text: String) {
-        runOnEngine { jni.imeInsertText(text) }
+        scope.launch(glDispatcher) { jni.imeInsertText(text) }
     }
 
     fun imeDismissed() {
-        runOnEngine { jni.imeDismissed() }
+        scope.launch(glDispatcher) { jni.imeDismissed() }
     }
 
-    fun imeInsertText(text: String) {
-        runOnEngine { jni.imeInsertText(text) }
+    fun evaluateJavascript(script: String) {
+        scope.launch(glDispatcher) { jni.evaluateJavascript(script) }
     }
 
-    fun imeDismissed() {
-        runOnEngine { jni.imeDismissed() }
+    fun setUserAgent(userAgent: String) {
+        scope.launch(glDispatcher) { jni.setUserAgent(userAgent) }
+    }
+
+    fun setTheme(darkTheme: Boolean) {
+        scope.launch(glDispatcher) { jni.setTheme(darkTheme) }
+    }
+
+    fun setContentBlocking(blockAds: Boolean, blockGifs: Boolean, policy: String) {
+        scope.launch(glDispatcher) { jni.setContentBlocking(blockAds, blockGifs, policy) }
     }
 
     fun touchDown(x: Float, y: Float, pointerId: Int) {
@@ -394,7 +403,11 @@ internal class Servo(
     }
 
     fun onDoFrame() {
-        scope.launch(glDispatcher) { jni.doFrame() }
+        onDoFrame(System.nanoTime())
+    }
+
+    fun onDoFrame(frameTimeNanos: Long) {
+        scope.launch(glDispatcher) { jni.doFrame(frameTimeNanos) }
     }
 
     private class Callbacks(
